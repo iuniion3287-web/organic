@@ -1,0 +1,138 @@
+"""공통 경로 해석과 기록 보조.
+
+이 파일은 값을 만들어 내지 않는다. 경로를 찾고, 없으면 없다고 말한다.
+설정은 저장소 루트의 config.json 에서 읽고, 환경변수로 덮어쓸 수 있다.
+"""
+from __future__ import annotations
+
+import json
+import os
+import platform
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+CONFIG_PATH = REPO_ROOT / "config.json"
+
+
+class MissingResource(RuntimeError):
+    """실행에 필요한 파일·프로그램이 없을 때. 대체값을 만들지 않고 중단한다."""
+
+
+def load_config() -> dict:
+    if not CONFIG_PATH.exists():
+        raise MissingResource(
+            f"config.json 이 없다: {CONFIG_PATH}\n"
+            "README.md 의 '1. 설정' 을 따라 config.json 을 만든 뒤 다시 실행한다."
+        )
+    return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def resolve(cfg: dict, key: str, *, required: bool = True) -> Path | None:
+    """config.json 의 경로 항목을 Path 로 바꾼다. 환경변수 ORGANIC_<KEY> 가 우선한다."""
+    raw = os.environ.get(f"ORGANIC_{key.upper()}") or cfg.get("paths", {}).get(key)
+    if not raw:
+        if required:
+            raise MissingResource(
+                f"config.json 의 paths.{key} 가 비어 있다. 환경변수 ORGANIC_{key.upper()} 로도 지정할 수 있다."
+            )
+        return None
+    p = Path(raw).expanduser()
+    if not p.exists():
+        if required:
+            raise MissingResource(f"paths.{key} 가 가리키는 경로가 없다: {p}")
+        return None
+    return p
+
+
+def load_targets() -> dict[str, dict]:
+    path = SKILL_ROOT / "references" / "targets.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {t["key"]: t for t in data["targets"]}
+
+
+def target_dir(key: str) -> Path:
+    d = REPO_ROOT / "experiment" / key
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def write_json(path: Path, obj) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def read_json(path: Path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def rel(path: Path) -> str:
+    """보고서가 가리킬 저장소 기준 상대경로."""
+    try:
+        return Path(path).resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
+def package_version(name: str) -> str | None:
+    try:
+        from importlib.metadata import version
+
+        return version(name)
+    except Exception:
+        return None
+
+
+def run_record(step: str, *, status: str, **extra) -> dict:
+    """단계별 실행 기록 한 줄. status 는 ok / failed / skipped 중 하나."""
+    assert status in {"ok", "failed", "skipped"}
+    rec = {"step": step, "status": status, "at": now_iso()}
+    rec.update(extra)
+    return rec
+
+
+def append_manifest(key: str, record: dict) -> Path:
+    """experiment/<key>/manifest.json 에 실행 기록을 누적한다. 원본 출력은 지우지 않는다."""
+    path = target_dir(key) / "manifest.json"
+    if path.exists():
+        man = read_json(path)
+    else:
+        man = {
+            "target": key,
+            "created": now_iso(),
+            "environment": environment_record(),
+            "steps": [],
+        }
+    man["updated"] = now_iso()
+    man["steps"] = [s for s in man["steps"] if s.get("step") != record.get("step")]
+    man["steps"].append(record)
+    write_json(path, man)
+    return path
+
+
+def environment_record() -> dict:
+    return {
+        "python": sys.version.split()[0],
+        "executable": sys.executable,
+        "platform": platform.platform(),
+        "packages": {
+            n: package_version(n)
+            for n in ("rdkit", "aizynthfinder", "torch", "transformers", "xgboost", "drfp", "python-docx")
+        },
+    }
+
+
+def external_version(cmd: list[str]) -> str | None:
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        return (out.stdout or out.stderr).strip().splitlines()[0] if (out.stdout or out.stderr) else None
+    except Exception:
+        return None

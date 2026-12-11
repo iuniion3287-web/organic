@@ -1,0 +1,59 @@
+{
+  "design": {
+    "sheet": "FullCV_01",
+    "train_rows": "0..2766",
+    "evaluated_rows": "2767..3954",
+    "n_evaluated": 1188,
+    "why": "학습 스크립트가 df.iloc[:split-1] 로 학습 구간을 잘랐다. 그 뒤쪽만 썼고 학습 구간은 쓰지 않았다.",
+    "yield_bert_label_scaling": {
+      "sheet": "FullCV_01",
+      "split": 2768,
+      "train_rows": "0..2766",
+      "mean": 32.70961316731369,
+      "std": 27.162499161167496,
+      "formula": "percent = raw_output * std + mean",
+      "source": "rxn_yields/training_scripts/launch_buchwald_hartwig_training.py"
+    },
+    "reference_r2_reported_by_paper": 0.9485
+  },
+  "data_source": "C:/Users/JSD/Desktop/유기합성학/drfp/data/Dreher_and_Doyle_input_data.xlsx",
+  "models": {
+    "yield_bert": {
+      "checkpoint": "C:/Users/JSD/Desktop/유기합성학/rxn_yields/trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+      "note": "transformers 직접 로드 + 규칙식 토크나이저 재구현 + z 값 역표준화",
+      "n": 1188,
+      "r2": 0.8606,
+      "rmse": 10.295,
+      "mae": 6.522,
+      "mean_true": 33.96,
+      "mean_pred": 35.64
+    },
+    "drfp_xgboost": {
+      "model": "C:/Users/JSD/Desktop/유기합성학/drfp/models/buchwald-hartwig-xgb-model.json",
+      "note": "DRFP 2048/3/rings + 공개 XGBoost 모델",
+      "n": 1188,
+      "r2": 0.9852,
+      "rmse": 3.356,
+      "mae": 2.277,
+      "mean_true": 33.96,
+      "mean_pred": 34.84
+    }
+  },
+  "reproduction_gap": {
+    "checkpoint_recorded_r2": 0.9485352411687722,
+    "checkpoint_recorded_eval_loss": 0.052964638243585625,
+    "our_r2": 0.8606,
+    "statement": "체크포인트에 함께 저장된 eval_results.txt 는 같은 평가 구간에서 R2 0.9485 를 적어 두었는데, 이 저장소의 재구현은 그보다 낮게 나온다. 차이를 없애지 못했으므로 그대로 적는다.",
+    "ruled_out": [
+      "토크나이저: 규칙식으로 쪼갠 토큰을 다시 이으면 원문과 정확히 같고, 어휘에 없는 토큰이 0개다.",
+      "가중치 적재: missing_keys 와 unexpected_keys 가 모두 비어 있다.",
+      "패딩: 300 으로 채운 경우와 채우지 않은 경우의 예측이 같다.",
+      "데이터: rxn_yields 와 drfp 저장소의 Dreher & Doyle 엑셀이 같은 파일이다.",
+      "라벨 환원: 학습 스크립트와 같은 구간(iloc[:2767])의 평균·표준편차를 썼다. 게다가 R2 는 1차 변환에 불변이라 이 상수가 틀려도 R2 는 달라지지 않는다.",
+      "활성함수: gelu / gelu_new / gelu_pytorch_tanh 가 모두 같은 값을 낸다.",
+      "분할 경계: 학습 스크립트의 df.iloc[:split-1] 규칙을 그대로 따랐다."
+    ],
+    "remaining_hypothesis": "원래 추론 경로는 2020년 무렵의 simpletransformers + rxnfp + transformers 2.x 조합이다. 이 저장소는 버전 충돌을 피하려고 transformers 최신판으로 직접 불러오므로, 그 조합에서만 생기는 차이가 남아 있을 수 있다. 확인하지 못했다.",
+    "how_it_is_used": "그래서 보고서는 Yield-BERT 수치를 단독 근거로 쓰지 않고 DRFP 와 함께 적는다. DRFP 는 같은 평가 구간에서 원 논문 수준을 재현했다."
+  }
+}

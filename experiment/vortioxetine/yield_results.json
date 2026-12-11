@@ -1,0 +1,104 @@
+{
+  "target": "vortioxetine",
+  "models": {
+    "yield_bert": {
+      "repository": "https://github.com/rxn4chemistry/rxn_yields",
+      "checkpoint": "C:/Users/JSD/Desktop/유기합성학/rxn_yields/trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+      "training_data": "Dreher & Doyle Buchwald-Hartwig HTE",
+      "reported_eval_r2": 0.9485,
+      "output_unit": "모델 출력은 z 값. percent = z * std + mean",
+      "label_scaling": {
+        "sheet": "FullCV_01",
+        "split": 2768,
+        "train_rows": "0..2766",
+        "mean": 32.70961316731369,
+        "std": 27.162499161167496,
+        "formula": "percent = raw_output * std + mean",
+        "source": "rxn_yields/training_scripts/launch_buchwald_hartwig_training.py"
+      },
+      "transformers_version": "5.27.0"
+    },
+    "drfp_xgboost": {
+      "repository": "https://github.com/reymond-group/drfp",
+      "model": "C:/Users/JSD/Desktop/유기합성학/drfp/models/buchwald-hartwig-xgb-model.json",
+      "encoder": "DRFP n_folded_length=2048, radius=3, rings=True",
+      "output_unit": "모델 출력 = %",
+      "drfp_version": "0.3.7",
+      "note": "DRFP 는 반응 지문이다. 수율은 그 위의 XGBoost 회귀가 낸다."
+    }
+  },
+  "applicability_rule": {
+    "training_reaction_class": "아릴 할라이드 + 아민 -> C-N 결합 (Buchwald-Hartwig)",
+    "training_amine": "4-메틸아닐린 고정",
+    "decision": "학습 반응군이 아니면 실행하지 않고 applicable_as_yield_prediction=false 로 적는다."
+  },
+  "condition_source": "training_defaults",
+  "steps": [
+    {
+      "forward_step": 1,
+      "reaction_smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "classification": "0.0 Unrecognized",
+      "domain_check": {
+        "in_training_reaction_class": false,
+        "amine_matches_training_type": false,
+        "has_aryl_halide": true,
+        "has_nh_amine": false,
+        "forms_new_aryl_nitrogen_bond": false,
+        "aryl_n_bonds_reactants": 0,
+        "aryl_n_bonds_product": 0,
+        "halide_consumed": false,
+        "notes": [
+          "반응물에 N-H 아민이 없다",
+          "아릴-N 결합이 새로 생기지 않았다 (반응물 0개 → 생성물 0개)",
+          "생성물에 아릴 할라이드가 그대로 남아 있다"
+        ]
+      },
+      "applicable_as_yield_prediction": false,
+      "models": {},
+      "model_input_reaction_smiles": null,
+      "skip_reason": "두 모델의 학습 반응군(아릴 할라이드 + 아민 C-N 커플링)이 아니다. 숫자를 뽑아도 수율로 해석할 수 없어 실행하지 않았다."
+    },
+    {
+      "forward_step": 2,
+      "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "classification": "0.0 Unrecognized",
+      "domain_check": {
+        "in_training_reaction_class": true,
+        "amine_matches_training_type": false,
+        "has_aryl_halide": true,
+        "has_nh_amine": true,
+        "forms_new_aryl_nitrogen_bond": true,
+        "aryl_n_bonds_reactants": 0,
+        "aryl_n_bonds_product": 1,
+        "halide_consumed": true,
+        "notes": [
+          "C-N 커플링은 맞지만 학습 집합의 아민(4-메틸아닐린, 일차 아릴아민)과 종류가 다르다. 외삽이므로 수치의 신뢰도가 낮다"
+        ]
+      },
+      "applicable_as_yield_prediction": true,
+      "models": {
+        "yield_bert": {
+          "raw_model_output_percent": 28.89,
+          "checkpoint": "buchwald_hartwig/FullCV_01",
+          "error": null
+        },
+        "drfp_xgboost": {
+          "raw_model_output_percent": 27.01,
+          "fingerprint": "DRFP 2048bit radius=3 rings=True",
+          "error": null
+        }
+      },
+      "model_input_reaction_smiles": {
+        "yield_bert": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1.CN1CCCN2CCCN=C12>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+        "drfp_xgboost": "C1CNCCN1.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1.CN1CCCN2CCCN=C12.Cc1ccc(Sc2ccccc2Br)c(C)c1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2[NH2]1)C(F)(F)F>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1"
+      },
+      "condition_components_used": {
+        "palladium_catalyst": "O=S(=O)(O[Pd]1~[NH2]C2C=CC=CC=2C2C=CC=CC1=2)C(F)(F)F",
+        "ligand": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1",
+        "base": "CN1CCCN2CCCN=C12",
+        "additive": "",
+        "source": "training_defaults"
+      }
+    }
+  ]
+}

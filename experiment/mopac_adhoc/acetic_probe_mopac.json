@@ -1,0 +1,64 @@
+{
+  "label": "acetic_probe",
+  "smiles": "CC(=O)O",
+  "files": {
+    "charges_mop": "experiment/mopac_adhoc/acetic_probe_charges.mop",
+    "charges_out": "experiment/mopac_adhoc/acetic_probe_charges.out",
+    "pm6_mop": "experiment/mopac_adhoc/acetic_probe_pm6.mop",
+    "pm6_out": "experiment/mopac_adhoc/acetic_probe_pm6.out",
+    "pka_mop": "experiment/mopac_adhoc/acetic_probe_pka.mop",
+    "pka_out": "experiment/mopac_adhoc/acetic_probe_pka.out"
+  },
+  "stages": {
+    "charges": {
+      "returncode": 0,
+      "ended_normally": true,
+      "no_charges_found": true,
+      "ions": [],
+      "computed_charge": null
+    },
+    "pm6": {
+      "returncode": 0,
+      "ended_normally": true,
+      "keywords": "PM6 EPS=78.4 CHARGE=0",
+      "solvent": "COSMO, EPS=78.4 (물)",
+      "properties": {
+        "heat_of_formation_kcal_per_mol": -110.32105,
+        "total_energy_eV": null,
+        "homo_eV": -11.859,
+        "ionization_potential_eV": 11.859024,
+        "dipole_debye": null,
+        "molecular_weight": 60.0524,
+        "cosmo_area_A2": 91.99,
+        "cosmo_volume_A3": 73.87,
+        "lumo_eV": 0.302,
+        "homo_lumo_gap_eV": 12.161,
+        "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+      }
+    },
+    "pka": {
+      "returncode": 0,
+      "ended_normally": true,
+      "charge_keyword": "CHARGE=0",
+      "hydroxyl_pka": [
+        {
+          "atom": 8,
+          "pka": 4.913
+        }
+      ],
+      "note": "O-H 수소만 해당.",
+      "not_applicable": false,
+      "message": null
+    }
+  },
+  "atom_symbols_1based": {
+    "1": "C",
+    "2": "C",
+    "3": "O",
+    "4": "O",
+    "5": "H",
+    "6": "H",
+    "7": "H",
+    "8": "H"
+  }
+}

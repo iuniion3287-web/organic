@@ -1,0 +1,347 @@
+{
+  "target": "celecoxib",
+  "program": "MOPAC",
+  "program_path": "C:\\Users\\JSD\\miniconda3\\envs\\mopac\\Library\\bin\\mopac.exe",
+  "geometry": "RDKit ETKDG(seed=0xC0FFEE) + MMFF94",
+  "procedure": [
+    "CHARGES",
+    "PM6 pKa CHARGE=n"
+  ],
+  "caveats": [
+    "pKa 는 O-H 수소에만 적용된다.",
+    "계산값은 추정이며 실험 pKa 와 다를 수 있다.",
+    "pKa 옵션은 PM6 에서만 동작한다."
+  ],
+  "molecules": [
+    {
+      "label": "celecoxib",
+      "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+      "files": {
+        "charges_mop": "experiment/celecoxib/mopac/celecoxib_charges.mop",
+        "charges_out": "experiment/celecoxib/mopac/celecoxib_charges.out",
+        "pm6_mop": "experiment/celecoxib/mopac/celecoxib_pm6.mop",
+        "pm6_out": "experiment/celecoxib/mopac/celecoxib_pm6.out",
+        "pka_mop": "experiment/celecoxib/mopac/celecoxib_pka.mop",
+        "pka_out": "experiment/celecoxib/mopac/celecoxib_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": false,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": -172.93571,
+            "total_energy_eV": null,
+            "homo_eV": -9.552,
+            "ionization_potential_eV": 9.551555,
+            "dipole_debye": 9.898,
+            "molecular_weight": 381.3717,
+            "cosmo_area_A2": 361.08,
+            "cosmo_volume_A3": 406.06,
+            "lumo_eV": -1.322,
+            "homo_lumo_gap_eV": 8.23,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "C",
+        "7": "C",
+        "8": "C",
+        "9": "C",
+        "10": "C",
+        "11": "N",
+        "12": "N",
+        "13": "C",
+        "14": "C",
+        "15": "C",
+        "16": "C",
+        "17": "C",
+        "18": "C",
+        "19": "S",
+        "20": "O",
+        "21": "O",
+        "22": "N",
+        "23": "C",
+        "24": "F",
+        "25": "F",
+        "26": "F",
+        "27": "H",
+        "28": "H",
+        "29": "H",
+        "30": "H",
+        "31": "H",
+        "32": "H",
+        "33": "H",
+        "34": "H",
+        "35": "H",
+        "36": "H",
+        "37": "H",
+        "38": "H",
+        "39": "H",
+        "40": "H"
+      }
+    },
+    {
+      "label": "step1_reactant1",
+      "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+      "files": {
+        "charges_mop": "experiment/celecoxib/mopac/step1_reactant1_charges.mop",
+        "charges_out": "experiment/celecoxib/mopac/step1_reactant1_charges.out",
+        "pm6_mop": "experiment/celecoxib/mopac/step1_reactant1_pm6.mop",
+        "pm6_out": "experiment/celecoxib/mopac/step1_reactant1_pm6.out",
+        "pka_mop": "experiment/celecoxib/mopac/step1_reactant1_pka.mop",
+        "pka_out": "experiment/celecoxib/mopac/step1_reactant1_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": false,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": -61.03484,
+            "total_energy_eV": null,
+            "homo_eV": -8.838,
+            "ionization_potential_eV": 8.837536,
+            "dipole_debye": 8.846,
+            "molecular_weight": 187.216,
+            "cosmo_area_A2": 200.37,
+            "cosmo_volume_A3": 202.95,
+            "lumo_eV": -0.54,
+            "homo_lumo_gap_eV": 8.298,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "N",
+        "2": "N",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "C",
+        "7": "S",
+        "8": "N",
+        "9": "O",
+        "10": "O",
+        "11": "C",
+        "12": "C",
+        "13": "H",
+        "14": "H",
+        "15": "H",
+        "16": "H",
+        "17": "H",
+        "18": "H",
+        "19": "H",
+        "20": "H",
+        "21": "H"
+      }
+    },
+    {
+      "label": "step1_reactant2",
+      "smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "files": {
+        "charges_mop": "experiment/celecoxib/mopac/step1_reactant2_charges.mop",
+        "charges_out": "experiment/celecoxib/mopac/step1_reactant2_charges.out",
+        "pm6_mop": "experiment/celecoxib/mopac/step1_reactant2_pm6.mop",
+        "pm6_out": "experiment/celecoxib/mopac/step1_reactant2_pm6.out",
+        "pka_mop": "experiment/celecoxib/mopac/step1_reactant2_pka.mop",
+        "pka_out": "experiment/celecoxib/mopac/step1_reactant2_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": -222.20925,
+            "total_energy_eV": null,
+            "homo_eV": -9.933,
+            "ionization_potential_eV": 9.93304,
+            "dipole_debye": 9.963,
+            "molecular_weight": 230.1861,
+            "cosmo_area_A2": 235.88,
+            "cosmo_volume_A3": 248.57,
+            "lumo_eV": -1.002,
+            "homo_lumo_gap_eV": 8.931,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "C",
+        "7": "O",
+        "8": "C",
+        "9": "C",
+        "10": "O",
+        "11": "C",
+        "12": "F",
+        "13": "F",
+        "14": "F",
+        "15": "C",
+        "16": "C",
+        "17": "H",
+        "18": "H",
+        "19": "H",
+        "20": "H",
+        "21": "H",
+        "22": "H",
+        "23": "H",
+        "24": "H",
+        "25": "H"
+      }
+    },
+    {
+      "label": "step1_product",
+      "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "files": {
+        "charges_mop": "experiment/celecoxib/mopac/step1_product_charges.mop",
+        "charges_out": "experiment/celecoxib/mopac/step1_product_charges.out",
+        "pm6_mop": "experiment/celecoxib/mopac/step1_product_pm6.mop",
+        "pm6_out": "experiment/celecoxib/mopac/step1_product_pm6.out",
+        "pka_mop": "experiment/celecoxib/mopac/step1_product_pka.mop",
+        "pka_out": "experiment/celecoxib/mopac/step1_product_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": false,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": -172.87977,
+            "total_energy_eV": null,
+            "homo_eV": -9.543,
+            "ionization_potential_eV": 9.543452,
+            "dipole_debye": 7.606,
+            "molecular_weight": 381.3717,
+            "cosmo_area_A2": 362.58,
+            "cosmo_volume_A3": 406.04,
+            "lumo_eV": -1.342,
+            "homo_lumo_gap_eV": 8.201,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "C",
+        "7": "C",
+        "8": "C",
+        "9": "C",
+        "10": "F",
+        "11": "F",
+        "12": "F",
+        "13": "N",
+        "14": "N",
+        "15": "C",
+        "16": "C",
+        "17": "C",
+        "18": "C",
+        "19": "S",
+        "20": "N",
+        "21": "O",
+        "22": "O",
+        "23": "C",
+        "24": "C",
+        "25": "C",
+        "26": "C",
+        "27": "H",
+        "28": "H",
+        "29": "H",
+        "30": "H",
+        "31": "H",
+        "32": "H",
+        "33": "H",
+        "34": "H",
+        "35": "H",
+        "36": "H",
+        "37": "H",
+        "38": "H",
+        "39": "H",
+        "40": "H"
+      }
+    }
+  ]
+}

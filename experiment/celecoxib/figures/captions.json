@@ -1,0 +1,23 @@
+{
+  "target": "celecoxib",
+  "figures": [
+    {
+      "file": "experiment/celecoxib/figures/target.png",
+      "caption": "표적 분자 셀레콕시브 (Celecoxib), PubChem CID 2662",
+      "source": "skill/synthesis-report/references/targets.json",
+      "drawn_from_smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F"
+    },
+    {
+      "file": "experiment/celecoxib/figures/step1_reaction.png",
+      "caption": "1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.828499972820282 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)",
+      "source": "experiment/celecoxib/route_reactions.json",
+      "forward_step": 1,
+      "drawn_from_smiles": "NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1"
+    },
+    {
+      "file": "experiment/celecoxib/figures/route_overview.png",
+      "caption": "경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.",
+      "source": "experiment/celecoxib/route_reactions.json"
+    }
+  ]
+}

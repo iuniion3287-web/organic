@@ -1,0 +1,30 @@
+{
+  "target": "vortioxetine",
+  "figures": [
+    {
+      "file": "experiment/vortioxetine/figures/target.png",
+      "caption": "표적 분자 보르티옥세틴 (Vortioxetine), PubChem CID 9966051",
+      "source": "skill/synthesis-report/references/targets.json",
+      "drawn_from_smiles": "CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C"
+    },
+    {
+      "file": "experiment/vortioxetine/figures/step1_reaction.png",
+      "caption": "1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.9334999918937683 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)",
+      "source": "experiment/vortioxetine/route_reactions.json",
+      "forward_step": 1,
+      "drawn_from_smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1"
+    },
+    {
+      "file": "experiment/vortioxetine/figures/step2_reaction.png",
+      "caption": "2단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.09319999814033508 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)",
+      "source": "experiment/vortioxetine/route_reactions.json",
+      "forward_step": 2,
+      "drawn_from_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1"
+    },
+    {
+      "file": "experiment/vortioxetine/figures/route_overview.png",
+      "caption": "경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.",
+      "source": "experiment/vortioxetine/route_reactions.json"
+    }
+  ]
+}

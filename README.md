@@ -1,0 +1,119 @@
+# 합성경로·반응조건·산출율 예측 스킬
+
+물질 정보를 넣으면 합성경로를 탐색하고, 반응조건과 산출율을 예측한 뒤,
+그 결과만을 근거로 보고서를 쓰는 opencode 스킬이다.
+
+- 스킬 본체: `skill/synthesis-report/SKILL.md`
+- 실행 스크립트: `skill/synthesis-report/scripts/`
+- 실행 결과(원본과 요약): `experiment/`
+- 보고서: `report/`
+
+보고서를 쓰는 모델은 **Solar Pro 4** 다. 스킬이 `experiment/` 의 실측 파일을 읽고 보고서를 만든다.
+
+## 1. 설정
+
+`config.json` 이 이 저장소에서 고쳐야 하는 유일한 파일이다.
+각 항목은 환경변수 `ORGANIC_<KEY>` 로도 덮어쓸 수 있다. 비밀키는 여기에 적지 않는다.
+
+| 항목 | 내용 |
+|---|---|
+| `aizynth_config` | AiZynthFinder 공개 데이터의 `config.yml` |
+| `mopac_exe` | MOPAC 실행 파일 |
+| `rxn_yields_repo` | rxn_yields 저장소 |
+| `yieldbert_checkpoint` | Yield-BERT 체크포인트 (`FullCV_01_split_2768/checkpoint-1730-epoch-10`) |
+| `drfp_xgb_model` | DRFP 용 XGBoost 모델 |
+| `doyle_xlsx` | Dreher & Doyle 원본 엑셀. Yield-BERT 출력을 %로 되돌리는 데 반드시 필요하다 |
+| `parrot_repo` | Parrot 저장소 |
+| `parrot_python` | Parrot 전용 파이썬 |
+| `context_recommender_repo` | ASKCOS context_recommender 저장소 |
+
+## 2. 파이썬 환경이 두 개인 이유
+
+한 환경에 다 넣으려 했으나 되지 않았다. 기록해 둔다.
+
+- `aizynthfinder` 는 `rdkit<2024`, `numpy<2` 를 요구한다.
+- 같은 환경의 `pyarrow` 최신판은 `numpy>=2` 를 요구한다. `pyarrow` 를 낮추면 import 중 프로세스가 죽었다.
+- 그래서 **경로 탐색용**과 **분석·보고서용** 환경을 나눈다. 결과 파일은 JSON 으로 주고받으므로 섞이지 않는다.
+
+### 경로 탐색용 (`s1_route.py`)
+
+```
+conda create -y -n organic-route -c conda-forge python=3.12
+conda run -n organic-route pip install aizynthfinder
+```
+
+### 분석·보고서용 (나머지 전부)
+
+```
+conda create -y -n organic -c conda-forge python=3.11
+conda run -n organic pip install torch --index-url https://download.pytorch.org/whl/cpu
+conda run -n organic pip install -r requirements.txt
+```
+
+### MOPAC
+
+```
+conda create -y -n mopac -c conda-forge mopac
+```
+
+설치가 맞는지 먼저 확인한다. 수업 예제인 아세트산의 O-H pKa 가 나와야 한다.
+
+```
+python skill/synthesis-report/scripts/s5_mopac.py --validate
+```
+
+### 윈도우에서 주의할 점
+
+- `s1_route.py` 는 `aizynthfinder` 보다 `onnxruntime` 을 먼저 import 한다.
+  순서를 바꾸면 파이썬이 아무 메시지 없이 종료코드 139 로 죽는다. 스크립트에 그 순서가 들어 있다.
+- `conda` 가 `~/.conda/environments.txt` 를 cp949 로 읽다가 한글 경로에서 깨진다.
+  환경을 만들기 전에 `PYTHONUTF8=1` 을 준다.
+- AiZynthFinder 공개 데이터 다운로드가 조용히 끊겨 파일이 잘려 받아질 수 있다.
+  받은 뒤 크기를 확인한다. `uspto_model.onnx` 는 91,518,243 바이트다.
+
+## 3. 모델 자산 받기
+
+```
+python -m aizynthfinder.tools.download_public_data <받을 폴더>     # 경로 탐색
+sh scripts/download_trained_models.sh                              # ASKCOS 조건 추천
+python preprocess_script/download_data.py                          # Parrot
+```
+
+Yield-BERT 와 DRFP 의 가중치는 각 저장소를 clone 하면 함께 들어 있다.
+
+## 4. 실행
+
+```
+python skill/synthesis-report/scripts/s1_route.py vortioxetine --iterations 500 --select cn_coupling --seed 42
+python skill/synthesis-report/scripts/s2_conditions.py vortioxetine
+python skill/synthesis-report/scripts/s3_yield.py  vortioxetine
+python skill/synthesis-report/scripts/s4_depict.py vortioxetine
+python skill/synthesis-report/scripts/s5_mopac.py  vortioxetine
+```
+
+`celecoxib` 도 같은 순서로 돌린다.
+각 단계는 `experiment/<표적키>/manifest.json` 에 성공·실패를 남긴다.
+
+보고서 생성은 opencode 에서 Solar Pro 4 로 스킬을 불러 실행한다.
+
+## 5. 예측 모델 출처
+
+| 역할 | 모델 | 저장소 |
+|---|---|---|
+| 합성경로 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder |
+| 합성경로 | SynthEx (submission 브랜치) | https://github.com/schwallergroup/synthex |
+| 반응조건 | ASKCOS v2 context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
+| 반응조건 | Parrot | https://github.com/wangxr0526/Parrot |
+| 산출율 | Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields |
+| 산출율 | DRFP | https://github.com/reymond-group/drfp |
+
+## 6. 검증
+
+재구현이 원래 모델과 같은 값을 내는지 먼저 확인한 뒤에 표적 분자에 썼다.
+
+```
+python skill/synthesis-report/scripts/validate_yield_models.py --n 5000
+python skill/synthesis-report/scripts/s5_mopac.py --validate
+```
+
+결과는 `experiment/yield_validation/` 과 `experiment/mopac_validation/` 에 있다.

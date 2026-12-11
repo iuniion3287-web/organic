@@ -1,0 +1,69 @@
+{
+  "target": "vortioxetine",
+  "created": "2026-12-11T16:22:46+09:00",
+  "environment": {
+    "python": "3.11.18",
+    "executable": "C:\\Users\\JSD\\miniconda3\\envs\\organic\\python.exe",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "rdkit": "2023.9.6",
+      "aizynthfinder": "4.4.1",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.0",
+      "xgboost": "3.2.0",
+      "drfp": "0.3.7",
+      "python-docx": "1.2.0"
+    }
+  },
+  "steps": [
+    {
+      "step": "s1_route",
+      "status": "ok",
+      "at": "2026-12-11T16:41:32+09:00",
+      "model": "AiZynthFinder 4.4.1",
+      "n_routes": 766,
+      "n_solved_routes": 351,
+      "n_steps_chosen": 2,
+      "elapsed_s": 46.579,
+      "outputs": [
+        "experiment/vortioxetine/aizynth_routes.json",
+        "experiment/vortioxetine/aizynth_stats.json",
+        "experiment/vortioxetine/route_reactions.json"
+      ]
+    },
+    {
+      "step": "s3_yield",
+      "status": "ok",
+      "at": "2026-12-11T16:43:47+09:00",
+      "n_steps": 2,
+      "n_applicable": 1,
+      "condition_source": "training_defaults",
+      "outputs": [
+        "experiment/vortioxetine/yield_results.json"
+      ]
+    },
+    {
+      "step": "s4_depict",
+      "status": "ok",
+      "at": "2026-12-11T16:43:48+09:00",
+      "n_figures": 4,
+      "outputs": [
+        "experiment/vortioxetine/figures",
+        "experiment/vortioxetine/figures/captions.json"
+      ]
+    },
+    {
+      "step": "s5_mopac",
+      "status": "ok",
+      "at": "2026-12-11T19:52:13+09:00",
+      "program": "C:\\Users\\JSD\\miniconda3\\envs\\mopac\\Library\\bin\\mopac.exe",
+      "n_molecules": 7,
+      "n_normal_termination": 7,
+      "outputs": [
+        "experiment/vortioxetine/mopac_results.json",
+        "experiment/vortioxetine/mopac"
+      ]
+    }
+  ],
+  "updated": "2026-12-11T19:52:13+09:00"
+}

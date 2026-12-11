@@ -1,0 +1,55 @@
+{
+  "target": "celecoxib",
+  "target_name_ko": "셀레콕시브",
+  "target_smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+  "model": {
+    "name": "AiZynthFinder",
+    "version": "4.4.1",
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "config": "C:/Users/JSD/Desktop/organic/model_data/config.yml",
+    "expansion_policy": "uspto",
+    "stock": "zinc"
+  },
+  "search": {
+    "iterations_requested": 500,
+    "time_limit_s": 600,
+    "random_seed": 42,
+    "elapsed_s": 70.895
+  },
+  "route_selection": {
+    "rule": "cn_coupling",
+    "chosen_route_index": 0,
+    "reason": "C-N 커플링을 포함한 경로가 없어 첫 경로를 그대로 썼다. 이 표적은 수율 모델 적용 밖이다.",
+    "n_routes_saved": 5,
+    "alternatives_file": "experiment/celecoxib/route_alternatives.json",
+    "caveat": "선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니다."
+  },
+  "steps": [
+    {
+      "retro_depth": 0,
+      "reaction_smiles": "NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "reactants": [
+        "NNc1ccc(S(N)(=O)=O)cc1",
+        "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1"
+      ],
+      "product": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "template_code": 13778,
+      "policy_probability": 0.828499972820282,
+      "classification": "0.0 Unrecognized",
+      "precursors_in_stock": [
+        true,
+        true
+      ],
+      "forward_step": 1
+    }
+  ],
+  "caveats": [
+    "policy_probability 는 템플릿 우선순위 점수다. 수율이나 실험 성공확률이 아니다.",
+    "in_stock 은 선택한 출발물질 목록에 있다는 뜻이며 실시간 재고가 아니다.",
+    "경로 구조가 맞아도 조건·선택성·안전성은 이 단계에서 판정하지 않는다."
+  ],
+  "source_files": {
+    "routes": "experiment/celecoxib/aizynth_routes.json",
+    "stats": "experiment/celecoxib/aizynth_stats.json"
+  }
+}

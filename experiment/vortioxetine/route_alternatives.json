@@ -1,0 +1,989 @@
+{
+  "target": "vortioxetine",
+  "n_routes_saved": 25,
+  "note": "AiZynthFinder 가 저장한 경로 전체. 주 경로 선택은 route_reactions.json 에 적었다.",
+  "routes": [
+    {
+      "route_index": 0,
+      "n_steps": 1,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.579200029373169,
+      "steps": [
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Nc1ccccc1N1CCNCC1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Nc1ccccc1N1CCNCC1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 42300,
+          "policy_probability": 0.579200029373169,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        }
+      ]
+    },
+    {
+      "route_index": 1,
+      "n_steps": 1,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.008700000122189522,
+      "steps": [
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Clc1ccccc1N1CCNCC1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Clc1ccccc1N1CCNCC1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 4042,
+          "policy_probability": 0.008700000122189522,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        }
+      ]
+    },
+    {
+      "route_index": 2,
+      "n_steps": 1,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.0026000000070780516,
+      "steps": [
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Fc1ccccc1N1CCNCC1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Fc1ccccc1N1CCNCC1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 8316,
+          "policy_probability": 0.0026000000070780516,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        }
+      ]
+    },
+    {
+      "route_index": 3,
+      "n_steps": 1,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.0005000000237487257,
+      "steps": [
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Brc1ccccc1N1CCNCC1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Brc1ccccc1N1CCNCC1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 18746,
+          "policy_probability": 0.0005000000237487257,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        }
+      ]
+    },
+    {
+      "route_index": 4,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.025699999183416367,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(N)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(N)c(C)c1",
+            "Sc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 42300,
+          "policy_probability": 0.025699999183416367,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 5,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.006300000008195639,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(Br)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(Br)c(C)c1",
+            "Sc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 18746,
+          "policy_probability": 0.006300000008195639,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 6,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.0052999998442828655,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(F)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(F)c(C)c1",
+            "Sc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 8316,
+          "policy_probability": 0.0052999998442828655,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 7,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.002400000113993883,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(Cl)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(Cl)c(C)c1",
+            "Sc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 4042,
+          "policy_probability": 0.002400000113993883,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 8,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.09319999814033508,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Sc1ccccc1Br",
+            "Cc1ccc(I)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 13117,
+          "policy_probability": 0.9334999918937683,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 9,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.025699999183416367,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Nc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Nc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 42300,
+          "policy_probability": 0.025699999183416367,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 10,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.006300000008195639,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Brc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Brc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 18746,
+          "policy_probability": 0.006300000008195639,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 11,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.0052999998442828655,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Fc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Fc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 8316,
+          "policy_probability": 0.0052999998442828655,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 12,
+      "n_steps": 2,
+      "contains_aryl_amination": true,
+      "min_policy_probability": 0.002400000113993883,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Clc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Clc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "template_code": 4042,
+          "policy_probability": 0.002400000113993883,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "C1CNCCN1",
+            "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 12413,
+          "policy_probability": 0.09319999814033508,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 13,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.08619999885559082,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Nc1ccccc1S.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Nc1ccccc1S",
+            "Cc1ccc(I)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 13117,
+          "policy_probability": 0.1606999933719635,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 14,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.06480000168085098,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Nc1ccccc1Cl.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Nc1ccccc1Cl",
+            "Cc1ccc(S)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 4042,
+          "policy_probability": 0.06480000168085098,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 15,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.03739999979734421,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Nc1ccccc1F.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Nc1ccccc1F",
+            "Cc1ccc(S)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 8316,
+          "policy_probability": 0.03739999979734421,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 16,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.014299999922513962,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Nc1ccccc1Br>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Nc1ccccc1Br"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 18746,
+          "policy_probability": 0.014299999922513962,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 17,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.008299999870359898,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Nc1ccccc1N.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Nc1ccccc1N",
+            "Cc1ccc(S)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 42300,
+          "policy_probability": 0.008299999870359898,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 18,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.08619999885559082,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Nc1ccccc1I>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Nc1ccccc1I"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 13117,
+          "policy_probability": 0.1606999933719635,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 19,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.06480000168085098,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Nc1ccccc1S.Cc1ccc(Cl)c(C)c1>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Nc1ccccc1S",
+            "Cc1ccc(Cl)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 4042,
+          "policy_probability": 0.06480000168085098,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 20,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.03739999979734421,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(F)c(C)c1.Nc1ccccc1S>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Cc1ccc(F)c(C)c1",
+            "Nc1ccccc1S"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 8316,
+          "policy_probability": 0.03739999979734421,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 21,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.014299999922513962,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Nc1ccccc1S.Cc1ccc(Br)c(C)c1>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Nc1ccccc1S",
+            "Cc1ccc(Br)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 18746,
+          "policy_probability": 0.014299999922513962,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 22,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.008299999870359898,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "Cc1ccc(N)c(C)c1.Nc1ccccc1S>>Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "reactants": [
+            "Cc1ccc(N)c(C)c1",
+            "Nc1ccccc1S"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N)c(C)c1",
+          "template_code": 42300,
+          "policy_probability": 0.008299999870359898,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "ClCCNCCCl.Cc1ccc(Sc2ccccc2N)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Cc1ccc(Sc2ccccc2N)c(C)c1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 25784,
+          "policy_probability": 0.08619999885559082,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 23,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.0632999986410141,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "ClCCNCCCl.Nc1ccccc1I>>Ic1ccccc1N1CCNCC1",
+          "reactants": [
+            "ClCCNCCCl",
+            "Nc1ccccc1I"
+          ],
+          "product": "Ic1ccccc1N1CCNCC1",
+          "template_code": 25784,
+          "policy_probability": 0.2590999901294708,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Ic1ccccc1N1CCNCC1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Ic1ccccc1N1CCNCC1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 13117,
+          "policy_probability": 0.0632999986410141,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    },
+    {
+      "route_index": 24,
+      "n_steps": 2,
+      "contains_aryl_amination": false,
+      "min_policy_probability": 0.04690000042319298,
+      "steps": [
+        {
+          "retro_depth": 1,
+          "reaction_smiles": "C1CNCCN1.Fc1ccccc1I>>Ic1ccccc1N1CCNCC1",
+          "reactants": [
+            "C1CNCCN1",
+            "Fc1ccccc1I"
+          ],
+          "product": "Ic1ccccc1N1CCNCC1",
+          "template_code": 5315,
+          "policy_probability": 0.04690000042319298,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            true
+          ],
+          "forward_step": 1
+        },
+        {
+          "retro_depth": 0,
+          "reaction_smiles": "Cc1ccc(S)c(C)c1.Ic1ccccc1N1CCNCC1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "reactants": [
+            "Cc1ccc(S)c(C)c1",
+            "Ic1ccccc1N1CCNCC1"
+          ],
+          "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "template_code": 13117,
+          "policy_probability": 0.0632999986410141,
+          "classification": "0.0 Unrecognized",
+          "precursors_in_stock": [
+            true,
+            false
+          ],
+          "forward_step": 2
+        }
+      ]
+    }
+  ]
+}

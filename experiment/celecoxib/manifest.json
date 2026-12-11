@@ -1,0 +1,69 @@
+{
+  "target": "celecoxib",
+  "created": "2026-12-11T16:31:25+09:00",
+  "environment": {
+    "python": "3.12.16",
+    "executable": "C:\\Users\\JSD\\Desktop\\유기합성학\\.env_aizynth\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "rdkit": "2023.9.6",
+      "aizynthfinder": "4.4.1",
+      "torch": null,
+      "transformers": null,
+      "xgboost": null,
+      "drfp": null,
+      "python-docx": null
+    }
+  },
+  "steps": [
+    {
+      "step": "s1_route",
+      "status": "ok",
+      "at": "2026-12-11T16:43:08+09:00",
+      "model": "AiZynthFinder 4.4.1",
+      "n_routes": 447,
+      "n_solved_routes": 66,
+      "n_steps_chosen": 1,
+      "elapsed_s": 70.895,
+      "outputs": [
+        "experiment/celecoxib/aizynth_routes.json",
+        "experiment/celecoxib/aizynth_stats.json",
+        "experiment/celecoxib/route_reactions.json"
+      ]
+    },
+    {
+      "step": "s3_yield",
+      "status": "ok",
+      "at": "2026-12-11T16:43:50+09:00",
+      "n_steps": 1,
+      "n_applicable": 0,
+      "condition_source": "training_defaults",
+      "outputs": [
+        "experiment/celecoxib/yield_results.json"
+      ]
+    },
+    {
+      "step": "s4_depict",
+      "status": "ok",
+      "at": "2026-12-11T16:43:50+09:00",
+      "n_figures": 3,
+      "outputs": [
+        "experiment/celecoxib/figures",
+        "experiment/celecoxib/figures/captions.json"
+      ]
+    },
+    {
+      "step": "s5_mopac",
+      "status": "ok",
+      "at": "2026-12-11T19:52:49+09:00",
+      "program": "C:\\Users\\JSD\\miniconda3\\envs\\mopac\\Library\\bin\\mopac.exe",
+      "n_molecules": 4,
+      "n_normal_termination": 4,
+      "outputs": [
+        "experiment/celecoxib/mopac_results.json",
+        "experiment/celecoxib/mopac"
+      ]
+    }
+  ],
+  "updated": "2026-12-11T19:52:49+09:00"
+}

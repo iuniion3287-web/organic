@@ -1,0 +1,565 @@
+{
+  "target": "vortioxetine",
+  "program": "MOPAC",
+  "program_path": "C:\\Users\\JSD\\miniconda3\\envs\\mopac\\Library\\bin\\mopac.exe",
+  "geometry": "RDKit ETKDG(seed=0xC0FFEE) + MMFF94",
+  "procedure": [
+    "CHARGES",
+    "PM6 pKa CHARGE=n"
+  ],
+  "caveats": [
+    "pKa 는 O-H 수소에만 적용된다.",
+    "계산값은 추정이며 실험 pKa 와 다를 수 있다.",
+    "pKa 옵션은 PM6 에서만 동작한다."
+  ],
+  "molecules": [
+    {
+      "label": "vortioxetine",
+      "smiles": "CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C",
+      "files": {
+        "charges_mop": "experiment/vortioxetine/mopac/vortioxetine_charges.mop",
+        "charges_out": "experiment/vortioxetine/mopac/vortioxetine_charges.out",
+        "pm6_mop": "experiment/vortioxetine/mopac/vortioxetine_pm6.mop",
+        "pm6_out": "experiment/vortioxetine/mopac/vortioxetine_pm6.out",
+        "pka_mop": "experiment/vortioxetine/mopac/vortioxetine_pka.mop",
+        "pka_out": "experiment/vortioxetine/mopac/vortioxetine_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": 28.50467,
+            "total_energy_eV": null,
+            "homo_eV": -8.67,
+            "ionization_potential_eV": 8.670374,
+            "dipole_debye": 4.891,
+            "molecular_weight": 298.4452,
+            "cosmo_area_A2": 321.08,
+            "cosmo_volume_A3": 372.95,
+            "lumo_eV": -0.351,
+            "homo_lumo_gap_eV": 8.319,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "C",
+        "7": "C",
+        "8": "S",
+        "9": "C",
+        "10": "C",
+        "11": "C",
+        "12": "C",
+        "13": "C",
+        "14": "C",
+        "15": "N",
+        "16": "C",
+        "17": "C",
+        "18": "N",
+        "19": "C",
+        "20": "C",
+        "21": "C",
+        "22": "H",
+        "23": "H",
+        "24": "H",
+        "25": "H",
+        "26": "H",
+        "27": "H",
+        "28": "H",
+        "29": "H",
+        "30": "H",
+        "31": "H",
+        "32": "H",
+        "33": "H",
+        "34": "H",
+        "35": "H",
+        "36": "H",
+        "37": "H",
+        "38": "H",
+        "39": "H",
+        "40": "H",
+        "41": "H",
+        "42": "H",
+        "43": "H"
+      }
+    },
+    {
+      "label": "step1_reactant1",
+      "smiles": "Sc1ccccc1Br",
+      "files": {
+        "charges_mop": "experiment/vortioxetine/mopac/step1_reactant1_charges.mop",
+        "charges_out": "experiment/vortioxetine/mopac/step1_reactant1_charges.out",
+        "pm6_mop": "experiment/vortioxetine/mopac/step1_reactant1_pm6.mop",
+        "pm6_out": "experiment/vortioxetine/mopac/step1_reactant1_pm6.out",
+        "pka_mop": "experiment/vortioxetine/mopac/step1_reactant1_pka.mop",
+        "pka_out": "experiment/vortioxetine/mopac/step1_reactant1_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": 22.72171,
+            "total_energy_eV": null,
+            "homo_eV": -9.222,
+            "ionization_potential_eV": 9.221887,
+            "dipole_debye": 2.304,
+            "molecular_weight": 189.0695,
+            "cosmo_area_A2": 164.92,
+            "cosmo_volume_A3": 165.68,
+            "lumo_eV": -0.518,
+            "homo_lumo_gap_eV": 8.704,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "S",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "C",
+        "7": "C",
+        "8": "Br",
+        "9": "H",
+        "10": "H",
+        "11": "H",
+        "12": "H",
+        "13": "H"
+      }
+    },
+    {
+      "label": "step1_reactant2",
+      "smiles": "Cc1ccc(I)c(C)c1",
+      "files": {
+        "charges_mop": "experiment/vortioxetine/mopac/step1_reactant2_charges.mop",
+        "charges_out": "experiment/vortioxetine/mopac/step1_reactant2_charges.out",
+        "pm6_mop": "experiment/vortioxetine/mopac/step1_reactant2_pm6.mop",
+        "pm6_out": "experiment/vortioxetine/mopac/step1_reactant2_pm6.out",
+        "pka_mop": "experiment/vortioxetine/mopac/step1_reactant2_pka.mop",
+        "pka_out": "experiment/vortioxetine/mopac/step1_reactant2_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": 14.89509,
+            "total_energy_eV": null,
+            "homo_eV": -9.362,
+            "ionization_potential_eV": 9.362287,
+            "dipole_debye": 2.79,
+            "molecular_weight": 232.0636,
+            "cosmo_area_A2": 185.5,
+            "cosmo_volume_A3": 189.9,
+            "lumo_eV": -0.898,
+            "homo_lumo_gap_eV": 8.464,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "I",
+        "7": "C",
+        "8": "C",
+        "9": "C",
+        "10": "H",
+        "11": "H",
+        "12": "H",
+        "13": "H",
+        "14": "H",
+        "15": "H",
+        "16": "H",
+        "17": "H",
+        "18": "H"
+      }
+    },
+    {
+      "label": "step1_product",
+      "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "files": {
+        "charges_mop": "experiment/vortioxetine/mopac/step1_product_charges.mop",
+        "charges_out": "experiment/vortioxetine/mopac/step1_product_charges.out",
+        "pm6_mop": "experiment/vortioxetine/mopac/step1_product_pm6.mop",
+        "pm6_out": "experiment/vortioxetine/mopac/step1_product_pm6.out",
+        "pka_mop": "experiment/vortioxetine/mopac/step1_product_pka.mop",
+        "pka_out": "experiment/vortioxetine/mopac/step1_product_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": 31.36416,
+            "total_energy_eV": null,
+            "homo_eV": -8.932,
+            "ionization_potential_eV": 8.932365,
+            "dipole_debye": 4.846,
+            "molecular_weight": 293.2207,
+            "cosmo_area_A2": 270.45,
+            "cosmo_volume_A3": 302.96,
+            "lumo_eV": -0.583,
+            "homo_lumo_gap_eV": 8.349,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "S",
+        "7": "C",
+        "8": "C",
+        "9": "C",
+        "10": "C",
+        "11": "C",
+        "12": "C",
+        "13": "Br",
+        "14": "C",
+        "15": "C",
+        "16": "C",
+        "17": "H",
+        "18": "H",
+        "19": "H",
+        "20": "H",
+        "21": "H",
+        "22": "H",
+        "23": "H",
+        "24": "H",
+        "25": "H",
+        "26": "H",
+        "27": "H",
+        "28": "H",
+        "29": "H"
+      }
+    },
+    {
+      "label": "step2_reactant1",
+      "smiles": "C1CNCCN1",
+      "files": {
+        "charges_mop": "experiment/vortioxetine/mopac/step2_reactant1_charges.mop",
+        "charges_out": "experiment/vortioxetine/mopac/step2_reactant1_charges.out",
+        "pm6_mop": "experiment/vortioxetine/mopac/step2_reactant1_pm6.mop",
+        "pm6_out": "experiment/vortioxetine/mopac/step2_reactant1_pm6.out",
+        "pka_mop": "experiment/vortioxetine/mopac/step2_reactant1_pka.mop",
+        "pka_out": "experiment/vortioxetine/mopac/step2_reactant1_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": -5.62036,
+            "total_energy_eV": null,
+            "homo_eV": -9.104,
+            "ionization_potential_eV": 9.1042,
+            "dipole_debye": 0.884,
+            "molecular_weight": 86.1364,
+            "cosmo_area_A2": 127.41,
+            "cosmo_volume_A3": 120.08,
+            "lumo_eV": 2.802,
+            "homo_lumo_gap_eV": 11.906,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "N",
+        "4": "C",
+        "5": "C",
+        "6": "N",
+        "7": "H",
+        "8": "H",
+        "9": "H",
+        "10": "H",
+        "11": "H",
+        "12": "H",
+        "13": "H",
+        "14": "H",
+        "15": "H",
+        "16": "H"
+      }
+    },
+    {
+      "label": "step2_reactant2",
+      "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "files": {
+        "charges_mop": "experiment/vortioxetine/mopac/step2_reactant2_charges.mop",
+        "charges_out": "experiment/vortioxetine/mopac/step2_reactant2_charges.out",
+        "pm6_mop": "experiment/vortioxetine/mopac/step2_reactant2_pm6.mop",
+        "pm6_out": "experiment/vortioxetine/mopac/step2_reactant2_pm6.out",
+        "pka_mop": "experiment/vortioxetine/mopac/step2_reactant2_pka.mop",
+        "pka_out": "experiment/vortioxetine/mopac/step2_reactant2_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": 31.36416,
+            "total_energy_eV": null,
+            "homo_eV": -8.932,
+            "ionization_potential_eV": 8.932365,
+            "dipole_debye": 4.846,
+            "molecular_weight": 293.2207,
+            "cosmo_area_A2": 270.45,
+            "cosmo_volume_A3": 302.96,
+            "lumo_eV": -0.583,
+            "homo_lumo_gap_eV": 8.349,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "S",
+        "7": "C",
+        "8": "C",
+        "9": "C",
+        "10": "C",
+        "11": "C",
+        "12": "C",
+        "13": "Br",
+        "14": "C",
+        "15": "C",
+        "16": "C",
+        "17": "H",
+        "18": "H",
+        "19": "H",
+        "20": "H",
+        "21": "H",
+        "22": "H",
+        "23": "H",
+        "24": "H",
+        "25": "H",
+        "26": "H",
+        "27": "H",
+        "28": "H",
+        "29": "H"
+      }
+    },
+    {
+      "label": "step2_product",
+      "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "files": {
+        "charges_mop": "experiment/vortioxetine/mopac/step2_product_charges.mop",
+        "charges_out": "experiment/vortioxetine/mopac/step2_product_charges.out",
+        "pm6_mop": "experiment/vortioxetine/mopac/step2_product_pm6.mop",
+        "pm6_out": "experiment/vortioxetine/mopac/step2_product_pm6.out",
+        "pka_mop": "experiment/vortioxetine/mopac/step2_product_pka.mop",
+        "pka_out": "experiment/vortioxetine/mopac/step2_product_pka.out"
+      },
+      "stages": {
+        "charges": {
+          "returncode": 0,
+          "ended_normally": true,
+          "no_charges_found": true,
+          "ions": [],
+          "computed_charge": null
+        },
+        "pm6": {
+          "returncode": 0,
+          "ended_normally": true,
+          "keywords": "PM6 EPS=78.4 CHARGE=0",
+          "solvent": "COSMO, EPS=78.4 (물)",
+          "properties": {
+            "heat_of_formation_kcal_per_mol": 31.23881,
+            "total_energy_eV": null,
+            "homo_eV": -8.632,
+            "ionization_potential_eV": 8.632416,
+            "dipole_debye": 4.671,
+            "molecular_weight": 298.4452,
+            "cosmo_area_A2": 321.06,
+            "cosmo_volume_A3": 374.96,
+            "lumo_eV": -0.309,
+            "homo_lumo_gap_eV": 8.323,
+            "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+          }
+        },
+        "pka": {
+          "returncode": 0,
+          "ended_normally": true,
+          "charge_keyword": "CHARGE=0",
+          "hydroxyl_pka": [],
+          "note": "O-H 수소만 해당.",
+          "not_applicable": true,
+          "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+        }
+      },
+      "atom_symbols_1based": {
+        "1": "C",
+        "2": "C",
+        "3": "C",
+        "4": "C",
+        "5": "C",
+        "6": "S",
+        "7": "C",
+        "8": "C",
+        "9": "C",
+        "10": "C",
+        "11": "C",
+        "12": "C",
+        "13": "N",
+        "14": "C",
+        "15": "C",
+        "16": "N",
+        "17": "C",
+        "18": "C",
+        "19": "C",
+        "20": "C",
+        "21": "C",
+        "22": "H",
+        "23": "H",
+        "24": "H",
+        "25": "H",
+        "26": "H",
+        "27": "H",
+        "28": "H",
+        "29": "H",
+        "30": "H",
+        "31": "H",
+        "32": "H",
+        "33": "H",
+        "34": "H",
+        "35": "H",
+        "36": "H",
+        "37": "H",
+        "38": "H",
+        "39": "H",
+        "40": "H",
+        "41": "H",
+        "42": "H",
+        "43": "H"
+      }
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 4)              Fri Dec 11 19:52:06 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *
+ *
+ *
+ *                 CHARGE ON SYSTEM = 0
+ *
+ *
+ *
+ *  EPS=78.4   - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *******************************************************************************
+PM6 EPS=78.4 CHARGE=0
+ step2_product PM6 COSMO(water)
+ RDKit ETKDG + MMFF94, Cartesian coordinates in Angstrom
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+
+     1       C          5.39681500  *   0.91067600  *   1.89085500  *
+     2       C          4.10760400  *   0.73176700  *   1.14511600  *
+     3       C          2.90781300  *   0.55726000  *   1.83624600  *
+     4       C          1.70597500  *   0.42296400  *   1.13849800  *
+     5       C          1.67724800  *   0.46271900  *  -0.26321700  *
+     6       S          0.10452700  *   0.30148300  *  -1.11187600  *
+     7       C         -0.54484800  *  -1.24381100  *  -0.45954600  *
+     8       C          0.29129500  *  -2.37684100  *  -0.50813300  *
+     9       C         -0.14226000  *  -3.61634900  *  -0.03824500  *
+    10       C         -1.42464200  *  -3.74622800  *   0.47585900  *
+    11       C         -2.27037100  *  -2.63729500  *   0.51141600  *
+    12       C         -1.86017300  *  -1.37231300  *   0.04704100  *
+    13       N         -2.82216700  *  -0.35985700  *   0.11650700  *
+    14       C         -2.58488900  *   0.75910500  *   1.04514700  *
+    15       C         -2.83105200  *   2.13446300  *   0.38210800  *
+    16       N         -4.14024500  *   2.29190700  *  -0.28198000  *
+    17       C         -4.58835800  *   1.02937700  *  -0.90301200  *
+    18       C         -3.48456700  *  -0.02410100  *  -1.15222500  *
+    19       C          2.87883000  *   0.66217000  *  -0.97090300  *
+    20       C          2.92093200  *   0.73637400  *  -2.47385000  *
+    21       C          4.08196900  *   0.79714200  *  -0.25353200  *
+    22       H          5.37439200  *   0.37438100  *   2.84538600  *
+    23       H          6.23895500  *   0.51250500  *   1.31512700  *
+    24       H          5.57161100  *   1.97310300  *   2.08630100  *
+    25       H          2.89718600  *   0.52353400  *   2.92330600  *
+    26       H          0.78928200  *   0.28308000  *   1.70579700  *
+    27       H          1.29652800  *  -2.30286100  *  -0.91757800  *
+    28       H          0.52108700  *  -4.47604700  *  -0.07855300  *
+    29       H         -1.77425300  *  -4.70698600  *   0.84339300  *
+    30       H         -3.27750100  *  -2.75233500  *   0.90768900  *
+    31       H         -1.57673400  *   0.73741600  *   1.47292500  *
+    32       H         -3.27993900  *   0.64341000  *   1.88610000  *
+    33       H         -2.04838800  *   2.31925600  *  -0.36243400  *
+    34       H         -2.73174800  *   2.92096500  *   1.13816600  *
+    35       H         -4.05089300  *   3.01101100  *  -0.99860500  *
+    36       H         -5.34776800  *   0.59246100  *  -0.24276700  *
+    37       H         -5.09309200  *   1.25896200  *  -1.84826200  *
+    38       H         -2.77164800  *   0.36491900  *  -1.88800300  *
+    39       H         -3.94677000  *  -0.92208400  *  -1.58018600  *
+    40       H          2.55120000  *  -0.19539300  *  -2.91389100  *
+    41       H          2.32200000  *   1.57942700  *  -2.83284300  *
+    42       H          3.94267500  *   0.88438400  *  -2.84011100  *
+    43       H          5.01438200  *   0.95627600  *  -0.79323200  *
+
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM           X           Y           Z
+
+     1         C          5.3968      0.9107      1.8909
+     2         C          4.1076      0.7318      1.1451
+     3         C          2.9078      0.5573      1.8362
+     4         C          1.7060      0.4230      1.1385
+     5         C          1.6772      0.4627     -0.2632
+     6         S          0.1045      0.3015     -1.1119
+     7         C         -0.5448     -1.2438     -0.4595
+     8         C          0.2913     -2.3768     -0.5081
+     9         C         -0.1423     -3.6163     -0.0382
+    10         C         -1.4246     -3.7462      0.4759
+    11         C         -2.2704     -2.6373      0.5114
+    12         C         -1.8602     -1.3723      0.0470
+    13         N         -2.8222     -0.3599      0.1165
+    14         C         -2.5849      0.7591      1.0451
+    15         C         -2.8311      2.1345      0.3821
+    16         N         -4.1402      2.2919     -0.2820
+    17         C         -4.5884      1.0294     -0.9030
+    18         C         -3.4846     -0.0241     -1.1522
+    19         C          2.8788      0.6622     -0.9709
+    20         C          2.9209      0.7364     -2.4739
+    21         C          4.0820      0.7971     -0.2535
+    22         H          5.3744      0.3744      2.8454
+    23         H          6.2390      0.5125      1.3151
+    24         H          5.5716      1.9731      2.0863
+    25         H          2.8972      0.5235      2.9233
+    26         H          0.7893      0.2831      1.7058
+    27         H          1.2965     -2.3029     -0.9176
+    28         H          0.5211     -4.4760     -0.0786
+    29         H         -1.7743     -4.7070      0.8434
+    30         H         -3.2775     -2.7523      0.9077
+    31         H         -1.5767      0.7374      1.4729
+    32         H         -3.2799      0.6434      1.8861
+    33         H         -2.0484      2.3193     -0.3624
+    34         H         -2.7317      2.9210      1.1382
+    35         H         -4.0509      3.0110     -0.9986
+    36         H         -5.3478      0.5925     -0.2428
+    37         H         -5.0931      1.2590     -1.8483
+    38         H         -2.7716      0.3649     -1.8880
+    39         H         -3.9468     -0.9221     -1.5802
+    40         H          2.5512     -0.1954     -2.9139
+    41         H          2.3220      1.5794     -2.8328
+    42         H          3.9427      0.8844     -2.8401
+    43         H          5.0144      0.9563     -0.7932
+
+ General Reference for PM6:
+ "Optimization of Parameters for Semiempirical Methods V: Modification of NDDO Approximations
+ and Application to 70 Elements", J. J. P. Stewart, J. Mol. Mod., 13, 1173-1213 (2007)
+ URL: https://link.springer.com/article/10.1007/s00894-007-0233-4
+
+           Empirical Formula: C18 H22 N2 S  =    43 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+      RHF CALCULATION, NO. OF DOUBLY OCCUPIED LEVELS = 55
+
+
+          Geometry optimization using L-BFGS
+ CYCLE:     1 TIME:   0.117 TIME LEFT:  2.00D  GRAD.:    98.103 HEAT:  39.56621
+ CYCLE:     2 TIME:   0.039 TIME LEFT:  2.00D  GRAD.:    96.735 HEAT:  39.48097
+ CYCLE:     3 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:    32.382 HEAT:  34.73487
+ CYCLE:     4 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    96.718 HEAT:  39.48101
+ CYCLE:     5 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    65.603 HEAT:  37.57644
+ CYCLE:     6 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:   331.099 HEAT:  71.09426
+ CYCLE:     7 TIME:   0.094 TIME LEFT:  2.00D  GRAD.:    33.026 HEAT:  34.38773
+ CYCLE:     8 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:    29.364 HEAT:  34.21889
+ CYCLE:     9 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:    27.573 HEAT:  34.10553
+ CYCLE:    10 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:    22.893 HEAT:  33.85098
+ CYCLE:    11 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:    32.261 HEAT:  33.81468
+ CYCLE:    12 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:    22.700 HEAT:  33.70057
+ CYCLE:    13 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    21.577 HEAT:  33.64246
+ CYCLE:    14 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:    22.268 HEAT:  33.55711
+ CYCLE:    15 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    21.675 HEAT:  33.46749
+ CYCLE:    16 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:    29.379 HEAT:  33.42831
+ CYCLE:    17 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    11.648 HEAT:  33.18574
+ CYCLE:    18 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     8.616 HEAT:  33.04309
+ CYCLE:    19 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:    10.674 HEAT:  32.91043
+ CYCLE:    20 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:    11.936 HEAT:  32.80971
+ CYCLE:    21 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     9.192 HEAT:  32.74805
+ CYCLE:    22 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     8.403 HEAT:  32.58786
+ CYCLE:    23 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    12.602 HEAT:  32.54586
+ CYCLE:    24 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     9.691 HEAT:  32.56961
+ CYCLE:    25 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     5.862 HEAT:  32.51210
+ CYCLE:    26 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     6.101 HEAT:  32.45889
+ CYCLE:    27 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     7.018 HEAT:  32.41920
+ CYCLE:    28 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     6.320 HEAT:  32.36693
+ CYCLE:    29 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     6.195 HEAT:  32.33228
+ CYCLE:    30 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.179 HEAT:  32.32451
+ CYCLE:    31 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     3.634 HEAT:  32.31195
+ CYCLE:    32 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     5.380 HEAT:  32.28656
+ CYCLE:    33 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.787 HEAT:  32.27649
+ CYCLE:    34 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     7.951 HEAT:  32.26860
+ CYCLE:    35 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.689 HEAT:  32.24316
+ CYCLE:    36 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.082 HEAT:  32.22518
+ CYCLE:    37 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     5.052 HEAT:  32.19288
+ CYCLE:    38 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     8.648 HEAT:  32.12754
+ CYCLE:    39 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.453 HEAT:  32.10755
+ CYCLE:    40 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     3.676 HEAT:  32.08304
+ CYCLE:    41 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.687 HEAT:  32.05758
+ CYCLE:    42 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     9.821 HEAT:  32.00097
+ CYCLE:    43 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.992 HEAT:  31.94567
+ CYCLE:    44 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     4.156 HEAT:  31.90970
+ CYCLE:    45 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     5.645 HEAT:  31.84561
+ CYCLE:    46 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:    10.337 HEAT:  31.70042
+ CYCLE:    47 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     6.581 HEAT:  31.58263
+ CYCLE:    48 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     5.289 HEAT:  31.73448
+ CYCLE:    49 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     5.650 HEAT:  31.69519
+ CYCLE:    50 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     9.156 HEAT:  31.67673
+ CYCLE:    51 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     5.962 HEAT:  31.60955
+ CYCLE:    52 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     4.475 HEAT:  31.58656
+ CYCLE:    53 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     5.071 HEAT:  31.58848
+ CYCLE:    54 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     6.698 HEAT:  31.53572
+ CYCLE:    55 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     4.831 HEAT:  31.50710
+ CYCLE:    56 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     4.279 HEAT:  31.47701
+ CYCLE:    57 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     8.032 HEAT:  31.44173
+ CYCLE:    58 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     4.206 HEAT:  31.39386
+ CYCLE:    59 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     4.696 HEAT:  31.37300
+ CYCLE:    60 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     5.325 HEAT:  31.31241
+ CYCLE:    61 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:    11.889 HEAT:  31.34755
+ CYCLE:    62 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     3.577 HEAT:  31.30925
+ CYCLE:    63 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     2.687 HEAT:  31.29921
+ CYCLE:    64 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.842 HEAT:  31.30290
+ CYCLE:    65 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     4.688 HEAT:  31.29657
+ CYCLE:    66 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     4.022 HEAT:  31.28429
+ CYCLE:    67 TIME:   0.047 TIME LEFT:  2.00D  GRAD.:     2.785 HEAT:  31.27159
+ CYCLE:    68 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.347 HEAT:  31.25523
+ CYCLE:    69 TIME:   0.086 TIME LEFT:  2.00D  GRAD.:     2.819 HEAT:  31.24771
+ CYCLE:    70 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     6.723 HEAT:  31.25622
+ CYCLE:    71 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     2.093 HEAT:  31.25110
+ CYCLE:    72 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     1.877 HEAT:  31.24347
+ CYCLE:    73 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.171 HEAT:  31.23877
+ CYCLE:    74 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     5.264 HEAT:  31.25015
+ CYCLE:    75 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.059 HEAT:  31.24853
+ CYCLE:    76 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.751 HEAT:  31.24493
+ CYCLE:    77 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     1.942 HEAT:  31.24898
+ CYCLE:    78 TIME:   0.094 TIME LEFT:  2.00D  GRAD.:     5.009 HEAT:  31.27039
+ CYCLE:    79 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     1.627 HEAT:  31.26632
+ CYCLE:    80 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     1.148 HEAT:  31.26603
+ CYCLE:    81 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     1.460 HEAT:  31.26462
+ CYCLE:    82 TIME:   0.055 TIME LEFT:  2.00D  GRAD.:     1.586 HEAT:  31.26663
+ CYCLE:    83 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     4.280 HEAT:  31.27838
+ CYCLE:    84 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.330 HEAT:  31.27626
+ CYCLE:    85 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.079 HEAT:  31.27429
+ CYCLE:    86 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.995 HEAT:  31.27153
+ CYCLE:    87 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.010 HEAT:  31.25625
+ CYCLE:    88 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.533 HEAT:  31.25699
+ CYCLE:    89 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     1.976 HEAT:  31.25283
+ CYCLE:    90 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     2.958 HEAT:  31.25373
+ CYCLE:    91 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     1.913 HEAT:  31.24846
+ CYCLE:    92 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     1.788 HEAT:  31.24413
+ CYCLE:    93 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.178 HEAT:  31.24381
+ CYCLE:    94 TIME:   0.070 TIME LEFT:  2.00D  GRAD.:     2.953 HEAT:  31.24270
+ CYCLE:    95 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     2.654 HEAT:  31.24749
+ CYCLE:    96 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     4.669 HEAT:  31.27297
+ CYCLE:    97 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     7.751 HEAT:  31.28766
+ CYCLE:    98 TIME:   0.062 TIME LEFT:  2.00D  GRAD.:     2.091 HEAT:  31.27606
+ CYCLE:    99 TIME:   0.078 TIME LEFT:  2.00D  GRAD.:     1.771 HEAT:  31.27568
+ CYCLE:   100 TIME:   0.086 TIME LEFT:  2.00D  GRAD.:     0.982 HEAT:  31.27555
+
+
+          CURRENT BEST VALUE OF HEAT OF FORMATION =     31.238809
+
+ PM6 EPS=78.4 CHARGE=0
+ step2_product PM6 COSMO(water)
+ RDKit ETKDG + MMFF94, Cartesian coordinates in Angstrom
+  C     5.40428949 +1   0.95309442 +1   1.80394077 +1
+  C     4.07834390 +1   0.80271554 +1   1.14076994 +1
+  C     2.91480009 +1   0.63947834 +1   1.91644204 +1
+  C     1.67936106 +1   0.47858610 +1   1.29415167 +1
+  C     1.59741673 +1   0.48607597 +1  -0.10164349 +1
+  S     0.02208963 +1   0.32917066 +1  -0.86681211 +1
+  C    -0.55244645 +1  -1.25099658 +1  -0.34893317 +1
+  C     0.33795826 +1  -2.32993218 +1  -0.39993253 +1
+  C    -0.09856633 +1  -3.61216023 +1  -0.07038943 +1
+  C    -1.43347508 +1  -3.81765537 +1   0.30006961 +1
+  C    -2.31895533 +1  -2.74516211 +1   0.35587647 +1
+  C    -1.88630586 +1  -1.43577330 +1   0.04456216 +1
+  N    -2.92295752 +1  -0.42872257 +1   0.19272154 +1
+  C    -2.57845553 +1   0.76130699 +1   1.03143829 +1
+  C    -2.57026338 +1   2.12059661 +1   0.30887848 +1
+  N    -3.77695930 +1   2.37383145 +1  -0.54735589 +1
+  C    -4.50303855 +1   1.11880383 +1  -0.90253284 +1
+  C    -3.56248885 +1  -0.07879410 +1  -1.11760092 +1
+  C     2.73968247 +1   0.66524090 +1  -0.89765636 +1
+  C     2.66043996 +1   0.69253766 +1  -2.38436454 +1
+  C     3.97922481 +1   0.82734745 +1  -0.25739794 +1
+  H     5.46220853 +1   0.41375617 +1   2.76113828 +1
+  H     6.23415583 +1   0.58627859 +1   1.18186979 +1
+  H     5.62152471 +1   2.01079952 +1   2.02580934 +1
+  H     2.97920894 +1   0.63497235 +1   3.00403672 +1
+  H     0.78157477 +1   0.33918415 +1   1.90234390 +1
+  H     1.37848818 +1  -2.17345247 +1  -0.69692937 +1
+  H     0.59589527 +1  -4.45184710 +1  -0.10156553 +1
+  H    -1.78047162 +1  -4.82246148 +1   0.54941714 +1
+  H    -3.35802031 +1  -2.90716082 +1   0.64925338 +1
+  H    -1.60796701 +1   0.61752039 +1   1.55348089 +1
+  H    -3.36179637 +1   0.77999457 +1   1.82871453 +1
+  H    -1.63608061 +1   2.23190344 +1  -0.28389697 +1
+  H    -2.54852412 +1   2.93193219 +1   1.07325169 +1
+  H    -3.45154509 +1   2.81870145 +1  -1.42180762 +1
+  H    -5.21979025 +1   0.89416119 +1  -0.07970325 +1
+  H    -5.11332702 +1   1.29478388 +1  -1.81475850 +1
+  H    -2.82225748 +1   0.14552602 +1  -1.91496350 +1
+  H    -4.13811142 +1  -0.96938924 +1  -1.45529440 +1
+  H     2.14340567 +1  -0.19302611 +1  -2.78773306 +1
+  H     2.10417654 +1   1.57331864 +1  -2.74362394 +1
+  H     3.64960877 +1   0.72741081 +1  -2.86415728 +1
+  H     4.87794992 +1   0.96750039 +1  -0.85911498 +1
+
+
+
+ -------------------------------------------------------------------------------
+ PM6 EPS=78.4 CHARGE=0
+ step2_product PM6 COSMO(water)
+ RDKit ETKDG + MMFF94, Cartesian coordinates in Angstrom
+
+
+     HERBERTS TEST WAS SATISFIED IN BFGS                      
+     SCF FIELD WAS ACHIEVED                                   
+
+
+                              PM6 CALCULATION
+                                                       MOPAC v23.2.6 Windows
+                                                       Fri Dec 11 19:52:12 2026
+
+
+
+
+          FINAL HEAT OF FORMATION =         31.23881 KCAL/MOL =     130.70318 KJ/MOL
+          VAN DER WAALS AREA      =        321.06 SQUARE ANGSTROMS
+
+
+
+          DIELECTRIC ENERGY       =         -0.53233 EV
+          COSMO AREA              =        321.06 SQUARE ANGSTROMS
+          COSMO VOLUME            =        374.96 CUBIC ANGSTROMS
+
+          GRADIENT NORM           =          2.17092          =       0.33106 PER ATOM
+          IONIZATION POTENTIAL    =          8.632416 EV
+          HOMO LUMO ENERGIES (EV) =         -8.632 -0.309
+          NO. OF FILLED LEVELS    =         55
+          MOLECULAR WEIGHT        =        298.4452         POINT GROUP:  C1  
+
+          MOLECULAR DIMENSIONS (Angstroms)
+
+            Atom       Atom       Distance
+            H    37    H    23    11.75785
+            H    29    H    41     7.77612
+            H    40    H    34     5.71985
+
+
+          SCF CALCULATIONS        =        102
+
+          WALL-CLOCK TIME         =      6.281 SECONDS
+          COMPUTATION TIME        =     10.562 SECONDS
+
+
+
+       FINAL  POINT  AND  DERIVATIVES
+
+   PARAMETER     ATOM    TYPE            VALUE        GRADIENT
+      1          1  C    CARTESIAN X     5.404289     -0.005513  KCAL/ANGSTROM
+      2          1  C    CARTESIAN Y     0.953094     -0.056435  KCAL/ANGSTROM
+      3          1  C    CARTESIAN Z     1.803941      0.030228  KCAL/ANGSTROM
+      4          2  C    CARTESIAN X     4.078344      0.190391  KCAL/ANGSTROM
+      5          2  C    CARTESIAN Y     0.802716     -0.136599  KCAL/ANGSTROM
+      6          2  C    CARTESIAN Z     1.140770      0.113736  KCAL/ANGSTROM
+      7          3  C    CARTESIAN X     2.914800     -0.173391  KCAL/ANGSTROM
+      8          3  C    CARTESIAN Y     0.639478      0.248467  KCAL/ANGSTROM
+      9          3  C    CARTESIAN Z     1.916442      0.085138  KCAL/ANGSTROM
+     10          4  C    CARTESIAN X     1.679361     -0.063556  KCAL/ANGSTROM
+     11          4  C    CARTESIAN Y     0.478586      0.025410  KCAL/ANGSTROM
+     12          4  C    CARTESIAN Z     1.294152      0.313146  KCAL/ANGSTROM
+     13          5  C    CARTESIAN X     1.597417     -0.047935  KCAL/ANGSTROM
+     14          5  C    CARTESIAN Y     0.486076     -0.086590  KCAL/ANGSTROM
+     15          5  C    CARTESIAN Z    -0.101643     -0.279099  KCAL/ANGSTROM
+     16          6  S    CARTESIAN X     0.022090     -0.074879  KCAL/ANGSTROM
+     17          6  S    CARTESIAN Y     0.329171     -0.180166  KCAL/ANGSTROM
+     18          6  S    CARTESIAN Z    -0.866812      0.005534  KCAL/ANGSTROM
+     19          7  C    CARTESIAN X    -0.552446     -0.310429  KCAL/ANGSTROM
+     20          7  C    CARTESIAN Y    -1.250997     -0.143768  KCAL/ANGSTROM
+     21          7  C    CARTESIAN Z    -0.348933     -0.108788  KCAL/ANGSTROM
+     22          8  C    CARTESIAN X     0.337958      0.174562  KCAL/ANGSTROM
+     23          8  C    CARTESIAN Y    -2.329932      0.664193  KCAL/ANGSTROM
+     24          8  C    CARTESIAN Z    -0.399933     -0.252743  KCAL/ANGSTROM
+     25          9  C    CARTESIAN X    -0.098566     -0.300760  KCAL/ANGSTROM
+     26          9  C    CARTESIAN Y    -3.612160     -0.311460  KCAL/ANGSTROM
+     27          9  C    CARTESIAN Z    -0.070389     -0.065699  KCAL/ANGSTROM
+     28         10  C    CARTESIAN X    -1.433475      0.168782  KCAL/ANGSTROM
+     29         10  C    CARTESIAN Y    -3.817655      0.364607  KCAL/ANGSTROM
+     30         10  C    CARTESIAN Z     0.300070     -0.096319  KCAL/ANGSTROM
+     31         11  C    CARTESIAN X    -2.318955      0.259484  KCAL/ANGSTROM
+     32         11  C    CARTESIAN Y    -2.745162     -0.892859  KCAL/ANGSTROM
+     33         11  C    CARTESIAN Z     0.355876      0.267350  KCAL/ANGSTROM
+     34         12  C    CARTESIAN X    -1.886306      0.358168  KCAL/ANGSTROM
+     35         12  C    CARTESIAN Y    -1.435773      0.434716  KCAL/ANGSTROM
+     36         12  C    CARTESIAN Z     0.044562     -0.319879  KCAL/ANGSTROM
+     37         13  N    CARTESIAN X    -2.922958      0.070326  KCAL/ANGSTROM
+     38         13  N    CARTESIAN Y    -0.428723      0.118214  KCAL/ANGSTROM
+     39         13  N    CARTESIAN Z     0.192722     -0.008574  KCAL/ANGSTROM
+     40         14  C    CARTESIAN X    -2.578456     -0.024799  KCAL/ANGSTROM
+     41         14  C    CARTESIAN Y     0.761307     -0.073250  KCAL/ANGSTROM
+     42         14  C    CARTESIAN Z     1.031438     -0.085606  KCAL/ANGSTROM
+     43         15  C    CARTESIAN X    -2.570263      0.189998  KCAL/ANGSTROM
+     44         15  C    CARTESIAN Y     2.120597      0.086856  KCAL/ANGSTROM
+     45         15  C    CARTESIAN Z     0.308878      0.016958  KCAL/ANGSTROM
+     46         16  N    CARTESIAN X    -3.776959      0.060008  KCAL/ANGSTROM
+     47         16  N    CARTESIAN Y     2.373831     -0.193358  KCAL/ANGSTROM
+     48         16  N    CARTESIAN Z    -0.547356      0.088692  KCAL/ANGSTROM
+     49         17  C    CARTESIAN X    -4.503039     -0.044639  KCAL/ANGSTROM
+     50         17  C    CARTESIAN Y     1.118804     -0.219226  KCAL/ANGSTROM
+     51         17  C    CARTESIAN Z    -0.902533     -0.143648  KCAL/ANGSTROM
+     52         18  C    CARTESIAN X    -3.562489      0.070354  KCAL/ANGSTROM
+     53         18  C    CARTESIAN Y    -0.078794     -0.083126  KCAL/ANGSTROM
+     54         18  C    CARTESIAN Z    -1.117601      0.089619  KCAL/ANGSTROM
+     55         19  C    CARTESIAN X     2.739682     -0.057448  KCAL/ANGSTROM
+     56         19  C    CARTESIAN Y     0.665241      0.227789  KCAL/ANGSTROM
+     57         19  C    CARTESIAN Z    -0.897656      0.125017  KCAL/ANGSTROM
+     58         20  C    CARTESIAN X     2.660440     -0.043418  KCAL/ANGSTROM
+     59         20  C    CARTESIAN Y     0.692538     -0.031217  KCAL/ANGSTROM
+     60         20  C    CARTESIAN Z    -2.384365     -0.028321  KCAL/ANGSTROM
+     61         21  C    CARTESIAN X     3.979225     -0.158923  KCAL/ANGSTROM
+     62         21  C    CARTESIAN Y     0.827347      0.006959  KCAL/ANGSTROM
+     63         21  C    CARTESIAN Z    -0.257398     -0.284752  KCAL/ANGSTROM
+     64         22  H    CARTESIAN X     5.462209      0.019545  KCAL/ANGSTROM
+     65         22  H    CARTESIAN Y     0.413756     -0.074315  KCAL/ANGSTROM
+     66         22  H    CARTESIAN Z     2.761138     -0.020283  KCAL/ANGSTROM
+     67         23  H    CARTESIAN X     6.234156      0.026453  KCAL/ANGSTROM
+     68         23  H    CARTESIAN Y     0.586279     -0.164029  KCAL/ANGSTROM
+     69         23  H    CARTESIAN Z     1.181870     -0.011693  KCAL/ANGSTROM
+     70         24  H    CARTESIAN X     5.621525      0.230717  KCAL/ANGSTROM
+     71         24  H    CARTESIAN Y     2.010800     -0.066373  KCAL/ANGSTROM
+     72         24  H    CARTESIAN Z     2.025809      0.130480  KCAL/ANGSTROM
+     73         25  H    CARTESIAN X     2.979209     -0.375575  KCAL/ANGSTROM
+     74         25  H    CARTESIAN Y     0.634972      0.199632  KCAL/ANGSTROM
+     75         25  H    CARTESIAN Z     3.004037     -0.035879  KCAL/ANGSTROM
+     76         26  H    CARTESIAN X     0.781575     -0.004658  KCAL/ANGSTROM
+     77         26  H    CARTESIAN Y     0.339184     -0.199712  KCAL/ANGSTROM
+     78         26  H    CARTESIAN Z     1.902344      0.167332  KCAL/ANGSTROM
+     79         27  H    CARTESIAN X     1.378488     -0.092701  KCAL/ANGSTROM
+     80         27  H    CARTESIAN Y    -2.173452      0.045646  KCAL/ANGSTROM
+     81         27  H    CARTESIAN Z    -0.696929      0.066040  KCAL/ANGSTROM
+     82         28  H    CARTESIAN X     0.595895     -0.132570  KCAL/ANGSTROM
+     83         28  H    CARTESIAN Y    -4.451847      0.322584  KCAL/ANGSTROM
+     84         28  H    CARTESIAN Z    -0.101566      0.222178  KCAL/ANGSTROM
+     85         29  H    CARTESIAN X    -1.780472     -0.082398  KCAL/ANGSTROM
+     86         29  H    CARTESIAN Y    -4.822461      0.177694  KCAL/ANGSTROM
+     87         29  H    CARTESIAN Z     0.549417     -0.044768  KCAL/ANGSTROM
+     88         30  H    CARTESIAN X    -3.358020      0.271638  KCAL/ANGSTROM
+     89         30  H    CARTESIAN Y    -2.907161      0.078292  KCAL/ANGSTROM
+     90         30  H    CARTESIAN Z     0.649253      0.019440  KCAL/ANGSTROM
+     91         31  H    CARTESIAN X    -1.607967     -0.074679  KCAL/ANGSTROM
+     92         31  H    CARTESIAN Y     0.617520     -0.206485  KCAL/ANGSTROM
+     93         31  H    CARTESIAN Z     1.553481     -0.133741  KCAL/ANGSTROM
+     94         32  H    CARTESIAN X    -3.361796      0.056778  KCAL/ANGSTROM
+     95         32  H    CARTESIAN Y     0.779995      0.062003  KCAL/ANGSTROM
+     96         32  H    CARTESIAN Z     1.828715      0.238283  KCAL/ANGSTROM
+     97         33  H    CARTESIAN X    -1.636081      0.086519  KCAL/ANGSTROM
+     98         33  H    CARTESIAN Y     2.231903     -0.375620  KCAL/ANGSTROM
+     99         33  H    CARTESIAN Z    -0.283897     -0.203226  KCAL/ANGSTROM
+    100         34  H    CARTESIAN X    -2.548524      0.096824  KCAL/ANGSTROM
+    101         34  H    CARTESIAN Y     2.931932      0.105933  KCAL/ANGSTROM
+    102         34  H    CARTESIAN Z     1.073252     -0.077056  KCAL/ANGSTROM
+    103         35  H    CARTESIAN X    -3.451545     -0.086773  KCAL/ANGSTROM
+    104         35  H    CARTESIAN Y     2.818701      0.121781  KCAL/ANGSTROM
+    105         35  H    CARTESIAN Z    -1.421808      0.067054  KCAL/ANGSTROM
+    106         36  H    CARTESIAN X    -5.219790      0.122518  KCAL/ANGSTROM
+    107         36  H    CARTESIAN Y     0.894161     -0.217325  KCAL/ANGSTROM
+    108         36  H    CARTESIAN Z    -0.079703     -0.092311  KCAL/ANGSTROM
+    109         37  H    CARTESIAN X    -5.113327      0.048180  KCAL/ANGSTROM
+    110         37  H    CARTESIAN Y     1.294784      0.293751  KCAL/ANGSTROM
+    111         37  H    CARTESIAN Z    -1.814759     -0.020492  KCAL/ANGSTROM
+    112         38  H    CARTESIAN X    -2.822257      0.097615  KCAL/ANGSTROM
+    113         38  H    CARTESIAN Y     0.145526     -0.205068  KCAL/ANGSTROM
+    114         38  H    CARTESIAN Z    -1.914963      0.186877  KCAL/ANGSTROM
+    115         39  H    CARTESIAN X    -4.138111     -0.190807  KCAL/ANGSTROM
+    116         39  H    CARTESIAN Y    -0.969389      0.278561  KCAL/ANGSTROM
+    117         39  H    CARTESIAN Z    -1.455294     -0.027084  KCAL/ANGSTROM
+    118         40  H    CARTESIAN X     2.143406     -0.121072  KCAL/ANGSTROM
+    119         40  H    CARTESIAN Y    -0.193026     -0.032145  KCAL/ANGSTROM
+    120         40  H    CARTESIAN Z    -2.787733     -0.102009  KCAL/ANGSTROM
+    121         41  H    CARTESIAN X     2.104177     -0.153863  KCAL/ANGSTROM
+    122         41  H    CARTESIAN Y     1.573319      0.019273  KCAL/ANGSTROM
+    123         41  H    CARTESIAN Z    -2.743624      0.170627  KCAL/ANGSTROM
+    124         42  H    CARTESIAN X     3.649609      0.111233  KCAL/ANGSTROM
+    125         42  H    CARTESIAN Y     0.727411     -0.001231  KCAL/ANGSTROM
+    126         42  H    CARTESIAN Z    -2.864157      0.140841  KCAL/ANGSTROM
+    127         43  H    CARTESIAN X     4.877950     -0.089309  KCAL/ANGSTROM
+    128         43  H    CARTESIAN Y     0.967500      0.067999  KCAL/ANGSTROM
+    129         43  H    CARTESIAN Z    -0.859115     -0.102600  KCAL/ANGSTROM
+
+
+
+
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+
+     1       C          5.40428949  *   0.95309442  *   1.80394077  *
+     2       C          4.07834390  *   0.80271554  *   1.14076994  *
+     3       C          2.91480009  *   0.63947834  *   1.91644204  *
+     4       C          1.67936106  *   0.47858610  *   1.29415167  *
+     5       C          1.59741673  *   0.48607597  *  -0.10164349  *
+     6       S          0.02208963  *   0.32917066  *  -0.86681211  *
+     7       C         -0.55244645  *  -1.25099658  *  -0.34893317  *
+     8       C          0.33795826  *  -2.32993218  *  -0.39993253  *
+     9       C         -0.09856633  *  -3.61216023  *  -0.07038943  *
+    10       C         -1.43347508  *  -3.81765537  *   0.30006961  *
+    11       C         -2.31895533  *  -2.74516211  *   0.35587647  *
+    12       C         -1.88630586  *  -1.43577330  *   0.04456216  *
+    13       N         -2.92295752  *  -0.42872257  *   0.19272154  *
+    14       C         -2.57845553  *   0.76130699  *   1.03143829  *
+    15       C         -2.57026338  *   2.12059661  *   0.30887848  *
+    16       N         -3.77695930  *   2.37383145  *  -0.54735589  *
+    17       C         -4.50303855  *   1.11880383  *  -0.90253284  *
+    18       C         -3.56248885  *  -0.07879410  *  -1.11760092  *
+    19       C          2.73968247  *   0.66524090  *  -0.89765636  *
+    20       C          2.66043996  *   0.69253766  *  -2.38436454  *
+    21       C          3.97922481  *   0.82734745  *  -0.25739794  *
+    22       H          5.46220853  *   0.41375617  *   2.76113828  *
+    23       H          6.23415583  *   0.58627859  *   1.18186979  *
+    24       H          5.62152471  *   2.01079952  *   2.02580934  *
+    25       H          2.97920894  *   0.63497235  *   3.00403672  *
+    26       H          0.78157477  *   0.33918415  *   1.90234390  *
+    27       H          1.37848818  *  -2.17345247  *  -0.69692937  *
+    28       H          0.59589527  *  -4.45184710  *  -0.10156553  *
+    29       H         -1.78047162  *  -4.82246148  *   0.54941714  *
+    30       H         -3.35802031  *  -2.90716082  *   0.64925338  *
+    31       H         -1.60796701  *   0.61752039  *   1.55348089  *
+    32       H         -3.36179637  *   0.77999457  *   1.82871453  *
+    33       H         -1.63608061  *   2.23190344  *  -0.28389697  *
+    34       H         -2.54852412  *   2.93193219  *   1.07325169  *
+    35       H         -3.45154509  *   2.81870145  *  -1.42180762  *
+    36       H         -5.21979025  *   0.89416119  *  -0.07970325  *
+    37       H         -5.11332702  *   1.29478388  *  -1.81475850  *
+    38       H         -2.82225748  *   0.14552602  *  -1.91496350  *
+    39       H         -4.13811142  *  -0.96938924  *  -1.45529440  *
+    40       H          2.14340567  *  -0.19302611  *  -2.78773306  *
+    41       H          2.10417654  *   1.57331864  *  -2.74362394  *
+    42       H          3.64960877  *   0.72741081  *  -2.86415728  *
+    43       H          4.87794992  *   0.96750039  *  -0.85911498  *
+
+                             CARTESIAN COORDINATES
+
+   1    C        5.404289486     0.953094425     1.803940769
+   2    C        4.078343896     0.802715539     1.140769943
+   3    C        2.914800092     0.639478341     1.916442040
+   4    C        1.679361058     0.478586098     1.294151671
+   5    C        1.597416726     0.486075972    -0.101643489
+   6    S        0.022089629     0.329170665    -0.866812111
+   7    C       -0.552446450    -1.250996578    -0.348933167
+   8    C        0.337958258    -2.329932180    -0.399932531
+   9    C       -0.098566333    -3.612160229    -0.070389429
+  10    C       -1.433475084    -3.817655367     0.300069609
+  11    C       -2.318955330    -2.745162114     0.355876472
+  12    C       -1.886305857    -1.435773296     0.044562160
+  13    N       -2.922957522    -0.428722572     0.192721535
+  14    C       -2.578455533     0.761306987     1.031438295
+  15    C       -2.570263382     2.120596605     0.308878479
+  16    N       -3.776959301     2.373831448    -0.547355888
+  17    C       -4.503038551     1.118803832    -0.902532843
+  18    C       -3.562488855    -0.078794096    -1.117600920
+  19    C        2.739682469     0.665240898    -0.897656364
+  20    C        2.660439955     0.692537665    -2.384364543
+  21    C        3.979224805     0.827347452    -0.257397937
+  22    H        5.462208529     0.413756173     2.761138280
+  23    H        6.234155826     0.586278590     1.181869791
+  24    H        5.621524713     2.010799517     2.025809343
+  25    H        2.979208937     0.634972350     3.004036719
+  26    H        0.781574768     0.339184147     1.902343896
+  27    H        1.378488178    -2.173452473    -0.696929375
+  28    H        0.595895267    -4.451847103    -0.101565530
+  29    H       -1.780471619    -4.822461477     0.549417138
+  30    H       -3.358020306    -2.907160820     0.649253383
+  31    H       -1.607967013     0.617520386     1.553480891
+  32    H       -3.361796368     0.779994572     1.828714531
+  33    H       -1.636080613     2.231903444    -0.283896973
+  34    H       -2.548524115     2.931932190     1.073251695
+  35    H       -3.451545092     2.818701446    -1.421807619
+  36    H       -5.219790249     0.894161190    -0.079703253
+  37    H       -5.113327019     1.294783878    -1.814758502
+  38    H       -2.822257478     0.145526017    -1.914963496
+  39    H       -4.138111417    -0.969389237    -1.455294401
+  40    H        2.143405667    -0.193026115    -2.787733059
+  41    H        2.104176539     1.573318636    -2.743623942
+  42    H        3.649608772     0.727410809    -2.864157285
+  43    H        4.877949920     0.967500388    -0.859114982
+
+
+           Empirical Formula: C18 H22 N2 S  =    43 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+
+                  EIGENVALUES  
+ -31.95599 -31.07826 -30.33019 -29.65063 -29.24236 -27.55029 -26.74788 -26.45343
+ -26.01349 -25.31061 -24.28175 -23.67147 -23.04559 -22.67005 -21.49368 -21.16194
+ -20.70718 -19.73520 -18.96031 -17.99891 -17.03866 -16.75092 -16.35970 -16.22233
+ -15.93982 -15.54686 -15.46658 -15.29295 -14.95845 -14.78173 -14.32863 -14.23775
+ -14.13123 -14.03139 -13.71239 -13.63641 -13.33224 -13.21467 -13.13106 -12.96359
+ -12.77595 -12.62053 -12.54543 -12.43155 -12.12922 -11.96611 -11.90411 -11.09535
+ -10.38780  -9.91406  -9.81566  -9.58318  -9.38608  -9.02003  -8.63242  -0.30942
+  -0.17734   0.01022   0.14131   0.59388   0.74248   2.10056   2.15427   2.30435
+   2.65027   2.75657   2.86754   2.90305   3.00386   3.42412   3.72354   3.82490
+   3.84401   3.94742   4.19569   4.28821   4.38574   4.44513   4.58917   4.67280
+   4.68780   4.76197   4.86933   4.89267   4.91590   4.95866   5.06495   5.30979
+   5.40927   5.51435   5.54615   5.58866   5.61946   5.62792   5.70767   5.74717
+   5.76966   5.81463   5.90022   5.96773   6.01952   6.05012   6.08341   6.11149
+   6.16776   6.18654   6.24138   6.28993   6.60105   6.66306   6.69537
+
+
+              NET ATOMIC CHARGES AND DIPOLE CONTRIBUTIONS
+
+  ATOM NO.   TYPE          CHARGE      No. of ELECS.   s-Pop       p-Pop       d-Pop       
+    1          C          -0.541926        4.5419     1.08630     3.45563
+    2          C           0.213227        3.7868     1.08756     2.69922
+    3          C          -0.315004        4.3150     1.11212     3.20288
+    4          C          -0.034918        4.0349     1.10945     2.92546
+    5          C          -0.207670        4.2077     1.10359     3.10408
+    6          S          -0.066989        6.0670     1.91605     4.01934     0.13160
+    7          C          -0.144515        4.1445     1.11228     3.03223
+    8          C          -0.111078        4.1111     1.11029     3.00079
+    9          C          -0.188083        4.1881     1.10930     3.07879
+   10          C          -0.113529        4.1135     1.11000     3.00353
+   11          C          -0.212672        4.2127     1.11566     3.09702
+   12          C           0.170865        3.8291     1.08599     2.74315
+   13          N          -0.372772        5.3728     1.61345     3.75932
+   14          C          -0.125226        4.1252     1.09618     3.02905
+   15          C          -0.183906        4.1839     1.09985     3.08405
+   16          N          -0.470982        5.4710     1.63762     3.83337
+   17          C          -0.157120        4.1571     1.09643     3.06069
+   18          C          -0.157379        4.1574     1.10052     3.05686
+   19          C           0.208621        3.7914     1.08666     2.70472
+   20          C          -0.529952        4.5300     1.08509     3.44486
+   21          C          -0.359064        4.3591     1.11695     3.24211
+   22          H           0.181813        0.8182     0.81819
+   23          H           0.181243        0.8188     0.81876
+   24          H           0.187491        0.8125     0.81251
+   25          H           0.176508        0.8235     0.82349
+   26          H           0.160343        0.8397     0.83966
+   27          H           0.169091        0.8309     0.83091
+   28          H           0.167425        0.8326     0.83258
+   29          H           0.162086        0.8379     0.83791
+   30          H           0.176219        0.8238     0.82378
+   31          H           0.144561        0.8554     0.85544
+   32          H           0.145970        0.8540     0.85403
+   33          H           0.146309        0.8537     0.85369
+   34          H           0.147427        0.8526     0.85257
+   35          H           0.233440        0.7666     0.76656
+   36          H           0.153683        0.8463     0.84632
+   37          H           0.146855        0.8531     0.85314
+   38          H           0.134934        0.8651     0.86507
+   39          H           0.151930        0.8481     0.84807
+   40          H           0.187186        0.8128     0.81281
+   41          H           0.185913        0.8141     0.81409
+   42          H           0.176971        0.8230     0.82303
+   43          H           0.182674        0.8173     0.81733
+ DIPOLE           X         Y         Z       TOTAL
+ POINT-CHG.     2.852    -1.095     0.051     3.056
+ HYBRID         1.545    -0.261    -0.849     1.783
+ SUM            4.397    -1.356    -0.799     4.671
+
+
+          ATOMIC ORBITAL ELECTRON POPULATIONS
+
+     Atom    s        px        py        pz      x^2-y^2     xz        z^2       yz        xy
+    1  C   1.08630   1.07914   1.20052   1.17597
+    2  C   1.08756   0.92202   0.84928   0.92791
+    3  C   1.11212   0.99389   1.11109   1.09790
+    4  C   1.10945   1.03339   0.91487   0.97721
+    5  C   1.10359   0.94826   1.16758   0.98824
+    6  S   1.91605   1.15502   1.20019   1.66413   0.03696   0.02301   0.01951   0.01420   0.03792
+    7  C   1.11228   1.00643   0.95069   1.07511
+    8  C   1.11029   1.06152   0.96159   0.97767
+    9  C   1.10930   1.02230   1.03709   1.01940
+   10  C   1.11000   0.97795   1.05617   0.96940
+   11  C   1.11566   1.08376   0.97638   1.03688
+   12  C   1.08599   0.89286   0.91618   0.93411
+   13  N   1.61345   1.34220   1.18971   1.22741
+   14  C   1.09618   1.13926   0.89259   0.99720
+   15  C   1.09985   0.98324   1.03892   1.06189
+   16  N   1.63762   1.28883   1.26614   1.27840
+   17  C   1.09643   1.01581   0.90520   1.13968
+   18  C   1.10052   1.05757   1.06854   0.93075
+   19  C   1.08666   0.92183   0.85858   0.92431
+   20  C   1.08509   1.20480   1.20223   1.03784
+   21  C   1.11695   1.07293   1.13481   1.03437
+   22  H   0.81819
+   23  H   0.81876
+   24  H   0.81251
+   25  H   0.82349
+   26  H   0.83966
+   27  H   0.83091
+   28  H   0.83258
+   29  H   0.83791
+   30  H   0.82378
+   31  H   0.85544
+   32  H   0.85403
+   33  H   0.85369
+   34  H   0.85257
+   35  H   0.76656
+   36  H   0.84632
+   37  H   0.85314
+   38  H   0.86507
+   39  H   0.84807
+   40  H   0.81281
+   41  H   0.81409
+   42  H   0.82303
+   43  H   0.81733
+
+ **********************
+ *                    *
+ * JOB ENDED NORMALLY *
+ *                    *
+ **********************
+
+
+
+ TOTAL JOB TIME:             6.29 SECONDS
+
+ == MOPAC DONE ==

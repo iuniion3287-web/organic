@@ -1,0 +1,90 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM7 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 4)              Fri Dec 11 19:51:55 2026  *
+ *  CHARGES    - IDENTIFY AND PRINT CHARGED ATOMS
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *******************************************************************************
+CHARGES
+ step1_reactant1 charge check
+ RDKit ETKDG + MMFF94, Cartesian coordinates in Angstrom
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+
+     1       S          2.71072600  *  -0.65559500  *  -0.66634900  *
+     2       C          1.00727400  *  -0.28668400  *  -0.26787800  *
+     3       C          0.04940400  *  -1.25636200  *  -0.59776400  *
+     4       C         -1.30388200  *  -1.04789000  *  -0.32102000  *
+     5       C         -1.71608300  *   0.13345200  *   0.28932800  *
+     6       C         -0.77571500  *   1.10755600  *   0.62361400  *
+     7       C          0.58129000  *   0.90114400  *   0.34734900  *
+     8      Br          1.78612700  *   2.28777600  *   0.84086500  *
+     9       H          3.22488500  *   0.49080800  *  -0.19472300  *
+    10       H          0.35011100  *  -2.18704600  *  -1.07544000  *
+    11       H         -2.03433300  *  -1.80970400  *  -0.58311100  *
+    12       H         -2.76926300  *   0.29656600  *   0.50511100  *
+    13       H         -1.11054000  *   2.02597800  *   1.10001900  *
+
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM           X           Y           Z
+
+     1         S          2.7107     -0.6556     -0.6663
+     2         C          1.0073     -0.2867     -0.2679
+     3         C          0.0494     -1.2564     -0.5978
+     4         C         -1.3039     -1.0479     -0.3210
+     5         C         -1.7161      0.1335      0.2893
+     6         C         -0.7757      1.1076      0.6236
+     7         C          0.5813      0.9011      0.3473
+     8        Br          1.7861      2.2878      0.8409
+     9         H          3.2249      0.4908     -0.1947
+    10         H          0.3501     -2.1870     -1.0754
+    11         H         -2.0343     -1.8097     -0.5831
+    12         H         -2.7693      0.2966      0.5051
+    13         H         -1.1105      2.0260      1.1000
+
+ General Reference for PM7:
+ "Optimization of Parameters for Semiempirical Methods VI: More Modifications to the 
+ NDDO Approximations and Re-optimization of Parameters", J. J. P. Stewart, J. Mol. Mod., 1:32, 19 (2013)
+ https://link.springer.com/article/10.1007/s00894-012-1667-x
+
+           Empirical Formula: C6 H5 S Br  =    13 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   Cs  
+
+          NO CHARGES FOUND.
+
+          JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED
+
+ ******************************************************************************
+ *                                                                            *
+ *     Error and normal termination messages reported in this calculation     *
+ *                                                                            *
+ * JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED                        *
+ * JOB ENDED NORMALLY                                                         *
+ *                                                                            *
+ ******************************************************************************
+
+
+
+ TOTAL JOB TIME:             0.00 SECONDS
+
+ == MOPAC DONE ==

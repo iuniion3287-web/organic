@@ -1,0 +1,75 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 4)              Fri Dec 11 19:52:02 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *
+ *
+ *
+ *                 CHARGE ON SYSTEM = 0
+ *
+ *
+ *
+EPS=78.4       - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  PKA        - PRINT pKa FOR MOST ACIDIC HYDROGEN
+ *******************************************************************************
+PM6 pKa CHARGE=0
+ step2_reactant1 O-H pKa
+ RDKit ETKDG + MMFF94, Cartesian coordinates in Angstrom
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+
+     1       C         -0.96263800  *   0.46547500  *  -0.87249200  *
+     2       C         -1.22665500  *  -0.59377400  *   0.21755100  *
+     3       N         -0.05468700  *  -1.41033400  *   0.57129500  *
+     4       C          1.20618600  *  -0.69944000  *   0.29372800  *
+     5       C          1.08686100  *   0.83382000  *   0.39224600  *
+     6       N          0.11611600  *   1.41393700  *  -0.55291800  *
+     7       H         -1.88295700  *   1.02687900  *  -1.06955800  *
+     8       H         -0.70402800  *  -0.04277900  *  -1.80966900  *
+     9       H         -1.57957500  *  -0.09104800  *   1.12651300  *
+    10       H         -2.03814800  *  -1.25666600  *  -0.10346400  *
+    11       H         -0.06064600  *  -2.27010600  *   0.02356800  *
+    12       H          1.55365900  *  -0.96692100  *  -0.71246400  *
+    13       H          1.96669000  *  -1.05499800  *   0.99712700  *
+    14       H          2.06497400  *   1.29126700  *   0.20896400  *
+    15       H          0.79573400  *   1.10460200  *   1.41529400  *
+    16       H         -0.28088600  *   2.25008700  *  -0.12572200  *
+
+
+          A request was made to print the pKa values for this system,
+          but there are no hydrogen atoms attached to an oxygen atom,
+          so the pKa calculation cannot be completed.
+
+
+          No '-O-H' groups found.  pKa cannot be calculated
+
+ ******************************************************************************
+ *                                                                            *
+ *     Error and normal termination messages reported in this calculation     *
+ *                                                                            *
+ * No '-O-H' groups found.  pKa cannot be calculated                          *
+ * JOB ENDED NORMALLY                                                         *
+ *                                                                            *
+ ******************************************************************************
+
+
+
+ TOTAL JOB TIME:             0.00 SECONDS
+
+ == MOPAC DONE ==

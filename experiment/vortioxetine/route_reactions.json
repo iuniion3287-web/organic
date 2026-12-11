@@ -1,0 +1,72 @@
+{
+  "target": "vortioxetine",
+  "target_name_ko": "보르티옥세틴",
+  "target_smiles": "CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C",
+  "model": {
+    "name": "AiZynthFinder",
+    "version": "4.4.1",
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "config": "C:/Users/JSD/Desktop/organic/model_data/config.yml",
+    "expansion_policy": "uspto",
+    "stock": "zinc"
+  },
+  "search": {
+    "iterations_requested": 500,
+    "time_limit_s": 600,
+    "random_seed": 42,
+    "elapsed_s": 46.579
+  },
+  "route_selection": {
+    "rule": "cn_coupling",
+    "chosen_route_index": 8,
+    "reason": "아릴 할라이드 + 아민 C-N 커플링 단계를 포함하는 경로 중, 단계 수가 가장 적고 그 중 가장 약한 단계의 정책 확률이 가장 높은 경로. 수율 모델(Yield-BERT, DRFP)의 학습 반응군이 그 반응이라, 이 경로를 골라야 수율까지 비교할 수 있다.",
+    "n_routes_saved": 25,
+    "alternatives_file": "experiment/vortioxetine/route_alternatives.json",
+    "caveat": "선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니다."
+  },
+  "steps": [
+    {
+      "retro_depth": 1,
+      "reaction_smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "reactants": [
+        "Sc1ccccc1Br",
+        "Cc1ccc(I)c(C)c1"
+      ],
+      "product": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "template_code": 13117,
+      "policy_probability": 0.9334999918937683,
+      "classification": "0.0 Unrecognized",
+      "precursors_in_stock": [
+        true,
+        true
+      ],
+      "forward_step": 1
+    },
+    {
+      "retro_depth": 0,
+      "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "reactants": [
+        "C1CNCCN1",
+        "Cc1ccc(Sc2ccccc2Br)c(C)c1"
+      ],
+      "product": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "template_code": 12413,
+      "policy_probability": 0.09319999814033508,
+      "classification": "0.0 Unrecognized",
+      "precursors_in_stock": [
+        true,
+        false
+      ],
+      "forward_step": 2
+    }
+  ],
+  "caveats": [
+    "policy_probability 는 템플릿 우선순위 점수다. 수율이나 실험 성공확률이 아니다.",
+    "in_stock 은 선택한 출발물질 목록에 있다는 뜻이며 실시간 재고가 아니다.",
+    "경로 구조가 맞아도 조건·선택성·안전성은 이 단계에서 판정하지 않는다."
+  ],
+  "source_files": {
+    "routes": "experiment/vortioxetine/aizynth_routes.json",
+    "stats": "experiment/vortioxetine/aizynth_stats.json"
+  }
+}

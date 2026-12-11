@@ -1,0 +1,51 @@
+{
+  "label": "acetic_acid",
+  "smiles": "CC(=O)O",
+  "files": {
+    "charges_mop": "experiment/mopac_validation/acetic_acid_charges.mop",
+    "charges_out": "experiment/mopac_validation/acetic_acid_charges.out",
+    "pka_mop": "experiment/mopac_validation/acetic_acid_pka.mop",
+    "pka_out": "experiment/mopac_validation/acetic_acid_pka.out"
+  },
+  "stages": {
+    "charges": {
+      "returncode": 0,
+      "ended_normally": true,
+      "no_charges_found": true,
+      "ions": [],
+      "computed_charge": null
+    },
+    "pka": {
+      "returncode": 0,
+      "ended_normally": true,
+      "charge_keyword": "CHARGE=0",
+      "hydroxyl_pka": [
+        {
+          "atom": 8,
+          "pka": 4.906
+        }
+      ],
+      "note": "O-H 수소만 해당. 값이 없으면 이 분자에 해당 수소가 없거나 계산이 중단된 것이다."
+    }
+  },
+  "atom_symbols_1based": {
+    "1": "C",
+    "2": "C",
+    "3": "O",
+    "4": "O",
+    "5": "H",
+    "6": "H",
+    "7": "H",
+    "8": "H"
+  },
+  "validation": {
+    "expected_pka": 4.96,
+    "expected_atom": 8,
+    "tolerance": 0.15,
+    "observed": {
+      "8": 4.906
+    },
+    "passed": true,
+    "reference": "수업자료 week4-2 'ACTUAL .out · pKa table'"
+  }
+}

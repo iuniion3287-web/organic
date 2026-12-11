@@ -1,0 +1,77 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM6 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 4)              Fri Dec 11 19:51:57 2026  *
+ *  PM6        - The PM6 Hamiltonian to be used
+ *
+ *
+ *
+ *                 CHARGE ON SYSTEM = 0
+ *
+ *
+ *
+EPS=78.4       - USE ANDREAS KLAMT'S COSMO IMPLICIT SOLVATION MODEL
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *  PKA        - PRINT pKa FOR MOST ACIDIC HYDROGEN
+ *******************************************************************************
+PM6 pKa CHARGE=0
+ step1_reactant2 O-H pKa
+ RDKit ETKDG + MMFF94, Cartesian coordinates in Angstrom
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+
+     1       C          2.62230600  *  -0.59077900  *  -0.34279600  *
+     2       C          1.26479800  *  -0.00483400  *  -0.08831300  *
+     3       C          1.11768600  *   1.36266000  *   0.15358400  *
+     4       C         -0.14991700  *   1.90842500  *   0.35873900  *
+     5       C         -1.28651900  *   1.09283300  *   0.31348900  *
+     6       I         -3.13813800  *   2.02846000  *   0.63746900  *
+     7       C         -1.16587300  *  -0.28240000  *   0.05714100  *
+     8       C         -2.34652200  *  -1.21104200  *  -0.01240900  *
+     9       C          0.12111800  *  -0.81345300  *  -0.14704300  *
+    10       H          2.84321800  *  -0.57111300  *  -1.41439300  *
+    11       H          3.39726600  *  -0.02828600  *   0.18850700  *
+    12       H          2.67293700  *  -1.62583300  *   0.01117100  *
+    13       H          1.98861400  *   2.01344000  *   0.18522100  *
+    14       H         -0.23524800  *   2.97525100  *   0.55069900  *
+    15       H         -2.03528800  *  -2.24071800  *  -0.22055200  *
+    16       H         -2.88241600  *  -1.22466100  *   0.94188600  *
+    17       H         -3.02484800  *  -0.91153200  *  -0.81753200  *
+    18       H          0.23682600  *  -1.87641800  *  -0.35486800  *
+
+
+          A request was made to print the pKa values for this system,
+          but there are no hydrogen atoms attached to an oxygen atom,
+          so the pKa calculation cannot be completed.
+
+
+          No '-O-H' groups found.  pKa cannot be calculated
+
+ ******************************************************************************
+ *                                                                            *
+ *     Error and normal termination messages reported in this calculation     *
+ *                                                                            *
+ * No '-O-H' groups found.  pKa cannot be calculated                          *
+ * JOB ENDED NORMALLY                                                         *
+ *                                                                            *
+ ******************************************************************************
+
+
+
+ TOTAL JOB TIME:             0.00 SECONDS
+
+ == MOPAC DONE ==
