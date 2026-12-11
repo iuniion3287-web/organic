@@ -1,7 +1,0 @@
-{
-  "tool_name": "Bash",
-  "tool_input_preview": "{\"command\":\"PY=\\\"C:/Users/JSD/miniconda3/envs/organic/python.exe\\\"; \\\"$PY\\\" -m pip install \\\"pyarrow==16.1.0\\\" 2>&1 | tail -5; \\\"$PY\\\" -c \\\"import numpy,pyarrow,rdkit;from aizynthfinder.aizynthfinder ...",
-  "error": "Exit code 139\n  Attempting uninstall: pyarrow\r\n    Found existing installation: pyarrow 26.0.1\r\n    Uninstalling pyarrow-26.0.1:\r\n      Successfully uninstalled pyarrow-26.0.1\r\nSuccessfully installed pyarrow-16.1.0\r\n/usr/bin/bash: line 1:  1029 Segmentation fault         \"$PY\" -c \"import numpy,pyarrow,rdkit;from aizynthfinder.aizynthfinder import AiZynthFinder;print('numpy',numpy.__version__);print('pyarrow',pyarrow.__version__);print('rdkit',rdkit.__version__);print('aizynth import OK')\"",
-  "timestamp": "2026-12-11T07:23:32.408Z",
-  "retry_count": 1
-}
