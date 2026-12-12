@@ -8,7 +8,11 @@
     "drfp_xgb_model": "C:/Users/JSD/Desktop/유기합성학/drfp/models/buchwald-hartwig-xgb-model.json",
     "doyle_xlsx": "C:/Users/JSD/Desktop/유기합성학/drfp/data/Dreher_and_Doyle_input_data.xlsx",
     "parrot_repo": "C:/Users/JSD/Desktop/유기합성학/Parrot",
-    "context_recommender_repo": "C:/Users/JSD/Desktop/유기합성학/context_recommender"
+    "context_recommender_repo": "C:/Users/JSD/Desktop/유기합성학/context_recommender",
+    "synthex_repo": "C:/Users/JSD/Desktop/organic/synthex",
+    "uv_exe": "C:/Users/JSD/miniconda3/envs/organic/Scripts/uv.exe",
+    "upstage_env_file": "C:/Users/JSD/Desktop/datamining_제출/.env",
+    "parrot_python": "C:/Users/JSD/miniconda3/envs/parrot/python.exe"
   },
   "services": {
     "askcos_context_url": "http://0.0.0.0:9901"

@@ -1,0 +1,4 @@
+﻿step,role,name_en,smiles,inchikey,cas,mp_C,bp_C,mp_source,bp_source,note
+1,reactant1,,NNc1ccc(S(N)(=O)=O)cc1,NBJSNAGTUCWQRO-UHFFFAOYSA-N,,,,,,
+1,reactant2,,Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1,WRZMHTIRFOFFPY-UHFFFAOYSA-N,,,,,,
+1,product,,Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1,RZEKVGVHFLEQIL-UHFFFAOYSA-N,,,,,,

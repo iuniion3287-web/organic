@@ -104,13 +104,27 @@ def run_parrot(parrot_repo: Path, python_exe: Path, rxns: list[str], workdir: Pa
             f"Parrot 학습 모델이 없다: {model_dir}\n"
             "Parrot 저장소에서 `python preprocess_script/download_data.py` 로 먼저 내려받는다."
         )
+    dataset_dir = parrot_repo / "dataset" / "source_dataset" / "USPTO_condition_final"
+    if not dataset_dir.exists():
+        raise MissingResource(
+            f"Parrot 조건 라벨 사전이 없다: {dataset_dir}\n"
+            "같은 download_data.py 가 USPTO_condition_final.zip 도 내려받는다."
+        )
 
+    outfile = workdir / "parrot_predicted_conditions.csv"
     proc = subprocess.run(
-        [str(python_exe), str(script), "--input_file", str(infile), "--output_dir", str(workdir)],
+        [
+            str(python_exe), str(script),
+            "--gpu", "-1",  # CPU
+            "--config_path", "configs/config_inference_use_uspto.yaml",
+            "--input_path", str(infile),
+            "--output_path", str(outfile),
+            "--num_workers", "2",
+        ],
         cwd=str(parrot_repo),
         capture_output=True,
         text=True,
-        timeout=3600,
+        timeout=7200,
     )
     (workdir / "parrot_stdout.log").write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr, encoding="utf-8")
     if proc.returncode != 0:
@@ -118,10 +132,9 @@ def run_parrot(parrot_repo: Path, python_exe: Path, rxns: list[str], workdir: Pa
             f"Parrot 실행이 실패했다 (종료코드 {proc.returncode}). 기록: {rel(workdir / 'parrot_stdout.log')}"
         )
 
-    csvs = sorted(workdir.glob("*.csv"))
-    if not csvs:
-        raise MissingResource(f"Parrot 결과 CSV 가 생기지 않았다: {rel(workdir)}")
-    with csvs[-1].open(encoding="utf-8", newline="") as f:
+    if not outfile.exists():
+        raise MissingResource(f"Parrot 결과 CSV 가 생기지 않았다: {rel(outfile)}")
+    with outfile.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 

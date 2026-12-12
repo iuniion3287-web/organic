@@ -1,0 +1,6 @@
+﻿step,role,name_en,smiles,inchikey,cas,mp_C,bp_C,mp_source,bp_source,note
+1,reactant1,,Sc1ccccc1Br,YUQUNWNSQDULTI-UHFFFAOYSA-N,,,,,,
+1,reactant2,,Cc1ccc(I)c(C)c1,BUNKQJAMHYKQIM-UHFFFAOYSA-N,,,,,,
+1,product,,Cc1ccc(Sc2ccccc2Br)c(C)c1,FGTISJUBEGSYIP-UHFFFAOYSA-N,,,,,,
+2,reactant1,,C1CNCCN1,GLUUGHFHXGJENI-UHFFFAOYSA-N,,,,,,
+2,product,,Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1,YQNWZWMKLDQSAC-UHFFFAOYSA-N,,,,,,
