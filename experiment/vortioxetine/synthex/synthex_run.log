@@ -1,0 +1,3 @@
+
+--- stderr ---
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 3 proposals for step 2: ValueError: step S2: op map ids [8, 9] not in any frontier mol (frontier size 2)

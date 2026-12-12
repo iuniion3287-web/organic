@@ -32,17 +32,6 @@
       ]
     },
     {
-      "step": "s3_yield",
-      "status": "ok",
-      "at": "2026-12-11T16:43:50+09:00",
-      "n_steps": 1,
-      "n_applicable": 0,
-      "condition_source": "training_defaults",
-      "outputs": [
-        "experiment/celecoxib/yield_results.json"
-      ]
-    },
-    {
       "step": "s4_depict",
       "status": "ok",
       "at": "2026-12-11T16:43:50+09:00",
@@ -63,7 +52,28 @@
         "experiment/celecoxib/mopac_results.json",
         "experiment/celecoxib/mopac"
       ]
+    },
+    {
+      "step": "s2_conditions",
+      "status": "ok",
+      "at": "2026-12-12T14:43:28+09:00",
+      "askcos": "ok",
+      "parrot": "failed: --skip-parrot 로 건너뜀",
+      "outputs": [
+        "experiment/celecoxib/conditions.json"
+      ]
+    },
+    {
+      "step": "s3_yield",
+      "status": "ok",
+      "at": "2026-12-12T14:45:01+09:00",
+      "n_steps": 1,
+      "n_applicable": 0,
+      "condition_source": "s2_conditions",
+      "outputs": [
+        "experiment/celecoxib/yield_results.json"
+      ]
     }
   ],
-  "updated": "2026-12-11T19:52:49+09:00"
+  "updated": "2026-12-12T14:45:01+09:00"
 }

@@ -151,13 +151,23 @@ def build_bh_inputs(reactants: list[str], product: str, conditions: dict) -> tup
                                그 뒤 `N~` 를 `[NH2]` 로 바꾼다.
     반환값은 (Yield-BERT 입력, DRFP 입력, 쓴 조건 성분).
     """
-    used = {
-        "palladium_catalyst": conditions.get("palladium_catalyst") or TRAINING_DEFAULTS["palladium_catalyst"],
-        "ligand": conditions.get("ligand") or TRAINING_DEFAULTS["ligand"],
-        "base": conditions.get("base") or TRAINING_DEFAULTS["base"],
-        "additive": conditions.get("additive") or TRAINING_DEFAULTS["additive"],
-    }
-    used["source"] = conditions.get("source", "training_defaults")
+    # 조건 예측이 일부 성분만 줄 때가 있다. 빈 자리는 학습 기본값으로 메우되,
+    # 어느 성분이 예측이고 어느 성분이 기본값인지 성분마다 적는다.
+    # 이 구분이 없으면 보고서가 조건 전부를 ASKCOS 가 고른 것처럼 읽게 된다.
+    predicted_source = conditions.get("source", "training_defaults")
+    used: dict = {}
+    per_component_source: dict = {}
+    for key in ("palladium_catalyst", "ligand", "base", "additive"):
+        value = conditions.get(key)
+        if value:
+            used[key] = value
+            per_component_source[key] = predicted_source
+        else:
+            used[key] = TRAINING_DEFAULTS[key]
+            per_component_source[key] = "training_defaults"
+    used["source_by_component"] = per_component_source
+    distinct = set(per_component_source.values())
+    used["source"] = distinct.pop() if len(distinct) == 1 else "mixed"
 
     parts = list(reactants) + [
         used[k] for k in ("palladium_catalyst", "ligand", "base", "additive") if used[k]

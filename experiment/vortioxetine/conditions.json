@@ -1,0 +1,369 @@
+{
+  "target": "vortioxetine",
+  "models": {
+    "askcos_context_recommender": {
+      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "endpoint": "http://0.0.0.0:9901/api/v2/condition/FP",
+      "model_version": "v2",
+      "version_note": "v2 를 먼저 부르고 서버가 500 을 내면 v1 으로 내려간다. v2 는 단계마다 수 GB 를 올려서, 메모리가 모자란 기기에서는 가중치 복원이 끊긴다.",
+      "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
+      "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
+      "status": "ok",
+      "error": null
+    },
+    "parrot": {
+      "repository": "https://github.com/wangxr0526/Parrot",
+      "score_meaning": "빔서치 순위 점수. 수율이 아니다.",
+      "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다.",
+      "status": "failed",
+      "error": "--skip-parrot 로 건너뜀"
+    }
+  },
+  "comparison_rule": "ASKCOS score 와 Parrot scores 는 정의가 다르다. 크기를 견주지 않는다.",
+  "steps": [
+    {
+      "forward_step": 1,
+      "reaction_smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "askcos": {
+        "conditions": [
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 15.710325241088867
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.009255100972950459
+              },
+              {
+                "name": "CC(C)(C)O[Na]",
+                "role": "base",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 3.2099292278289795
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.019779665395617485
+              }
+            ],
+            "temperature_K": 303.87454279661176,
+            "temperature_C": 30.7,
+            "score": 0.07500634459810733,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 16.121973037719727
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.014772896654903889
+              },
+              {
+                "name": "O=C(O[Cs])O[Cs]",
+                "role": "reagent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 1.54889976978302
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.03147976100444794
+              }
+            ],
+            "temperature_K": 310.84001419544217,
+            "temperature_C": 37.7,
+            "score": 0.005356281010816855,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 15.813982009887695
+              },
+              {
+                "name": "CC(C)(C)O[Na]",
+                "role": "base",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 3.398099422454834
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.021523859351873398
+              }
+            ],
+            "temperature_K": 301.24786253571506,
+            "temperature_C": 28.1,
+            "score": 0.003289164715981363,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 13.704580307006836
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.019084559753537178
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.026228467002511024
+              }
+            ],
+            "temperature_K": 304.38378018736836,
+            "temperature_C": 31.2,
+            "score": 0.0022693461772100437,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.013865185901522636
+              },
+              {
+                "name": "CC(C)(C)O[Na]",
+                "role": "base",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 3.149526596069336
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.025033004581928253
+              }
+            ],
+            "temperature_K": 300.7496636688709,
+            "temperature_C": 27.6,
+            "score": 0.0009815572873852526,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          }
+        ],
+        "error": null
+      },
+      "parrot": {
+        "rows": [],
+        "error": "--skip-parrot 로 건너뜀"
+      },
+      "for_yield_model": {
+        "source": "askcos_top1",
+        "basis": "ASKCOS 점수 1순위 조건",
+        "solvent": "Cc1ccccc1",
+        "palladium_catalyst": "[Pd]",
+        "base": "CC(C)(C)O[Na]",
+        "ligand": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+        "temperature_C": 30.7,
+        "model_version": "v2"
+      }
+    },
+    {
+      "forward_step": 2,
+      "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "askcos": {
+        "conditions": [
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 14.161654472351074
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.03131616488099098
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.05051535367965698
+              }
+            ],
+            "temperature_K": 327.0543359041214,
+            "temperature_C": 53.9,
+            "score": 0.07828798462630462,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 14.826224327087402
+              },
+              {
+                "name": "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.058815691620111465
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.054620761424303055
+              }
+            ],
+            "temperature_K": 338.23769567012783,
+            "temperature_C": 65.1,
+            "score": 0.05024788251585894,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 14.977930068969727
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.01759025640785694
+              },
+              {
+                "name": "CC(C)(C)O[Na]",
+                "role": "base",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 2.5679612159729004
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.03924811631441116
+              }
+            ],
+            "temperature_K": 320.49217765331264,
+            "temperature_C": 47.3,
+            "score": 0.037658150232346255,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 15.229657173156738
+              },
+              {
+                "name": "CC(C)(C)O[Na]",
+                "role": "base",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 2.616957426071167
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.040231186896562576
+              }
+            ],
+            "temperature_K": 322.68210357427597,
+            "temperature_C": 49.5,
+            "score": 0.030513291080557194,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 14.90869140625
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.03280944377183914
+              },
+              {
+                "name": "O=C(C=Cc1ccccc1)C=Cc1ccccc1",
+                "role": "reagent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.043227218091487885
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.04683241620659828
+              }
+            ],
+            "temperature_K": 320.7676197588444,
+            "temperature_C": 47.6,
+            "score": 0.020047383800576527,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          }
+        ],
+        "error": null
+      },
+      "parrot": {
+        "rows": [],
+        "error": "--skip-parrot 로 건너뜀"
+      },
+      "for_yield_model": {
+        "source": "askcos_top1",
+        "basis": "ASKCOS 점수 1순위 조건",
+        "solvent": "Cc1ccccc1",
+        "palladium_catalyst": "[Pd]",
+        "ligand": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+        "temperature_C": 53.9,
+        "model_version": "v2"
+      }
+    }
+  ],
+  "source_files": {
+    "route": "experiment/vortioxetine/route_reactions.json",
+    "askcos_raw": "experiment/vortioxetine/askcos_raw.json",
+    "parrot_dir": null
+  }
+}

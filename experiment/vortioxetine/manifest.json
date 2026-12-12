@@ -32,17 +32,6 @@
       ]
     },
     {
-      "step": "s3_yield",
-      "status": "ok",
-      "at": "2026-12-11T16:43:47+09:00",
-      "n_steps": 2,
-      "n_applicable": 1,
-      "condition_source": "training_defaults",
-      "outputs": [
-        "experiment/vortioxetine/yield_results.json"
-      ]
-    },
-    {
       "step": "s4_depict",
       "status": "ok",
       "at": "2026-12-11T16:43:48+09:00",
@@ -63,7 +52,39 @@
         "experiment/vortioxetine/mopac_results.json",
         "experiment/vortioxetine/mopac"
       ]
+    },
+    {
+      "step": "s7_synthex",
+      "status": "failed",
+      "at": "2026-12-12T14:37:43+09:00",
+      "error": "SynthEx 실행 실패 (종료코드 2). 기록: experiment/vortioxetine/synthex/synthex_run.log",
+      "provider": "solar",
+      "model": "solar-pro-4",
+      "outputs": [
+        "experiment/vortioxetine/synthex/synthex_run.log"
+      ]
+    },
+    {
+      "step": "s2_conditions",
+      "status": "ok",
+      "at": "2026-12-12T14:43:27+09:00",
+      "askcos": "ok",
+      "parrot": "failed: --skip-parrot 로 건너뜀",
+      "outputs": [
+        "experiment/vortioxetine/conditions.json"
+      ]
+    },
+    {
+      "step": "s3_yield",
+      "status": "ok",
+      "at": "2026-12-12T14:44:58+09:00",
+      "n_steps": 2,
+      "n_applicable": 1,
+      "condition_source": "s2_conditions",
+      "outputs": [
+        "experiment/vortioxetine/yield_results.json"
+      ]
     }
   ],
-  "updated": "2026-12-11T19:52:13+09:00"
+  "updated": "2026-12-12T14:44:58+09:00"
 }

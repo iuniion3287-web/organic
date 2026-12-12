@@ -27,15 +27,7 @@ agents:
   analyst_thinking_level: null
 
 completion:
-  enabled: true
-  aizynthfinder_config: C:/Users/JSD/Desktop/organic/model_data/config.yml
-  stocks: null
-  expansion_policies: null
-  filter_policies: null
-  budget:
-    max_transforms: 6
-    iteration_limit: 500
-    time_limit: 1200
-    return_first: true
+  enabled: false
+  aizynthfinder_config: null
 
-external_asset_manifest: C:/Users/JSD/Desktop/organic_제출/experiment/vortioxetine/synthex/assets_manifest.json
+external_asset_manifest: null

@@ -32,7 +32,7 @@
     "training_amine": "4-메틸아닐린 고정",
     "decision": "학습 반응군이 아니면 실행하지 않고 applicable_as_yield_prediction=false 로 적는다."
   },
-  "condition_source": "training_defaults",
+  "condition_source": "s2_conditions",
   "steps": [
     {
       "forward_step": 1,
@@ -78,26 +78,32 @@
       "applicable_as_yield_prediction": true,
       "models": {
         "yield_bert": {
-          "raw_model_output_percent": 28.89,
+          "raw_model_output_percent": 60.58,
           "checkpoint": "buchwald_hartwig/FullCV_01",
           "error": null
         },
         "drfp_xgboost": {
-          "raw_model_output_percent": 27.01,
+          "raw_model_output_percent": 76.05,
           "fingerprint": "DRFP 2048bit radius=3 rings=True",
           "error": null
         }
       },
       "model_input_reaction_smiles": {
-        "yield_bert": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1.CN1CCCN2CCCN=C12>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
-        "drfp_xgboost": "C1CNCCN1.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1.CN1CCCN2CCCN=C12.Cc1ccc(Sc2ccccc2Br)c(C)c1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2[NH2]1)C(F)(F)F>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1"
+        "yield_bert": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1.[Pd].c1ccc(P(c2ccccc2)c2ccc3ccccc3c2-c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc23)cc1.CN1CCCN2CCCN=C12>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+        "drfp_xgboost": "C1CNCCN1.CN1CCCN2CCCN=C12.Cc1ccc(Sc2ccccc2Br)c(C)c1.[Pd].c1ccc(P(c2ccccc2)c2ccc3ccccc3c2-c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc23)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1"
       },
       "condition_components_used": {
-        "palladium_catalyst": "O=S(=O)(O[Pd]1~[NH2]C2C=CC=CC=2C2C=CC=CC1=2)C(F)(F)F",
-        "ligand": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1",
+        "palladium_catalyst": "[Pd]",
+        "ligand": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
         "base": "CN1CCCN2CCCN=C12",
         "additive": "",
-        "source": "training_defaults"
+        "source_by_component": {
+          "palladium_catalyst": "askcos_top1",
+          "ligand": "askcos_top1",
+          "base": "training_defaults",
+          "additive": "training_defaults"
+        },
+        "source": "mixed"
       }
     }
   ]

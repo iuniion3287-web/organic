@@ -1,0 +1,137 @@
+{
+  "target": "celecoxib",
+  "models": {
+    "askcos_context_recommender": {
+      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "endpoint": "http://0.0.0.0:9901/api/v2/condition/FP",
+      "model_version": "v2",
+      "version_note": "v2 를 먼저 부르고 서버가 500 을 내면 v1 으로 내려간다. v2 는 단계마다 수 GB 를 올려서, 메모리가 모자란 기기에서는 가중치 복원이 끊긴다.",
+      "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
+      "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
+      "status": "ok",
+      "error": null
+    },
+    "parrot": {
+      "repository": "https://github.com/wangxr0526/Parrot",
+      "score_meaning": "빔서치 순위 점수. 수율이 아니다.",
+      "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다.",
+      "status": "failed",
+      "error": "--skip-parrot 로 건너뜀"
+    }
+  },
+  "comparison_rule": "ASKCOS score 와 Parrot scores 는 정의가 다르다. 크기를 견주지 않는다.",
+  "steps": [
+    {
+      "forward_step": 1,
+      "reaction_smiles": "NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "askcos": {
+        "conditions": [
+          {
+            "agents": [
+              {
+                "name": "CCO",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 30.463397979736328
+              }
+            ],
+            "temperature_K": 299.8502681851387,
+            "temperature_C": 26.7,
+            "score": 0.11682036386844175,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "CCO",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 30.43509864807129
+              },
+              {
+                "name": "Cl",
+                "role": "reagent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 5.970582485198975
+              }
+            ],
+            "temperature_K": 293.38634954094886,
+            "temperature_C": 20.2,
+            "score": 0.059062312970195596,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "Cl",
+                "role": "reagent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 10.776951789855957
+              }
+            ],
+            "temperature_K": 297.81468622684474,
+            "temperature_C": 24.7,
+            "score": 0.03814579608254354,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "O=C(O)C(F)(F)F",
+                "role": "reagent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 3.7030327320098877
+              }
+            ],
+            "temperature_K": 296.9053593277931,
+            "temperature_C": 23.8,
+            "score": 0.028098797081198335,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          },
+          {
+            "agents": [
+              {
+                "name": "CCO",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 24.219402313232422
+              },
+              {
+                "name": "O",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 229.91635131835938
+              }
+            ],
+            "temperature_K": 292.7814123809337,
+            "temperature_C": 19.6,
+            "score": 0.017321354777586357,
+            "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+            "model_version": "v2"
+          }
+        ],
+        "error": null
+      },
+      "parrot": {
+        "rows": [],
+        "error": "--skip-parrot 로 건너뜀"
+      },
+      "for_yield_model": {
+        "source": "askcos_top1",
+        "basis": "ASKCOS 점수 1순위 조건",
+        "solvent": "CCO",
+        "temperature_C": 26.7,
+        "model_version": "v2"
+      }
+    }
+  ],
+  "source_files": {
+    "route": "experiment/celecoxib/route_reactions.json",
+    "askcos_raw": "experiment/celecoxib/askcos_raw.json",
+    "parrot_dir": null
+  }
+}

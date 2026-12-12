@@ -44,46 +44,171 @@ from common import (  # noqa: E402
     write_json,
 )
 
-ASKCOS_ENDPOINT = "/api/v2/condition/FP"
+ASKCOS_V2_ENDPOINT = "/api/v2/condition/FP"
+ASKCOS_V1_ENDPOINT = "/api/v1/condition_cleaned"
 KELVIN_OFFSET = 273.15
 
 
-def ask_askcos(base_url: str, rxn_smiles: str, n: int = 5) -> dict:
-    """로컬 ASKCOS 컨테이너에 조건을 묻는다. 뜨지 않았으면 그대로 올린다."""
-    url = base_url.rstrip("/") + ASKCOS_ENDPOINT
-    body = json.dumps({"smiles": [rxn_smiles], "n_conditions": n}).encode("utf-8")
+def _post(url: str, payload: dict, timeout: int = 300):
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=300) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.URLError as e:
-        raise MissingResource(
-            f"ASKCOS 조건 추천 서비스에 연결할 수 없다: {url}\n"
-            f"원본 오류: {e}\n"
-            "context_recommender 저장소에서 컨테이너를 먼저 띄운다 "
-            "(scripts/download_trained_models.sh → scripts/serve_cpu_in_docker.sh)."
-        ) from e
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        text = resp.read().decode("utf-8")
+    return json.loads(text)
 
 
-def normalize_askcos(raw: dict) -> list[dict]:
-    """ASKCOS 응답을 보고서가 읽을 모양으로 정리한다. 온도는 켈빈으로 오므로 섭씨도 같이 적는다."""
-    results = raw.get("result") or raw.get("results") or []
-    if results and isinstance(results[0], list):
+def ask_askcos(base_url: str, rxn_smiles: str, n: int = 5) -> tuple[object, str]:
+    """로컬 ASKCOS 컨테이너에 조건을 묻는다.
+
+    v2(그래프/FP 신경망)를 먼저 부르고, 서버가 500 을 내면 v1 으로 내려간다.
+    v2 가스텝마다 수 GB 를 올리기 때문에, 메모리가 모자란 기기에서는
+    모델 가중치 복원이 ResourceExhaustedError 로 끊긴다. 그때도 조건을 지어내지 않고
+    어느 판을 썼는지 결과에 적는다.
+
+    돌려주는 값: (응답, 사용한 엔드포인트)
+    """
+    # 0.0.0.0 은 서버가 '모든 주소에서 받는다'는 뜻이지 접속할 주소가 아니다.
+    # 리눅스는 눈감아 주지만 윈도우는 WinError 10049 로 막는다.
+    base = base_url.rstrip("/").replace("//0.0.0.0:", "//127.0.0.1:")
+    last_error = None
+    for endpoint in (ASKCOS_V2_ENDPOINT, ASKCOS_V1_ENDPOINT):
+        url = base + endpoint
+        try:
+            return _post(url, {"smiles": rxn_smiles, "n_conditions": n}), endpoint
+        except urllib.error.HTTPError as e:
+            last_error = f"{url} → HTTP {e.code}"
+            continue
+        except urllib.error.URLError as e:
+            raise MissingResource(
+                f"ASKCOS 조건 추천 서비스에 연결할 수 없다: {url}\n"
+                f"원본 오류: {e}\n"
+                "context_recommender 저장소에서 컨테이너를 먼저 띄운다 "
+                "(scripts/download_trained_models.sh → scripts/serve_cpu_in_docker.sh)."
+            ) from e
+    raise MissingResource(
+        f"ASKCOS 가 v2 와 v1 양쪽에서 응답하지 못했다. 마지막 오류: {last_error}\n"
+        "컨테이너 기록을 본다: docker logs context_recommender"
+    )
+
+
+METAL_TOKENS = ("[Pd", "[Cu", "[Ni", "[Pt", "[Rh", "[Fe", "[Ru", "[Pd+", "[Cu+")
+BASE_TOKENS = ("[Na+]", "[K+]", "[Cs+]", "[Li+]", "[OH-]", "[O-]", "O[Na]", "O[K]")
+COMMON_SOLVENTS = {
+    "Cc1ccccc1": "톨루엔", "CN(C)C=O": "DMF", "C1COCCO1": "1,4-다이옥세인",
+    "CCO": "에탄올", "CO": "메탄올", "O": "물", "CC#N": "아세토나이트릴",
+    "C1CCOC1": "THF", "CS(C)=O": "DMSO", "CCOCC": "다이에틸에터",
+    "ClCCl": "다이클로로메테인", "CC(C)=O": "아세톤",
+}
+
+
+def classify_agent(smiles: str) -> str:
+    """시약 SMILES 하나의 역할을 짚는다.
+
+    ASKCOS v2 는 역할 칸을 반응물에만 채우고 시약에는 비워 둔다. 그래서 구조로 판정한다.
+    전이금속이 있으면 촉매, 인(P)이 있으면 리간드, 흔한 용매 목록에 있으면 용매,
+    알칼리 금속 양이온이나 알콕사이드/수산화물이 있으면 염기로 본다.
+    어디에도 걸리지 않으면 'reagent' 로 둔다. 억지로 배정하지 않는다.
+    """
+    s = smiles or ""
+    if any(t in s for t in METAL_TOKENS):
+        return "catalyst"
+    if "P(" in s:
+        return "ligand"
+    if s in COMMON_SOLVENTS:
+        return "solvent"
+    if any(t in s for t in BASE_TOKENS):
+        return "base"
+    return "reagent"
+
+
+def _split_v1_reagent(reagent: str) -> tuple[str | None, str | None]:
+    """v1 의 reagent 칸은 리간드와 염기가 '.' 로 붙어 나온다. 나눠서 역할을 붙인다.
+
+    인화(P)가 들어간 조각은 리간드, 음이온성 조각(알콕사이드·탄산염 등)은 염기로 본다.
+    판단이 서지 않으면 그대로 둔다. 추측해서 채우지 않는다.
+    """
+    if not reagent:
+        return None, None
+    ligand_parts, base_parts, other = [], [], []
+    for frag in reagent.split("."):
+        if not frag:
+            continue
+        if "P(" in frag or frag.startswith("P"):
+            ligand_parts.append(frag)
+        elif "[O-]" in frag or "[-]" in frag or any(x in frag for x in ("[Na+]", "[K+]", "[Cs+]", "[Li+]")):
+            base_parts.append(frag)
+        else:
+            other.append(frag)
+    ligand = ".".join(ligand_parts) or None
+    base = ".".join(base_parts + other) or None
+    return ligand, base
+
+
+def normalize_askcos(raw, endpoint: str) -> list[dict]:
+    """ASKCOS 응답을 보고서가 읽을 모양으로 정리한다.
+
+    v2 는 {agents, temperature(켈빈), score} 꼴,
+    v1 은 [온도(섭씨), 용매, 시약, 촉매] 꼴로 온다. 둘을 같은 모양으로 맞춘다.
+    """
+    out: list[dict] = []
+
+    if endpoint == ASKCOS_V1_ENDPOINT:
+        for row in raw or []:
+            if not isinstance(row, list) or len(row) < 4:
+                continue
+            temp_c, solvent, reagent, catalyst = row[0], row[1], row[2], row[3]
+            ligand, base = _split_v1_reagent(reagent or "")
+            agents = []
+            if catalyst:
+                agents.append({"name": catalyst, "role": "catalyst", "amount": None})
+            if ligand:
+                agents.append({"name": ligand, "role": "ligand", "amount": None})
+            if base:
+                agents.append({"name": base, "role": "base/reagent", "amount": None})
+            if solvent:
+                agents.append({"name": solvent, "role": "solvent", "amount": None})
+            out.append(
+                {
+                    "agents": agents,
+                    "temperature_C": round(temp_c, 1) if isinstance(temp_c, (int, float)) else None,
+                    "temperature_K": round(temp_c + KELVIN_OFFSET, 1) if isinstance(temp_c, (int, float)) else None,
+                    "score": None,
+                    "score_meaning": "v1 의 cleaned 응답은 점수를 돌려주지 않는다. 순서가 모델의 순위다.",
+                    "model_version": "v1",
+                }
+            )
+        return out
+
+    results = raw.get("result") or raw.get("results") or raw if isinstance(raw, dict) else raw
+    if isinstance(results, list) and results and isinstance(results[0], list):
         results = results[0]
-    out = []
-    for r in results:
+    for r in results or []:
+        if not isinstance(r, dict):
+            continue
         temp_k = r.get("temperature")
-        agents = r.get("agents") or []
+        agents = []
+        for a in r.get("agents") or []:
+            name = a.get("smi_or_name")
+            role = a.get("role")
+            # v2 는 반응물에만 역할을 적는다. 반응물은 조건이 아니므로 뺀다.
+            if (role or "").upper() == "REACTANT":
+                continue
+            agents.append(
+                {
+                    "name": name,
+                    "role": role or classify_agent(name),
+                    "role_source": "모델 응답" if role else "SMILES 구조로 판정",
+                    "amount": a.get("amt"),
+                }
+            )
         out.append(
             {
-                "agents": [
-                    {"name": a.get("smi_or_name"), "role": a.get("role"), "amount": a.get("amt")}
-                    for a in agents
-                ],
+                "agents": agents,
                 "temperature_K": temp_k,
                 "temperature_C": round(temp_k - KELVIN_OFFSET, 1) if isinstance(temp_k, (int, float)) else None,
                 "score": r.get("score"),
                 "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+                "model_version": "v2",
             }
         )
     return out
@@ -159,6 +284,11 @@ def pick_for_yield_model(askcos_conditions: list[dict]) -> dict:
             picked["ligand"] = name
         elif ("base" in role or "reagent" in role) and "base" not in picked:
             picked["base"] = name
+        elif "solvent" in role and "solvent" not in picked:
+            picked["solvent"] = name
+    if top.get("temperature_C") is not None:
+        picked["temperature_C"] = top["temperature_C"]
+    picked["model_version"] = top.get("model_version")
     return picked
 
 
@@ -185,14 +315,16 @@ def main() -> int:
     askcos_raw: dict = {}
     askcos_by_step: dict[int, list[dict]] = {}
     askcos_error = None
+    askcos_endpoint_used = None
     if not args.skip_askcos:
         for step in route["steps"]:
             n = step["forward_step"]
             try:
-                raw = ask_askcos(base_url, step["reaction_smiles"])
-                askcos_raw[str(n)] = raw
-                askcos_by_step[n] = normalize_askcos(raw)
-                print(f"  ASKCOS {n}단계 조건 {len(askcos_by_step[n])}건")
+                raw, endpoint = ask_askcos(base_url, step["reaction_smiles"])
+                askcos_endpoint_used = endpoint
+                askcos_raw[str(n)] = {"endpoint": endpoint, "response": raw}
+                askcos_by_step[n] = normalize_askcos(raw, endpoint)
+                print(f"  ASKCOS {n}단계 조건 {len(askcos_by_step[n])}건 ({endpoint})")
             except MissingResource as e:
                 askcos_error = str(e)
                 print(f"  ASKCOS {n}단계 실패", file=sys.stderr)
@@ -245,9 +377,15 @@ def main() -> int:
         "models": {
             "askcos_context_recommender": {
                 "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
-                "endpoint": base_url + ASKCOS_ENDPOINT,
-                "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-                "temperature_unit": "켈빈으로 응답하므로 섭씨를 함께 적었다.",
+                "endpoint": (base_url + askcos_endpoint_used) if askcos_endpoint_used else None,
+                "model_version": "v2" if askcos_endpoint_used == ASKCOS_V2_ENDPOINT else
+                                 ("v1" if askcos_endpoint_used else None),
+                "version_note": (
+                    "v2 를 먼저 부르고 서버가 500 을 내면 v1 으로 내려간다. "
+                    "v2 는 단계마다 수 GB 를 올려서, 메모리가 모자란 기기에서는 가중치 복원이 끊긴다."
+                ),
+                "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
+                "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
                 "status": "ok" if askcos_by_step else "failed",
                 "error": askcos_error,
             },

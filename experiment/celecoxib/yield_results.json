@@ -32,7 +32,7 @@
     "training_amine": "4-메틸아닐린 고정",
     "decision": "학습 반응군이 아니면 실행하지 않고 applicable_as_yield_prediction=false 로 적는다."
   },
-  "condition_source": "training_defaults",
+  "condition_source": "s2_conditions",
   "steps": [
     {
       "forward_step": 1,
