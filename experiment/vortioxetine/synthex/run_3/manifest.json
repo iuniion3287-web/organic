@@ -168,19 +168,20 @@
     "routes": "2274d638a3bf2e301c5dddd4c8595e02f0d2881235aeaeca85269c158fb023cd"
   },
   "llm_usage": {
-    "calls": 36,
-    "input_tokens": 111558,
-    "cached_input_tokens": 0,
-    "output_tokens": 7749,
+    "calls": 98,
+    "input_tokens": 2374809,
+    "cached_input_tokens": 2087680,
+    "output_tokens": 26433,
     "thought_tokens": 0,
-    "total_tokens": 119307
+    "total_tokens": 2401242
   },
   "stage_durations_seconds": {
     "strategies": 2.660105,
-    "routes": 54.158421
+    "routes": 54.158421,
+    "reviewed_routes": 141.137403
   },
-  "status": "running",
-  "current_stage": "routes",
+  "status": "failed",
+  "current_stage": "reviewed_routes",
   "completed_stages": [
     "strategies",
     "routes"
@@ -197,7 +198,11 @@
       "parent_sha256": "276b38d116764a196322103c8e526bca330186b8ebadf1bd45a24d49cde5eb0a"
     }
   },
-  "failure": null,
+  "failure": {
+    "stage": "reviewed_routes",
+    "category": "ValueError",
+    "message": "every item in stage 'reviewed_routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 1 and 7\n  op_dict: {'op': 'break_bond', 'map_a': 2, 'map_b': 9}"
+  },
   "created_at": "2026-12-16T08:47:43.186370+00:00",
-  "updated_at": "2026-12-16T08:48:40.017508+00:00"
+  "updated_at": "2026-12-16T08:51:01.162316+00:00"
 }

@@ -54,17 +54,6 @@
       ]
     },
     {
-      "step": "s3_yield",
-      "status": "ok",
-      "at": "2026-12-12T14:44:58+09:00",
-      "n_steps": 2,
-      "n_applicable": 1,
-      "condition_source": "s2_conditions",
-      "outputs": [
-        "experiment/vortioxetine/yield_results.json"
-      ]
-    },
-    {
       "step": "s2_conditions",
       "status": "ok",
       "at": "2026-12-16T17:34:59+09:00",
@@ -77,16 +66,27 @@
     {
       "step": "s7_synthex",
       "status": "partial",
-      "at": "2026-12-16T17:47:40+09:00",
+      "at": "2026-12-16T17:51:01+09:00",
       "provider": "solar",
       "model": "solar-pro-4",
-      "stage_failed": "routes",
+      "stage_failed": "reviewed_routes",
       "n_strategies": 4,
       "outputs": [
-        "experiment/vortioxetine/synthex_summary_2.json",
-        "experiment/vortioxetine/synthex/synthex_run_2.log"
+        "experiment/vortioxetine/synthex_summary_3.json",
+        "experiment/vortioxetine/synthex/synthex_run_3.log"
+      ]
+    },
+    {
+      "step": "s3_yield",
+      "status": "ok",
+      "at": "2026-12-16T18:09:36+09:00",
+      "n_steps": 2,
+      "n_applicable": 1,
+      "condition_source": "s2_conditions",
+      "outputs": [
+        "experiment/vortioxetine/yield_results.json"
       ]
     }
   ],
-  "updated": "2026-12-16T17:47:40+09:00"
+  "updated": "2026-12-16T18:09:36+09:00"
 }

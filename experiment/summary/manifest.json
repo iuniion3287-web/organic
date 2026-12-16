@@ -19,12 +19,12 @@
     {
       "step": "s9_summary",
       "status": "ok",
-      "at": "2026-12-16T17:48:45+09:00",
+      "at": "2026-12-16T18:09:39+09:00",
       "n_targets": 2,
       "outputs": [
         "experiment/summary.json"
       ]
     }
   ],
-  "updated": "2026-12-16T17:48:45+09:00"
+  "updated": "2026-12-16T18:09:39+09:00"
 }

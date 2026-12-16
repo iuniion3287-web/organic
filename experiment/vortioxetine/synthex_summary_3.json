@@ -1,0 +1,40 @@
+{
+  "target": "vortioxetine",
+  "status": "partial",
+  "model": {
+    "name": "SynthEx",
+    "repository": "https://github.com/schwallergroup/synthex",
+    "branch": "submission",
+    "reasoning_llm": "Solar solar-pro-4 (Upstage)",
+    "provider_patch": "skill/synthesis-report/patches/synthex_solar",
+    "strategy_count": 4,
+    "route_proposal_attempts": 6
+  },
+  "stages_completed": [
+    "strategies",
+    "routes"
+  ],
+  "routes_outcome": {
+    "attempted": 4,
+    "routes_with_steps": 1,
+    "routes_returned_empty": 0,
+    "proposals_rejected": 3,
+    "note": "단계가 0개인 경로는 LLM 이 더 할 일이 없다고 선언했지만 실제로는 아무 분해도 하지 않은 것이다. 경로로 세지 않는다."
+  },
+  "stage_failed": "reviewed_routes",
+  "strategies_generated": [
+    "Forming the biaryl C-C bond via a palladium-catalyzed Suzuki-Miyaura cross-coupling between a thiophene boronic ester and a 3-(methylthio)pyridine derivative.",
+    "Constructing the biaryl linkage through a direct C-H arylation of a thiophene with a 3-(methylthio)pyridine halide using a palladium catalyst.",
+    "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) coupling of a 3-chloropyridine with a thiophene-2-thiol, followed by methylation of the sulfur.",
+    "Building the biaryl core through a palladium-catalyzed C-N cross-coupling (Buchwald-Hartwig) between a 3-aminopyridine and a 2-halothiophene, followed by conversion of the amine to the methylthio group."
+  ],
+  "errors": [
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 1 and 7",
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 1 and 7\n  op_dict: {'op': 'break_bond', 'map_a': 2, 'map_b': 9}",
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 13 and 7\n  op_dict: {'op': 'break_bond', 'map_a': 15, 'map_b': 9}",
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] remove_group: ValueError: no bond exists between atoms 3 and 6\n  op_dict: {'op': 'remove_group', 'map_idx': 4, 'map_root_idx': 8}"
+  ],
+  "interpretation": "전략 단계는 통과했다. 그 뒤 RouteBuilder 에서 막힌다. LLM 이 내놓은 결합 조작(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서SynthEx 가 거부했다. 화학 전략을 세우는 일과, SynthEx 가 요구하는 분자 그래프편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx 는 Gemini 로만맞춰져 있고, 다른 LLM 으로 옮기면 이 지점이 드러난다.",
+  "run_dir": "experiment/vortioxetine/synthex/run_3",
+  "log": "experiment/vortioxetine/synthex/synthex_run_3.log"
+}

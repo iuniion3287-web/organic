@@ -1,0 +1,10 @@
+
+--- stderr ---
+[17:48:19] Explicit valence for atom # 6 S, 7, is greater than permitted
+[17:48:20] Explicit valence for atom # 6 S, 7, is greater than permitted
+[17:48:22] Explicit valence for atom # 6 S, 7, is greater than permitted
+[17:48:25] Explicit valence for atom # 6 S, 7, is greater than permitted
+[17:48:26] Explicit valence for atom # 6 S, 7, is greater than permitted
+[17:48:27] Explicit valence for atom # 6 S, 7, is greater than permitted
+synthex: error: every item in stage 'reviewed_routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 1 and 7
+  op_dict: {'op': 'break_bond', 'map_a': 2, 'map_b': 9}

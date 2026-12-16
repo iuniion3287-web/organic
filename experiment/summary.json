@@ -115,10 +115,11 @@
         }
       ],
       "synthex": {
-        "status": "ok",
-        "attempts": 3,
-        "attempts_reaching_route_stage": 1,
-        "attempts_with_a_usable_route": 1,
+        "status": "partial",
+        "attempts": 4,
+        "attempts_reaching_route_stage": 2,
+        "attempts_passing_synthex_validation": 2,
+        "attempts_with_a_route_that_also_passes_our_chemistry_check": 0,
         "per_attempt": [
           {
             "file": "experiment/vortioxetine/synthex_summary.json",
@@ -156,15 +157,88 @@
             "routes_with_steps": null,
             "routes_returned_empty": null,
             "proposals_rejected": null
+          },
+          {
+            "file": "experiment/vortioxetine/synthex_summary_3.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies",
+              "routes"
+            ],
+            "stage_failed": "reviewed_routes",
+            "n_strategies": 4,
+            "routes_with_steps": 1,
+            "routes_returned_empty": 0,
+            "proposals_rejected": 3
           }
         ],
+        "routes_produced": [
+          {
+            "attempt_file": "experiment/vortioxetine/synthex_summary_1.json",
+            "strategy": "Form the biaryl C-C bond between the thiophene and phenyl rings using a Suzuki-Miyaura cross-coupling reaction, with the thiophene bearing a boronic ester and the phenyl ring bearing a bromine, while the amine is protected as a carbamate.",
+            "n_steps": 2,
+            "step_descriptions": [
+              "Protect the thiophene methyl group as a methoxymethyl (MOM) ether to prevent side reactions during the Suzuki-Miyaura coupling.",
+              "Install a pinacol boronic ester on the thiophene ring at the position adjacent to the methyl group to enable a Suzuki-Miyaura cross-coupling with the phenyl bromide."
+            ],
+            "chemistry_check": {
+              "checked": true,
+              "rings_in_target": [
+                "benzene",
+                "piperazine"
+              ],
+              "rings_named_in_route": [
+                "thiophene"
+              ],
+              "rings_named_but_absent_from_target": [
+                "thiophene"
+              ],
+              "repeated_step_descriptions": 0,
+              "verdict": "표적에 없는 고리를 다룬다",
+              "caveat": "이 검사를 통과해도 화학적으로 맞다는 뜻은 아니다. 두 가지만 본 것이다."
+            }
+          },
+          {
+            "attempt_file": "experiment/vortioxetine/synthex_summary_3.json",
+            "strategy": "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) coupling of a 3-chloropyridine with a thiophene-2-thiol, followed by methylation of the sulfur.",
+            "n_steps": 7,
+            "step_descriptions": [
+              "Nucleophilic aromatic substitution (SNAr) coupling of 3-chloropyridine with thiophene-2-thiol to form the C–S bond.",
+              "Methylation of the thiophene sulfur in the SNAr product to install the methyl thioether, completing the target scaffold.",
+              "Methylation of the thiophene sulfur in the SNAr product to install the methyl thioether, completing the target scaffold.",
+              "Methylation of the thiophene sulfur in the SNAr coupling product to install the methyl thioether, completing the target scaffold.",
+              "Methylation of the thiophene sulfur to install the single methyl thioether, completing the target scaffold.",
+              "Methylation of the thiophene sulfur in the SNAr coupling product to install the single methyl thioether, completing the target scaffold.",
+              "Methylation of the thiophene sulfur in the SNAr coupling product to install the single methyl thioether, completing the target scaffold."
+            ],
+            "chemistry_check": {
+              "checked": true,
+              "rings_in_target": [
+                "benzene",
+                "piperazine"
+              ],
+              "rings_named_in_route": [
+                "pyridine",
+                "thiophene"
+              ],
+              "rings_named_but_absent_from_target": [
+                "pyridine",
+                "thiophene"
+              ],
+              "repeated_step_descriptions": 2,
+              "verdict": "표적에 없는 고리를 다룬다",
+              "caveat": "이 검사를 통과해도 화학적으로 맞다는 뜻은 아니다. 두 가지만 본 것이다."
+            }
+          }
+        ],
+        "routes_caveat": "SynthEx 가 통과시킨 경로라도 화학적으로 맞다는 뜻은 아니다. SynthEx 는 결합 조작이 그래프에서 유효한지를 볼 뿐이다. 경로가 말하는 작용기가 표적 분자에 실제로 있는지 직접 확인한다.",
         "strategies_example": [
           "Forming the biaryl C-C bond via a palladium-catalyzed Suzuki-Miyaura cross-coupling between a thiophene boronic ester and a pyridine halide.",
           "Constructing the biaryl linkage using a palladium-catalyzed direct C-H arylation of the thiophene ring with a pyridine derivative.",
           "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) reaction between a thiophene thiolate and a chloropyridine derivative.",
           "Building the biaryl core through a palladium-catalyzed Stille cross-coupling between a thiophene stannane and a pyridine triflate."
         ],
-        "reading": "같은 설정으로 3회 돌렸다. 전략 단계는 매번 통과했고, 단계가 든 경로를 얻은 것은 1회다. LLM 이 경로를 짜므로 회차마다 결과가 다르다. 한 회차만 보고 결론 내지 않는다."
+        "reading": "같은 설정으로 4회 돌렸다. 전략 단계는 매번 통과했고, SynthEx 의 검사를 통과한 경로가 나온 것은 2회, 그중 표적 구조와 대조해도 걸리는 것이 없는 경로는 0회다. LLM 이 경로를 짜므로 회차마다 결과가 다르다. 한 회차만 보고 결론 내지 않는다."
       },
       "mopac": [
         {
@@ -773,7 +847,8 @@
         "status": "partial",
         "attempts": 4,
         "attempts_reaching_route_stage": 0,
-        "attempts_with_a_usable_route": 0,
+        "attempts_passing_synthex_validation": 0,
+        "attempts_with_a_route_that_also_passes_our_chemistry_check": 0,
         "per_attempt": [
           {
             "file": "experiment/celecoxib/synthex_summary.json",
@@ -824,13 +899,15 @@
             "proposals_rejected": null
           }
         ],
+        "routes_produced": [],
+        "routes_caveat": "SynthEx 가 통과시킨 경로라도 화학적으로 맞다는 뜻은 아니다. SynthEx 는 결합 조작이 그래프에서 유효한지를 볼 뿐이다. 경로가 말하는 작용기가 표적 분자에 실제로 있는지 직접 확인한다.",
         "strategies_example": [
           "Forming the 6-membered heterocyclic core via a [3+3] cyclocondensation between a substituted benzaldehyde and a fluorinated hydrazonoyl salt.",
           "Constructing the central pyrazole ring by cyclizing a hydrazone intermediate derived from the fluorinated benzaldehyde and a sulfonamide-substituted hydrazine.",
           "Building the scaffold through a nucleophilic aromatic substitution where a fluorinated aniline attacks a pre-formed heterocyclic electrophile.",
           "Assembling the core via a palladium-catalyzed cross-coupling between a fluorinated aryl halide and a heterocyclic boronic acid derivative."
         ],
-        "reading": "같은 설정으로 4회 돌렸다. 전략 단계는 매번 통과했고, 단계가 든 경로를 얻은 것은 0회다. LLM 이 경로를 짜므로 회차마다 결과가 다르다. 한 회차만 보고 결론 내지 않는다."
+        "reading": "같은 설정으로 4회 돌렸다. 전략 단계는 매번 통과했고, SynthEx 의 검사를 통과한 경로가 나온 것은 0회, 그중 표적 구조와 대조해도 걸리는 것이 없는 경로는 0회다. LLM 이 경로를 짜므로 회차마다 결과가 다르다. 한 회차만 보고 결론 내지 않는다."
       },
       "mopac": [
         {

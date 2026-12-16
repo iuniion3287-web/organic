@@ -54,17 +54,6 @@
       ]
     },
     {
-      "step": "s3_yield",
-      "status": "ok",
-      "at": "2026-12-12T14:45:01+09:00",
-      "n_steps": 1,
-      "n_applicable": 0,
-      "condition_source": "s2_conditions",
-      "outputs": [
-        "experiment/celecoxib/yield_results.json"
-      ]
-    },
-    {
       "step": "s2_conditions",
       "status": "ok",
       "at": "2026-12-16T17:35:56+09:00",
@@ -86,7 +75,18 @@
         "experiment/celecoxib/synthex_summary_3.json",
         "experiment/celecoxib/synthex/synthex_run_3.log"
       ]
+    },
+    {
+      "step": "s3_yield",
+      "status": "ok",
+      "at": "2026-12-16T18:09:38+09:00",
+      "n_steps": 1,
+      "n_applicable": 0,
+      "condition_source": "s2_conditions",
+      "outputs": [
+        "experiment/celecoxib/yield_results.json"
+      ]
     }
   ],
-  "updated": "2026-12-16T17:42:49+09:00"
+  "updated": "2026-12-16T18:09:38+09:00"
 }

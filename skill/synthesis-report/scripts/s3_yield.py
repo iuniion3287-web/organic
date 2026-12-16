@@ -360,6 +360,58 @@ def main() -> int:
                 "error": None if dr else "실행 실패",
             }
 
+    # 같은 반응을 '학습 기본 조건' 으로 한 번 더 돌린다.
+    # 조건 예측을 받아 쓴 값과 견주면, 예측 수율이 조건에 얼마나 끌려다니는지 보인다.
+    # 이 비교가 없으면 '60%' 라는 숫자가 반응 자체의 성질처럼 읽힌다.
+    if texts_yb and cond_by_step:
+        base_yb, base_dr, base_idx = [], [], []
+        for ri in idx_map:
+            step = next(s for s in route["steps"] if s["forward_step"] == rows[ri]["forward_step"])
+            try:
+                t_yb2, t_dr2, used2 = build_bh_inputs(step["reactants"], step["product"], {})
+            except MissingResource:
+                continue
+            base_yb.append(t_yb2)
+            base_dr.append(t_dr2)
+            base_idx.append((ri, used2))
+
+        if base_yb:
+            try:
+                yb2 = yieldbert_predict(ckpt, base_yb, scaling)
+            except Exception:
+                yb2 = None
+            try:
+                dr2 = drfp_predict(drfp_model, base_dr)
+            except Exception:
+                dr2 = None
+
+            for j, (ri, used2) in enumerate(base_idx):
+                pred_yb = rows[ri]["models"].get("yield_bert", {}).get("raw_model_output_percent")
+                pred_dr = rows[ri]["models"].get("drfp_xgboost", {}).get("raw_model_output_percent")
+                b_yb = round(yb2[j], 2) if yb2 else None
+                b_dr = round(dr2[j], 2) if dr2 else None
+                rows[ri]["condition_sensitivity"] = {
+                    "question": "조건만 바꾸면 예측이 얼마나 움직이는가",
+                    "with_predicted_conditions": {
+                        "components": rows[ri].get("condition_components_used"),
+                        "yield_bert_percent": pred_yb,
+                        "drfp_percent": pred_dr,
+                    },
+                    "with_training_defaults": {
+                        "components": used2,
+                        "yield_bert_percent": b_yb,
+                        "drfp_percent": b_dr,
+                    },
+                    "shift_percent_points": {
+                        "yield_bert": round(pred_yb - b_yb, 2) if (pred_yb is not None and b_yb is not None) else None,
+                        "drfp": round(pred_dr - b_dr, 2) if (pred_dr is not None and b_dr is not None) else None,
+                    },
+                    "reading": (
+                        "반응식은 그대로 두고 조건 성분만 바꿔 같은 모델에 넣은 결과다. "
+                        "차이가 크다면 그 숫자는 반응의 성질이 아니라 넣어 준 조건의 함수다."
+                    ),
+                }
+
     payload = {
         "target": args.target_key,
         "models": {

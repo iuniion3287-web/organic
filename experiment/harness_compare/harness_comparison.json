@@ -13,26 +13,55 @@
   "results": [
     {
       "harness": "opencode",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\opencode.cmd run -m ...",
-      "exit_code": 1,
-      "elapsed_seconds": 0.7,
-      "status": "failed",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
+      "exit_code": 0,
+      "elapsed_seconds": 285.5,
+      "status": "ok",
       "log": "experiment/harness_compare/opencode/run.log",
       "report": {
-        "produced": false,
-        "files": []
+        "produced": true,
+        "files": [
+          "experiment/harness_compare/opencode/report/report.md"
+        ],
+        "characters": 19453,
+        "paragraphs": 147,
+        "headings": 33,
+        "images_embedded": 7,
+        "evidence_files_cited": [
+          "aizynth_routes.json",
+          "route_reactions.json",
+          "conditions.json",
+          "yield_results.json",
+          "mopac_results.json"
+        ],
+        "rule_violations": [],
+        "mentions_failures": true
       }
     },
     {
       "harness": "pi",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
       "exit_code": 0,
-      "elapsed_seconds": 5.1,
+      "elapsed_seconds": 111.5,
       "status": "ok",
       "log": "experiment/harness_compare/pi/run.log",
       "report": {
-        "produced": false,
-        "files": []
+        "produced": true,
+        "files": [
+          "experiment/harness_compare/pi/report/synthesis_report.md"
+        ],
+        "characters": 17721,
+        "paragraphs": 126,
+        "headings": 40,
+        "images_embedded": 0,
+        "evidence_files_cited": [
+          "route_reactions.json",
+          "conditions.json",
+          "yield_results.json",
+          "mopac_results.json"
+        ],
+        "rule_violations": [],
+        "mentions_failures": true
       }
     }
   ]
