@@ -1,0 +1,22 @@
+
+--- stderr ---
+[17:47:07] Explicit valence for atom # 0 Br, 3, is greater than permitted
+[17:47:08] Explicit valence for atom # 0 Br, 3, is greater than permitted
+[17:47:12] Explicit valence for atom # 9 N, 4, is greater than permitted
+[17:47:13] Explicit valence for atom # 9 N, 4, is greater than permitted
+[17:47:15] Explicit valence for atom # 9 N, 4, is greater than permitted
+[17:47:16] Explicit valence for atom # 3 C, 6, is greater than permitted
+[17:47:17] Can't kekulize mol.  Unkekulized atoms: 1 2 5 19 20
+[17:47:19] Can't kekulize mol.  Unkekulized atoms: 1 2 5 19 20
+[17:47:20] Can't kekulize mol.  Unkekulized atoms: 1 2 5 19 20
+[17:47:23] Explicit valence for atom # 13 N, 4, is greater than permitted
+[17:47:24] Explicit valence for atom # 13 N, 4, is greater than permitted
+[17:47:27] Explicit valence for atom # 13 N, 4, is greater than permitted
+[17:47:29] Explicit valence for atom # 13 N, 4, is greater than permitted
+[17:47:32] Explicit valence for atom # 2 N, 4, is greater than permitted
+[17:47:34] Explicit valence for atom # 2 N, 4, is greater than permitted
+[17:47:35] Explicit valence for atom # 2 N, 4, is greater than permitted
+[17:47:37] Explicit valence for atom # 13 N, 4, is greater than permitted
+[17:47:38] Explicit valence for atom # 13 N, 4, is greater than permitted
+[17:47:40] Explicit valence for atom # 13 N, 4, is greater than permitted
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 3: ValueError: step S3: op map ids [5, 8] not in any frontier mol (frontier size 3)

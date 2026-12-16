@@ -1,4 +1,4 @@
 
 --- stderr ---
-[17:21:45] Explicit valence for atom # 18 S, 7, is greater than permitted
-synthex: error: every item in stage 'reviewed_routes' failed; first failure was RuntimeError: Editor did not submit within 60 turns
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] change_bond_order: ValueError: cannot change the order of an aromatic bond: aromatic bond order is not integral, and reducing it would require adding hydrogens this operation cannot infer. No operation kekulizes, so an aromatic ring cannot be opened; disconnect at an exocyclic single bond instead.
+  op_dict: {'op': 'change_bond_order', 'map_a': 10, 'map_b': 11, 'delta': 1}

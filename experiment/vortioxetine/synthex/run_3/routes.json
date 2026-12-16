@@ -1,0 +1,154 @@
+[
+  {
+    "failure": {
+      "category": "ValueError",
+      "message": "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 1 and 7\n  op_dict: {'op': 'break_bond', 'map_a': 2, 'map_b': 9}"
+    },
+    "status": "failed",
+    "strategy": "Forming the biaryl C-C bond via a palladium-catalyzed Suzuki-Miyaura cross-coupling between a thiophene boronic ester and a 3-(methylthio)pyridine derivative."
+  },
+  {
+    "failure": {
+      "category": "ValueError",
+      "message": "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] remove_group: ValueError: no bond exists between atoms 3 and 6\n  op_dict: {'op': 'remove_group', 'map_idx': 4, 'map_root_idx': 8}"
+    },
+    "status": "failed",
+    "strategy": "Constructing the biaryl linkage through a direct C-H arylation of a thiophene with a 3-(methylthio)pyridine halide using a palladium catalyst."
+  },
+  {
+    "route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "Mildly basic conditions, polar aprotic solvent, ambient to moderate temperature, inert atmosphere.",
+          "description": "Nucleophilic aromatic substitution (SNAr) coupling of 3-chloropyridine with thiophene-2-thiol to form the C–S bond.",
+          "id": "S1",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 8,
+              "map_b": 9,
+              "op": "break_bond"
+            }
+          ],
+          "rationale": "The target is assembled by SNAr coupling of a 3-chloropyridine with thiophene-2-thiol. Disconnecting the S–C bond between the sulfur (map 8) and the thiophene C2 (map 9) yields the two precursors: 3-chloropyridine and thiophene-2-thiol."
+        },
+        {
+          "conditions": "Mildly basic conditions, polar aprotic solvent, ambient temperature, inert atmosphere.",
+          "description": "Methylation of the thiophene sulfur in the SNAr product to install the methyl thioether, completing the target scaffold.",
+          "id": "S2",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "fragment_smiles": "*C",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            }
+          ],
+          "rationale": "The SNAr coupling product bears a free thiol (map 8). Methylating this sulfur installs the methyl thioether present in the target. This is a straightforward functional-group interconversion that follows the key C–S bond-forming step."
+        },
+        {
+          "conditions": "Mildly basic conditions, polar aprotic solvent, ambient temperature, inert atmosphere.",
+          "description": "Methylation of the thiophene sulfur in the SNAr product to install the methyl thioether, completing the target scaffold.",
+          "id": "S3",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "fragment_smiles": "*C",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            }
+          ],
+          "rationale": "The SNAr coupling product bears a free thiol (map 8). Methylating this sulfur installs the methyl thioether present in the target. This is a straightforward functional-group interconversion that follows the key C–S bond-forming step."
+        },
+        {
+          "conditions": "Mildly basic conditions, polar aprotic solvent, ambient temperature, inert atmosphere.",
+          "description": "Methylation of the thiophene sulfur in the SNAr coupling product to install the methyl thioether, completing the target scaffold.",
+          "id": "S4",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "fragment_smiles": "*C",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            }
+          ],
+          "rationale": "The SNAr coupling product bears a free thiol (map 8). Methylating this sulfur installs the methyl thioether present in the target. This is a straightforward functional-group interconversion that follows the key C–S bond-forming step."
+        },
+        {
+          "conditions": "Mildly basic conditions, polar aprotic solvent, ambient temperature, inert atmosphere.",
+          "description": "Methylation of the thiophene sulfur to install the single methyl thioether, completing the target scaffold.",
+          "id": "S5",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "fragment_smiles": "*C",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            }
+          ],
+          "rationale": "The SNAr coupling product bears a free thiol (map 8). Methylating this sulfur installs the single methyl thioether present in the target. This is the final functional-group interconversion that completes the scaffold."
+        },
+        {
+          "conditions": "Mildly basic conditions, polar aprotic solvent, ambient temperature, inert atmosphere.",
+          "description": "Methylation of the thiophene sulfur in the SNAr coupling product to install the single methyl thioether, completing the target scaffold.",
+          "id": "S6",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "fragment_smiles": "*C",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            }
+          ],
+          "rationale": "The SNAr coupling product bears a free thiol (map 8). Methylating this sulfur installs the single methyl thioether present in the target. This is the final functional-group interconversion that completes the scaffold."
+        },
+        {
+          "conditions": "Mildly basic conditions, polar aprotic solvent, ambient temperature, inert atmosphere.",
+          "description": "Methylation of the thiophene sulfur in the SNAr coupling product to install the single methyl thioether, completing the target scaffold.",
+          "id": "S7",
+          "kind": "supporting",
+          "metadata": {},
+          "operations": [
+            {
+              "map_idx": 8,
+              "map_root_idx": 22,
+              "op": "remove_group"
+            },
+            {
+              "fragment_smiles": "*C",
+              "map_idx": 8,
+              "op": "add_group",
+              "order": 1
+            }
+          ],
+          "rationale": "The previous route accumulated extra methyl groups on sulfur via repeated add_group operations. This step first removes the excess methyl (map 22) attached to sulfur (map 8), then adds back a single methyl to restore the correct target thioether (S–CH3). This corrects the over-methylation without altering the rest of the scaffold."
+        }
+      ],
+      "target": "[CH3:1][c:2]1[cH:3][c:4]([CH3:21])[c:5]([S:8][c:9]2[cH:10][cH:11][cH:12][cH:13][c:14]2[N:15]2[CH2:16][CH2:17][NH:18][CH2:19][CH2:20]2)[cH:6][cH:7]1"
+    },
+    "status": "ok",
+    "strategy": "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) coupling of a 3-chloropyridine with a thiophene-2-thiol, followed by methylation of the sulfur.",
+    "termination": "model_finished"
+  },
+  {
+    "failure": {
+      "category": "ValueError",
+      "message": "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 13 and 7\n  op_dict: {'op': 'break_bond', 'map_a': 15, 'map_b': 9}"
+    },
+    "status": "failed",
+    "strategy": "Building the biaryl core through a palladium-catalyzed C-N cross-coupling (Buchwald-Hartwig) between a 3-aminopyridine and a 2-halothiophene, followed by conversion of the amine to the methylthio group."
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "format_version": "run-manifest-1.0",
+  "run_id": "e044e55498965539",
+  "target": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+  "target_id": "celecoxib",
+  "constraint": null,
+  "input_sha256": "d385ff63cef5d879ed8e7ce1713fb6c04da4b878d79a75ff35b062d576a3e25c",
+  "config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "solar",
+      "model": "solar-pro-4",
+      "use_vertex_ai": false,
+      "timeout_seconds": 600.0,
+      "max_attempts": 3,
+      "thinking_level": null
+    },
+    "agents": {
+      "strategy_count": 4,
+      "route_step_limit": 25,
+      "route_proposal_attempts": 6,
+      "edit_iteration_limit": 6,
+      "editor_turn_limit": 60,
+      "strategy_temperature": 0.1,
+      "route_temperature": 0.3,
+      "critic_temperature": 0.1,
+      "editor_temperature": 0.3,
+      "analyst_temperature": 0.3,
+      "strategy_thinking_level": null,
+      "route_thinking_level": "medium",
+      "critic_thinking_level": "medium",
+      "editor_thinking_level": "medium",
+      "analyst_thinking_level": null
+    },
+    "completion": {
+      "enabled": false,
+      "aizynthfinder_config": null,
+      "stocks": null,
+      "expansion_policies": null,
+      "filter_policies": null,
+      "budget": {
+        "max_transforms": 6,
+        "iteration_limit": 500,
+        "time_limit": 1200,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": null
+  },
+  "config_sha256": "2274d638a3bf2e301c5dddd4c8595e02f0d2881235aeaeca85269c158fb023cd",
+  "code_revision": "package:0.1.0",
+  "dependency_versions": {
+    "synthex": "0.1.0",
+    "aizynthfinder": "4.4.1",
+    "google-genai": "1.75.0",
+    "pydantic": "2.13.4",
+    "rdkit": "2023.9.6"
+  },
+  "dependency_lock_sha256": "73279d5062067ab4c36eeb665882128fac1351a0a43bba3b3accfc53c5d4fc3f",
+  "provider": "solar",
+  "model": "solar-pro-4",
+  "prompt_versions": {
+    "strategy_generator": "strategy-generator-v1",
+    "route_builder": "route-builder-reactionjson-v2",
+    "critic": "critic-v2-atom-accounting",
+    "editor": "editor-v1",
+    "analyst": "analyst-v1"
+  },
+  "prompt_sha256": {
+    "strategy_generator": "7d1576d28634c7ec5f2b6fa8965d3b0dcbb2f981a25674a0437ce73cc10370ec",
+    "route_builder": "30964ffc3e4e4f8012dc6dff32f538ba243c1a4b011f991014fa3627b142e48f",
+    "critic": "7a22d3f990d6973926d4daf6f0bffed06197a1c5ac72025c9ebd728c83513f9d",
+    "editor": "071f9055b023b0f2443f59d36ada60819841e923f1102a7710675059ed28b023",
+    "analyst": "66287e23f36fa03d13839cbd0a81046fb820f6772321a0105b141e0e03ea6d5d"
+  },
+  "external_assets": {},
+  "stage_configs": {
+    "strategies": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro-4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 3,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 4,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 6,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "medium",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    }
+  },
+  "stage_config_sha256": {
+    "strategies": "2274d638a3bf2e301c5dddd4c8595e02f0d2881235aeaeca85269c158fb023cd"
+  },
+  "llm_usage": {
+    "calls": 25,
+    "input_tokens": 57804,
+    "cached_input_tokens": 0,
+    "output_tokens": 10420,
+    "thought_tokens": 0,
+    "total_tokens": 68224
+  },
+  "stage_durations_seconds": {
+    "strategies": 1.451109,
+    "routes": 62.339055
+  },
+  "status": "failed",
+  "current_stage": "routes",
+  "completed_stages": [
+    "strategies"
+  ],
+  "artifacts": {
+    "strategies": {
+      "path": "strategies.json",
+      "sha256": "dbeab55d1556624a39c2934e46921b02c75226fbf0deb0e46bb9dc4b19ea55cc",
+      "parent_sha256": null
+    }
+  },
+  "failure": {
+    "stage": "routes",
+    "category": "ValueError",
+    "message": "every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 12 and 6\n  op_dict: {'op': 'break_bond', 'map_a': 11, 'map_b': 9}"
+  },
+  "created_at": "2026-12-16T08:39:57.990264+00:00",
+  "updated_at": "2026-12-16T08:41:01.806595+00:00"
+}

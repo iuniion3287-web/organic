@@ -1,0 +1,30 @@
+{
+  "target": "summary",
+  "created": "2026-12-16T17:48:45+09:00",
+  "environment": {
+    "python": "3.11.18",
+    "executable": "C:\\Users\\JSD\\miniconda3\\envs\\organic\\python.exe",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "rdkit": "2023.9.6",
+      "aizynthfinder": null,
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.0",
+      "xgboost": "3.2.0",
+      "drfp": "0.3.7",
+      "python-docx": "1.2.0"
+    }
+  },
+  "steps": [
+    {
+      "step": "s9_summary",
+      "status": "ok",
+      "at": "2026-12-16T17:48:45+09:00",
+      "n_targets": 2,
+      "outputs": [
+        "experiment/summary.json"
+      ]
+    }
+  ],
+  "updated": "2026-12-16T17:48:45+09:00"
+}

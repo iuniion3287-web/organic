@@ -1,0 +1,7 @@
+
+--- stderr ---
+[17:41:09] Explicit valence for atom # 8 C, 6, is greater than permitted
+[17:41:39] Explicit valence for atom # 8 C, 5, is greater than permitted
+[17:41:51] Explicit valence for atom # 11 F, 2, is greater than permitted
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: break_bond does not support aromatic bonds; the bond between 7 and 12 is part of an aromatic ring, whose bond order is not integral. change_bond_order rejects it for the same reason and no operation kekulizes, so an aromatic ring cannot be taken apart. Disconnect at an exocyclic single bond instead, or choose a strategy that leaves the ring intact.
+  op_dict: {'op': 'break_bond', 'map_a': 10, 'map_b': 11}

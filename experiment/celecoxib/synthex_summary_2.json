@@ -1,0 +1,30 @@
+{
+  "target": "celecoxib",
+  "status": "partial",
+  "model": {
+    "name": "SynthEx",
+    "repository": "https://github.com/schwallergroup/synthex",
+    "branch": "submission",
+    "reasoning_llm": "Solar solar-pro-4 (Upstage)",
+    "provider_patch": "skill/synthesis-report/patches/synthex_solar",
+    "strategy_count": 4,
+    "route_proposal_attempts": 6
+  },
+  "stages_completed": [
+    "strategies"
+  ],
+  "routes_outcome": null,
+  "stage_failed": "routes",
+  "strategies_generated": [
+    "Forming the central pyrazole ring via condensation of a hydrazine with the corresponding 1,3-dicarbonyl compound derived from the trifluoromethylphenyl precursor.",
+    "Constructing the pyrazole scaffold through a [3+2] cycloaddition between a nitrile imine generated from the trifluoromethylphenyl hydrazone and a vinyl sulfonamide equivalent.",
+    "Synthesizing the pyrazole core by cyclizing a hydrazonoyl halide with a vinyl sulfonamide nucleophile under basic conditions.",
+    "Building the pyrazole ring via cyclocondensation of a trifluoromethyl-substituted enone with a sulfonamide-containing hydrazine derivative."
+  ],
+  "errors": [
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: break_bond does not support aromatic bonds; the bond between 7 and 12 is part of an aromatic ring, whose bond order is not integral. change_bond_order rejects it for the same reason and no operation kekulizes, so an aromatic ring cannot be taken apart. Disconnect at an exocyclic single bond instead, or choose a strategy that leaves the ring intact."
+  ],
+  "interpretation": "전략 단계는 통과했다. 그 뒤 RouteBuilder 에서 막힌다. LLM 이 내놓은 결합 조작(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서SynthEx 가 거부했다. 화학 전략을 세우는 일과, SynthEx 가 요구하는 분자 그래프편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx 는 Gemini 로만맞춰져 있고, 다른 LLM 으로 옮기면 이 지점이 드러난다.",
+  "run_dir": "experiment/celecoxib/synthex/run_2",
+  "log": "experiment/celecoxib/synthex/synthex_run_2.log"
+}

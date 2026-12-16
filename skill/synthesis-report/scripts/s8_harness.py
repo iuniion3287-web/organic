@@ -64,11 +64,52 @@ EVIDENCE_FILES = [
 ]
 
 
+def resolve_harness_exe(name: str) -> str | None:
+    """하네스 실행 파일을 찾는다.
+
+    npm 은 윈도우에서 이름이 같은 파일을 여러 개 만든다: 확장자 없는 쉘 스크립트,
+    `.cmd`, `.ps1`. shutil.which 는 확장자 없는 쪽을 먼저 집을 수 있는데, 그 파일은
+    윈도우가 직접 실행하지 못해 WinError 2 가 난다. 윈도우에서는 `.cmd` 를 먼저 찾는다.
+    """
+    if os.name != "nt":
+        return shutil.which(name)
+
+    # npm 의 .ps1 껍데기는 진짜 실행 파일의 경로를 한 줄로 적어 둔다.
+    # 패키지에 따라 .cmd 가 가리키는 자리에는 '설치 스크립트가 돌지 않았다' 는
+    # 안내문만 들어 있고, 실제 바이너리는 플랫폼별 하위 패키지에 있다.
+    # 그 경우 .cmd 로 부르면 윈도우가 실행하지 못한다.
+    # .ps1 은 보통 PATHEXT 에 없어서 which 가 찾지 못한다. .cmd 가 있는 폴더에서 직접 집는다.
+    shim = shutil.which(name + ".cmd") or shutil.which(name + ".exe") or shutil.which(name)
+    ps1 = Path(shim).with_suffix(".ps1") if shim else None
+    if ps1 and ps1.is_file():
+        for line in ps1.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.search(r'=\s*"([^"]+\.exe)"', line)
+            if not m:
+                continue
+            candidate = Path(m.group(1).replace("$basedir", str(ps1.parent)))
+            # 안내문 껍데기는 1 KB 도 안 된다. 진짜 바이너리만 고른다.
+            if candidate.is_file() and candidate.stat().st_size > 100_000:
+                return str(candidate)
+
+    for suffix in (".exe", ".cmd", ".bat"):
+        found = shutil.which(name + suffix)
+        if found:
+            return found
+    return None
+
+
+def windows_cmd_wrapper(cmd: list[str]) -> list[str]:
+    """`.cmd` 는 CreateProcess 가 직접 실행하지 못한다. cmd.exe 를 거쳐 부른다."""
+    if os.name == "nt" and cmd and cmd[0].lower().endswith(".cmd"):
+        return ["cmd.exe", "/c"] + cmd
+    return cmd
+
+
 def run_harness(name: str, cmd: list[str], cwd: Path, env: dict, timeout: int, log_path: Path) -> dict:
     """하네스를 한 번 돌리고 걸린 시간과 기록을 남긴다."""
     started = time.time()
     try:
-        proc = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True,
+        proc = subprocess.run(windows_cmd_wrapper(cmd), cwd=str(cwd), env=env, capture_output=True,
                               text=True, timeout=timeout, encoding="utf-8", errors="replace")
         elapsed = time.time() - started
         log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -123,7 +164,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--harness", nargs="+", default=["opencode", "pi"])
     ap.add_argument("--timeout", type=int, default=3600)
-    ap.add_argument("--model", default="solar-pro-4")
+    ap.add_argument("--model", default="solar-pro4")
     args = ap.parse_args()
 
     out = REPO_ROOT / "experiment" / "harness_compare"
@@ -150,9 +191,13 @@ def main() -> int:
 
     invocations = {
         # opencode 는 opencode.json 의 skills.paths 로 ./skill 을 읽는다.
-        "opencode": ["opencode", "run", PROMPT, "--model", f"upstage/{args.model}"],
-        # pi 는 .agents/skills/ 를 읽는다. 같은 SKILL.md 를 바이트까지 같게 두었다.
-        "pi": ["pi", "--model", f"upstage/{args.model}", "--prompt", PROMPT],
+        # run 은 한 번 묻고 끝내는 비대화 방식이다.
+        "opencode": ["opencode", "run", "-m", f"upstage/{args.model}", PROMPT],
+        # pi 는 .agents/skills/ 를 읽는다 (agentskills.io 규약).
+        # --print 가 비대화 방식이고, 프롬프트는 위치 인자로 준다.
+        # --approve 는 이 실행에 한해 프로젝트 파일을 믿는다는 뜻이다.
+        # 이걸 주지 않으면 pi 가 프로젝트 스킬을 아예 읽지 않아 비교가 성립하지 않는다.
+        "pi": ["pi", "--print", "--approve", "--model", f"upstage/{args.model}", "--", PROMPT],
     }
 
     results = []
@@ -160,7 +205,7 @@ def main() -> int:
         if name not in invocations:
             print(f"모르는 하네스: {name}", file=sys.stderr)
             continue
-        exe = shutil.which(name) or shutil.which(name + ".cmd")
+        exe = resolve_harness_exe(name)
         if not exe:
             results.append({"harness": name, "status": "not_installed",
                             "note": f"{name} 실행 파일을 찾지 못했다. 설치한 뒤 다시 돌린다."})

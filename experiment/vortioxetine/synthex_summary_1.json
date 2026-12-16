@@ -1,0 +1,39 @@
+{
+  "target": "vortioxetine",
+  "status": "partial",
+  "model": {
+    "name": "SynthEx",
+    "repository": "https://github.com/schwallergroup/synthex",
+    "branch": "submission",
+    "reasoning_llm": "Solar solar-pro-4 (Upstage)",
+    "provider_patch": "skill/synthesis-report/patches/synthex_solar",
+    "strategy_count": 4,
+    "route_proposal_attempts": 6
+  },
+  "stages_completed": [
+    "strategies",
+    "routes"
+  ],
+  "routes_outcome": {
+    "attempted": 4,
+    "routes_with_steps": 1,
+    "routes_returned_empty": 0,
+    "proposals_rejected": 3,
+    "note": "단계가 0개인 경로는 LLM 이 더 할 일이 없다고 선언했지만 실제로는 아무 분해도 하지 않은 것이다. 경로로 세지 않는다."
+  },
+  "stage_failed": "reviewed_routes",
+  "strategies_generated": [
+    "Form the biaryl C-C bond between the thiophene and phenyl rings using a Suzuki-Miyaura cross-coupling reaction, with the thiophene bearing a boronic ester and the phenyl ring bearing a bromine, while the amine is protected as a carbamate.",
+    "Construct the biaryl linkage via a direct C-H arylation of a thiophene derivative with a bromo-substituted phenyl ring using a palladium catalyst, requiring protection of the amine as an amide to prevent catalyst poisoning.",
+    "Synthesize the scaffold by performing a nucleophilic aromatic substitution (SNAr) between a thiophene thiolate and a activated phenyl ring bearing a leaving group, with the amine protected as a Boc group to ensure compatibility.",
+    "Build the scaffold through a palladium-catalyzed C-S cross-coupling between a thiophene halide and a phenyl thiol, with the amine protected as a sulfonamide to prevent interference with the metal catalyst."
+  ],
+  "errors": [
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] change_bond_order: ValueError: no bond exists between atoms 6 and 4\n  op_dict: {'op': 'change_bond_order', 'map_a': 8, 'map_b': 21, 'delta': -1}",
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [2] add_group: ValueError: add_group(idx=7, '*F', order=1) produced an invalid molecule: Can't kekulize mol.  Unkekulized atoms: 8 9 10 11 12\n  op_dict: {'op': 'add_group', 'map_idx': 9, 'fragment_smiles': '*F', 'order': 1}",
+    "Route Builder exhausted 6 proposals for step 2: ValueError: step S2: execute_ops failed: Op [0] add_group: ValueError: add_group(idx=16, '*C(=O)c1ccccc1', order=1) produced an invalid molecule: Explicit valence for atom # 16 N, 4, is greater than permitted\n  op_dict: {'op': 'add_group', 'map_idx': 18, 'fragment_smiles': '*C(=O)c1ccccc1', 'order': 1}"
+  ],
+  "interpretation": "전략 단계는 통과했다. 그 뒤 RouteBuilder 에서 막힌다. LLM 이 내놓은 결합 조작(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서SynthEx 가 거부했다. 화학 전략을 세우는 일과, SynthEx 가 요구하는 분자 그래프편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx 는 Gemini 로만맞춰져 있고, 다른 LLM 으로 옮기면 이 지점이 드러난다.",
+  "run_dir": "experiment/vortioxetine/synthex/run_1",
+  "log": "experiment/vortioxetine/synthex/synthex_run_1.log"
+}

@@ -1,0 +1,7 @@
+
+--- stderr ---
+[17:42:10] Can't kekulize mol.  Unkekulized atoms: 5 6 7 12 13
+[17:42:34] SMILES Parse Error: syntax error while parsing: *O[OTf]
+[17:42:34] SMILES Parse Error: Failed parsing SMILES '*O[OTf]' for input: '*O[OTf]'
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: break_bond(13, 14) produced an invalid molecule: Can't kekulize mol.  Unkekulized atoms: 5 6 7 12 13. Atom 13 is an aromatic N and needs an implicit hydrogen once its exocyclic bond is gone, which break_bond does not add. Use remove_group with map_idx on atom 13 and map_root_idx on atom 14 to express the same disconnection.
+  op_dict: {'op': 'break_bond', 'map_a': 12, 'map_b': 13}

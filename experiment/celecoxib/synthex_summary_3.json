@@ -1,0 +1,30 @@
+{
+  "target": "celecoxib",
+  "status": "partial",
+  "model": {
+    "name": "SynthEx",
+    "repository": "https://github.com/schwallergroup/synthex",
+    "branch": "submission",
+    "reasoning_llm": "Solar solar-pro-4 (Upstage)",
+    "provider_patch": "skill/synthesis-report/patches/synthex_solar",
+    "strategy_count": 4,
+    "route_proposal_attempts": 6
+  },
+  "stages_completed": [
+    "strategies"
+  ],
+  "routes_outcome": null,
+  "stage_failed": "routes",
+  "strategies_generated": [
+    "Form the pyrazolo[1,5-a]pyridine core via condensation of 2-hydrazinopyridine with 2,2,2-trifluoroacetophenone followed by oxidative cyclization.",
+    "Construct the fused heterocycle by reacting 2-hydrazinopyridine with 2,2,2-trifluoroacetaldehyde to form a hydrazone, then cyclizing under acidic conditions.",
+    "Build the scaffold through a [3+2] cycloaddition between a pyridine-based nitrile imine and a trifluoromethyl-substituted alkyne.",
+    "Assemble the core via palladium-catalyzed cross-coupling of a 2-pyridyl triflate with a trifluoromethylated hydrazine derivative, followed by ring closure."
+  ],
+  "errors": [
+    "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: break_bond(13, 14) produced an invalid molecule: Can't kekulize mol.  Unkekulized atoms: 5 6 7 12 13. Atom 13 is an aromatic N and needs an implicit hydrogen once its exocyclic bond is gone, which break_bond does not add. Use remove_group with map_idx on atom 13 and map_root_idx on atom 14 to express the same disconnection."
+  ],
+  "interpretation": "전략 단계는 통과했다. 그 뒤 RouteBuilder 에서 막힌다. LLM 이 내놓은 결합 조작(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서SynthEx 가 거부했다. 화학 전략을 세우는 일과, SynthEx 가 요구하는 분자 그래프편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx 는 Gemini 로만맞춰져 있고, 다른 LLM 으로 옮기면 이 지점이 드러난다.",
+  "run_dir": "experiment/celecoxib/synthex/run_3",
+  "log": "experiment/celecoxib/synthex/synthex_run_3.log"
+}

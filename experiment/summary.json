@@ -1,0 +1,1181 @@
+{
+  "note": "각 단계가 남긴 값을 옮겨 적은 것이다. 여기서 새로 계산한 수치는 없다.",
+  "targets": {
+    "vortioxetine": {
+      "name_en": "Vortioxetine",
+      "smiles": "CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C",
+      "role": "primary",
+      "route": {
+        "n_steps": 2,
+        "routes_found": 766,
+        "routes_solved": 351,
+        "search_time_s": 46.48223304748535
+      },
+      "steps": [
+        {
+          "forward_step": 1,
+          "reaction_smiles": "Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "classification": "0.0 Unrecognized",
+          "policy_probability": 0.9334999918937683,
+          "policy_probability_meaning": "템플릿 우선순위 점수. 수율이 아니다.",
+          "askcos": {
+            "model_version": "v2",
+            "temperature_C": 30.7,
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 15.710325241088867
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.009255100972950459
+              },
+              {
+                "name": "CC(C)(C)O[Na]",
+                "role": "base",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 3.2099292278289795
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.019779665395617485
+              }
+            ]
+          },
+          "parrot": {
+            "catalyst": "[Cu]",
+            "solvent": "CN(C)C=O",
+            "reagent": "[K+].[OH-]",
+            "score": "-2.6892",
+            "score_meaning": "빔서치 순위 점수. ASKCOS 점수와 견주지 않는다.",
+            "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다."
+          },
+          "yield": {
+            "applicable": false,
+            "yield_bert_percent": null,
+            "drfp_percent": null,
+            "condition_source_by_component": null
+          }
+        },
+        {
+          "forward_step": 2,
+          "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "classification": "0.0 Unrecognized",
+          "policy_probability": 0.09319999814033508,
+          "policy_probability_meaning": "템플릿 우선순위 점수. 수율이 아니다.",
+          "askcos": {
+            "model_version": "v2",
+            "temperature_C": 53.9,
+            "agents": [
+              {
+                "name": "Cc1ccccc1",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 14.161654472351074
+              },
+              {
+                "name": "[Pd]",
+                "role": "catalyst",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.03131616488099098
+              },
+              {
+                "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+                "role": "ligand",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 0.05051535367965698
+              }
+            ]
+          },
+          "parrot": {
+            "catalyst": "",
+            "solvent": "O",
+            "reagent": "",
+            "score": "-2.2461",
+            "score_meaning": "빔서치 순위 점수. ASKCOS 점수와 견주지 않는다.",
+            "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다."
+          },
+          "yield": {
+            "applicable": true,
+            "yield_bert_percent": 60.58,
+            "drfp_percent": 76.05,
+            "condition_source_by_component": {
+              "palladium_catalyst": "askcos_top1",
+              "ligand": "askcos_top1",
+              "base": "training_defaults",
+              "additive": "training_defaults"
+            }
+          }
+        }
+      ],
+      "synthex": {
+        "status": "ok",
+        "attempts": 3,
+        "attempts_reaching_route_stage": 1,
+        "attempts_with_a_usable_route": 1,
+        "per_attempt": [
+          {
+            "file": "experiment/vortioxetine/synthex_summary.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies"
+            ],
+            "stage_failed": "routes",
+            "n_strategies": 4,
+            "routes_with_steps": null,
+            "routes_returned_empty": null,
+            "proposals_rejected": null
+          },
+          {
+            "file": "experiment/vortioxetine/synthex_summary_1.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies",
+              "routes"
+            ],
+            "stage_failed": "reviewed_routes",
+            "n_strategies": 4,
+            "routes_with_steps": 1,
+            "routes_returned_empty": 0,
+            "proposals_rejected": 3
+          },
+          {
+            "file": "experiment/vortioxetine/synthex_summary_2.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies"
+            ],
+            "stage_failed": "routes",
+            "n_strategies": 4,
+            "routes_with_steps": null,
+            "routes_returned_empty": null,
+            "proposals_rejected": null
+          }
+        ],
+        "strategies_example": [
+          "Forming the biaryl C-C bond via a palladium-catalyzed Suzuki-Miyaura cross-coupling between a thiophene boronic ester and a pyridine halide.",
+          "Constructing the biaryl linkage using a palladium-catalyzed direct C-H arylation of the thiophene ring with a pyridine derivative.",
+          "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) reaction between a thiophene thiolate and a chloropyridine derivative.",
+          "Building the biaryl core through a palladium-catalyzed Stille cross-coupling between a thiophene stannane and a pyridine triflate."
+        ],
+        "reading": "같은 설정으로 3회 돌렸다. 전략 단계는 매번 통과했고, 단계가 든 경로를 얻은 것은 1회다. LLM 이 경로를 짜므로 회차마다 결과가 다르다. 한 회차만 보고 결론 내지 않는다."
+      },
+      "mopac": [
+        {
+          "label": "vortioxetine",
+          "smiles": "CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C",
+          "files": {
+            "charges_mop": "experiment/vortioxetine/mopac/vortioxetine_charges.mop",
+            "charges_out": "experiment/vortioxetine/mopac/vortioxetine_charges.out",
+            "pm6_mop": "experiment/vortioxetine/mopac/vortioxetine_pm6.mop",
+            "pm6_out": "experiment/vortioxetine/mopac/vortioxetine_pm6.out",
+            "pka_mop": "experiment/vortioxetine/mopac/vortioxetine_pka.mop",
+            "pka_out": "experiment/vortioxetine/mopac/vortioxetine_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": 28.50467,
+                "total_energy_eV": null,
+                "homo_eV": -8.67,
+                "ionization_potential_eV": 8.670374,
+                "dipole_debye": 4.891,
+                "molecular_weight": 298.4452,
+                "cosmo_area_A2": 321.08,
+                "cosmo_volume_A3": 372.95,
+                "lumo_eV": -0.351,
+                "homo_lumo_gap_eV": 8.319,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "C",
+            "7": "C",
+            "8": "S",
+            "9": "C",
+            "10": "C",
+            "11": "C",
+            "12": "C",
+            "13": "C",
+            "14": "C",
+            "15": "N",
+            "16": "C",
+            "17": "C",
+            "18": "N",
+            "19": "C",
+            "20": "C",
+            "21": "C",
+            "22": "H",
+            "23": "H",
+            "24": "H",
+            "25": "H",
+            "26": "H",
+            "27": "H",
+            "28": "H",
+            "29": "H",
+            "30": "H",
+            "31": "H",
+            "32": "H",
+            "33": "H",
+            "34": "H",
+            "35": "H",
+            "36": "H",
+            "37": "H",
+            "38": "H",
+            "39": "H",
+            "40": "H",
+            "41": "H",
+            "42": "H",
+            "43": "H"
+          }
+        },
+        {
+          "label": "step1_reactant1",
+          "smiles": "Sc1ccccc1Br",
+          "files": {
+            "charges_mop": "experiment/vortioxetine/mopac/step1_reactant1_charges.mop",
+            "charges_out": "experiment/vortioxetine/mopac/step1_reactant1_charges.out",
+            "pm6_mop": "experiment/vortioxetine/mopac/step1_reactant1_pm6.mop",
+            "pm6_out": "experiment/vortioxetine/mopac/step1_reactant1_pm6.out",
+            "pka_mop": "experiment/vortioxetine/mopac/step1_reactant1_pka.mop",
+            "pka_out": "experiment/vortioxetine/mopac/step1_reactant1_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": 22.72171,
+                "total_energy_eV": null,
+                "homo_eV": -9.222,
+                "ionization_potential_eV": 9.221887,
+                "dipole_debye": 2.304,
+                "molecular_weight": 189.0695,
+                "cosmo_area_A2": 164.92,
+                "cosmo_volume_A3": 165.68,
+                "lumo_eV": -0.518,
+                "homo_lumo_gap_eV": 8.704,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "S",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "C",
+            "7": "C",
+            "8": "Br",
+            "9": "H",
+            "10": "H",
+            "11": "H",
+            "12": "H",
+            "13": "H"
+          }
+        },
+        {
+          "label": "step1_reactant2",
+          "smiles": "Cc1ccc(I)c(C)c1",
+          "files": {
+            "charges_mop": "experiment/vortioxetine/mopac/step1_reactant2_charges.mop",
+            "charges_out": "experiment/vortioxetine/mopac/step1_reactant2_charges.out",
+            "pm6_mop": "experiment/vortioxetine/mopac/step1_reactant2_pm6.mop",
+            "pm6_out": "experiment/vortioxetine/mopac/step1_reactant2_pm6.out",
+            "pka_mop": "experiment/vortioxetine/mopac/step1_reactant2_pka.mop",
+            "pka_out": "experiment/vortioxetine/mopac/step1_reactant2_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": 14.89509,
+                "total_energy_eV": null,
+                "homo_eV": -9.362,
+                "ionization_potential_eV": 9.362287,
+                "dipole_debye": 2.79,
+                "molecular_weight": 232.0636,
+                "cosmo_area_A2": 185.5,
+                "cosmo_volume_A3": 189.9,
+                "lumo_eV": -0.898,
+                "homo_lumo_gap_eV": 8.464,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "I",
+            "7": "C",
+            "8": "C",
+            "9": "C",
+            "10": "H",
+            "11": "H",
+            "12": "H",
+            "13": "H",
+            "14": "H",
+            "15": "H",
+            "16": "H",
+            "17": "H",
+            "18": "H"
+          }
+        },
+        {
+          "label": "step1_product",
+          "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "files": {
+            "charges_mop": "experiment/vortioxetine/mopac/step1_product_charges.mop",
+            "charges_out": "experiment/vortioxetine/mopac/step1_product_charges.out",
+            "pm6_mop": "experiment/vortioxetine/mopac/step1_product_pm6.mop",
+            "pm6_out": "experiment/vortioxetine/mopac/step1_product_pm6.out",
+            "pka_mop": "experiment/vortioxetine/mopac/step1_product_pka.mop",
+            "pka_out": "experiment/vortioxetine/mopac/step1_product_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": 31.36416,
+                "total_energy_eV": null,
+                "homo_eV": -8.932,
+                "ionization_potential_eV": 8.932365,
+                "dipole_debye": 4.846,
+                "molecular_weight": 293.2207,
+                "cosmo_area_A2": 270.45,
+                "cosmo_volume_A3": 302.96,
+                "lumo_eV": -0.583,
+                "homo_lumo_gap_eV": 8.349,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "S",
+            "7": "C",
+            "8": "C",
+            "9": "C",
+            "10": "C",
+            "11": "C",
+            "12": "C",
+            "13": "Br",
+            "14": "C",
+            "15": "C",
+            "16": "C",
+            "17": "H",
+            "18": "H",
+            "19": "H",
+            "20": "H",
+            "21": "H",
+            "22": "H",
+            "23": "H",
+            "24": "H",
+            "25": "H",
+            "26": "H",
+            "27": "H",
+            "28": "H",
+            "29": "H"
+          }
+        },
+        {
+          "label": "step2_reactant1",
+          "smiles": "C1CNCCN1",
+          "files": {
+            "charges_mop": "experiment/vortioxetine/mopac/step2_reactant1_charges.mop",
+            "charges_out": "experiment/vortioxetine/mopac/step2_reactant1_charges.out",
+            "pm6_mop": "experiment/vortioxetine/mopac/step2_reactant1_pm6.mop",
+            "pm6_out": "experiment/vortioxetine/mopac/step2_reactant1_pm6.out",
+            "pka_mop": "experiment/vortioxetine/mopac/step2_reactant1_pka.mop",
+            "pka_out": "experiment/vortioxetine/mopac/step2_reactant1_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": -5.62036,
+                "total_energy_eV": null,
+                "homo_eV": -9.104,
+                "ionization_potential_eV": 9.1042,
+                "dipole_debye": 0.884,
+                "molecular_weight": 86.1364,
+                "cosmo_area_A2": 127.41,
+                "cosmo_volume_A3": 120.08,
+                "lumo_eV": 2.802,
+                "homo_lumo_gap_eV": 11.906,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "N",
+            "4": "C",
+            "5": "C",
+            "6": "N",
+            "7": "H",
+            "8": "H",
+            "9": "H",
+            "10": "H",
+            "11": "H",
+            "12": "H",
+            "13": "H",
+            "14": "H",
+            "15": "H",
+            "16": "H"
+          }
+        },
+        {
+          "label": "step2_reactant2",
+          "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+          "files": {
+            "charges_mop": "experiment/vortioxetine/mopac/step2_reactant2_charges.mop",
+            "charges_out": "experiment/vortioxetine/mopac/step2_reactant2_charges.out",
+            "pm6_mop": "experiment/vortioxetine/mopac/step2_reactant2_pm6.mop",
+            "pm6_out": "experiment/vortioxetine/mopac/step2_reactant2_pm6.out",
+            "pka_mop": "experiment/vortioxetine/mopac/step2_reactant2_pka.mop",
+            "pka_out": "experiment/vortioxetine/mopac/step2_reactant2_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": 31.36416,
+                "total_energy_eV": null,
+                "homo_eV": -8.932,
+                "ionization_potential_eV": 8.932365,
+                "dipole_debye": 4.846,
+                "molecular_weight": 293.2207,
+                "cosmo_area_A2": 270.45,
+                "cosmo_volume_A3": 302.96,
+                "lumo_eV": -0.583,
+                "homo_lumo_gap_eV": 8.349,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "S",
+            "7": "C",
+            "8": "C",
+            "9": "C",
+            "10": "C",
+            "11": "C",
+            "12": "C",
+            "13": "Br",
+            "14": "C",
+            "15": "C",
+            "16": "C",
+            "17": "H",
+            "18": "H",
+            "19": "H",
+            "20": "H",
+            "21": "H",
+            "22": "H",
+            "23": "H",
+            "24": "H",
+            "25": "H",
+            "26": "H",
+            "27": "H",
+            "28": "H",
+            "29": "H"
+          }
+        },
+        {
+          "label": "step2_product",
+          "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+          "files": {
+            "charges_mop": "experiment/vortioxetine/mopac/step2_product_charges.mop",
+            "charges_out": "experiment/vortioxetine/mopac/step2_product_charges.out",
+            "pm6_mop": "experiment/vortioxetine/mopac/step2_product_pm6.mop",
+            "pm6_out": "experiment/vortioxetine/mopac/step2_product_pm6.out",
+            "pka_mop": "experiment/vortioxetine/mopac/step2_product_pka.mop",
+            "pka_out": "experiment/vortioxetine/mopac/step2_product_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": 31.23881,
+                "total_energy_eV": null,
+                "homo_eV": -8.632,
+                "ionization_potential_eV": 8.632416,
+                "dipole_debye": 4.671,
+                "molecular_weight": 298.4452,
+                "cosmo_area_A2": 321.06,
+                "cosmo_volume_A3": 374.96,
+                "lumo_eV": -0.309,
+                "homo_lumo_gap_eV": 8.323,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "S",
+            "7": "C",
+            "8": "C",
+            "9": "C",
+            "10": "C",
+            "11": "C",
+            "12": "C",
+            "13": "N",
+            "14": "C",
+            "15": "C",
+            "16": "N",
+            "17": "C",
+            "18": "C",
+            "19": "C",
+            "20": "C",
+            "21": "C",
+            "22": "H",
+            "23": "H",
+            "24": "H",
+            "25": "H",
+            "26": "H",
+            "27": "H",
+            "28": "H",
+            "29": "H",
+            "30": "H",
+            "31": "H",
+            "32": "H",
+            "33": "H",
+            "34": "H",
+            "35": "H",
+            "36": "H",
+            "37": "H",
+            "38": "H",
+            "39": "H",
+            "40": "H",
+            "41": "H",
+            "42": "H",
+            "43": "H"
+          }
+        }
+      ],
+      "sources": {
+        "route": "experiment/vortioxetine/route_reactions.json",
+        "conditions": "experiment/vortioxetine/conditions.json",
+        "yields": "experiment/vortioxetine/yield_results.json",
+        "mopac": "experiment/vortioxetine/mopac_results.json",
+        "figures": "experiment/vortioxetine/figures/captions.json"
+      }
+    },
+    "celecoxib": {
+      "name_en": "Celecoxib",
+      "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+      "role": "contrast",
+      "route": {
+        "n_steps": 1,
+        "routes_found": 447,
+        "routes_solved": 66,
+        "search_time_s": 70.81197905540466
+      },
+      "steps": [
+        {
+          "forward_step": 1,
+          "reaction_smiles": "NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+          "classification": "0.0 Unrecognized",
+          "policy_probability": 0.828499972820282,
+          "policy_probability_meaning": "템플릿 우선순위 점수. 수율이 아니다.",
+          "askcos": {
+            "model_version": "v2",
+            "temperature_C": 26.7,
+            "agents": [
+              {
+                "name": "CCO",
+                "role": "solvent",
+                "role_source": "SMILES 구조로 판정",
+                "amount": 30.463397979736328
+              }
+            ]
+          },
+          "parrot": {
+            "catalyst": "",
+            "solvent": "CCO",
+            "reagent": "Cl",
+            "score": "-0.9133",
+            "score_meaning": "빔서치 순위 점수. ASKCOS 점수와 견주지 않는다.",
+            "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다."
+          },
+          "yield": {
+            "applicable": false,
+            "yield_bert_percent": null,
+            "drfp_percent": null,
+            "condition_source_by_component": null
+          }
+        }
+      ],
+      "synthex": {
+        "status": "partial",
+        "attempts": 4,
+        "attempts_reaching_route_stage": 0,
+        "attempts_with_a_usable_route": 0,
+        "per_attempt": [
+          {
+            "file": "experiment/celecoxib/synthex_summary.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies"
+            ],
+            "stage_failed": "routes",
+            "n_strategies": 4,
+            "routes_with_steps": null,
+            "routes_returned_empty": null,
+            "proposals_rejected": null
+          },
+          {
+            "file": "experiment/celecoxib/synthex_summary_1.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies"
+            ],
+            "stage_failed": "routes",
+            "n_strategies": 4,
+            "routes_with_steps": null,
+            "routes_returned_empty": null,
+            "proposals_rejected": null
+          },
+          {
+            "file": "experiment/celecoxib/synthex_summary_2.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies"
+            ],
+            "stage_failed": "routes",
+            "n_strategies": 4,
+            "routes_with_steps": null,
+            "routes_returned_empty": null,
+            "proposals_rejected": null
+          },
+          {
+            "file": "experiment/celecoxib/synthex_summary_3.json",
+            "status": "partial",
+            "stages_completed": [
+              "strategies"
+            ],
+            "stage_failed": "routes",
+            "n_strategies": 4,
+            "routes_with_steps": null,
+            "routes_returned_empty": null,
+            "proposals_rejected": null
+          }
+        ],
+        "strategies_example": [
+          "Forming the 6-membered heterocyclic core via a [3+3] cyclocondensation between a substituted benzaldehyde and a fluorinated hydrazonoyl salt.",
+          "Constructing the central pyrazole ring by cyclizing a hydrazone intermediate derived from the fluorinated benzaldehyde and a sulfonamide-substituted hydrazine.",
+          "Building the scaffold through a nucleophilic aromatic substitution where a fluorinated aniline attacks a pre-formed heterocyclic electrophile.",
+          "Assembling the core via a palladium-catalyzed cross-coupling between a fluorinated aryl halide and a heterocyclic boronic acid derivative."
+        ],
+        "reading": "같은 설정으로 4회 돌렸다. 전략 단계는 매번 통과했고, 단계가 든 경로를 얻은 것은 0회다. LLM 이 경로를 짜므로 회차마다 결과가 다르다. 한 회차만 보고 결론 내지 않는다."
+      },
+      "mopac": [
+        {
+          "label": "celecoxib",
+          "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+          "files": {
+            "charges_mop": "experiment/celecoxib/mopac/celecoxib_charges.mop",
+            "charges_out": "experiment/celecoxib/mopac/celecoxib_charges.out",
+            "pm6_mop": "experiment/celecoxib/mopac/celecoxib_pm6.mop",
+            "pm6_out": "experiment/celecoxib/mopac/celecoxib_pm6.out",
+            "pka_mop": "experiment/celecoxib/mopac/celecoxib_pka.mop",
+            "pka_out": "experiment/celecoxib/mopac/celecoxib_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": false,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": -172.93571,
+                "total_energy_eV": null,
+                "homo_eV": -9.552,
+                "ionization_potential_eV": 9.551555,
+                "dipole_debye": 9.898,
+                "molecular_weight": 381.3717,
+                "cosmo_area_A2": 361.08,
+                "cosmo_volume_A3": 406.06,
+                "lumo_eV": -1.322,
+                "homo_lumo_gap_eV": 8.23,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "C",
+            "7": "C",
+            "8": "C",
+            "9": "C",
+            "10": "C",
+            "11": "N",
+            "12": "N",
+            "13": "C",
+            "14": "C",
+            "15": "C",
+            "16": "C",
+            "17": "C",
+            "18": "C",
+            "19": "S",
+            "20": "O",
+            "21": "O",
+            "22": "N",
+            "23": "C",
+            "24": "F",
+            "25": "F",
+            "26": "F",
+            "27": "H",
+            "28": "H",
+            "29": "H",
+            "30": "H",
+            "31": "H",
+            "32": "H",
+            "33": "H",
+            "34": "H",
+            "35": "H",
+            "36": "H",
+            "37": "H",
+            "38": "H",
+            "39": "H",
+            "40": "H"
+          }
+        },
+        {
+          "label": "step1_reactant1",
+          "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+          "files": {
+            "charges_mop": "experiment/celecoxib/mopac/step1_reactant1_charges.mop",
+            "charges_out": "experiment/celecoxib/mopac/step1_reactant1_charges.out",
+            "pm6_mop": "experiment/celecoxib/mopac/step1_reactant1_pm6.mop",
+            "pm6_out": "experiment/celecoxib/mopac/step1_reactant1_pm6.out",
+            "pka_mop": "experiment/celecoxib/mopac/step1_reactant1_pka.mop",
+            "pka_out": "experiment/celecoxib/mopac/step1_reactant1_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": false,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": -61.03484,
+                "total_energy_eV": null,
+                "homo_eV": -8.838,
+                "ionization_potential_eV": 8.837536,
+                "dipole_debye": 8.846,
+                "molecular_weight": 187.216,
+                "cosmo_area_A2": 200.37,
+                "cosmo_volume_A3": 202.95,
+                "lumo_eV": -0.54,
+                "homo_lumo_gap_eV": 8.298,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "N",
+            "2": "N",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "C",
+            "7": "S",
+            "8": "N",
+            "9": "O",
+            "10": "O",
+            "11": "C",
+            "12": "C",
+            "13": "H",
+            "14": "H",
+            "15": "H",
+            "16": "H",
+            "17": "H",
+            "18": "H",
+            "19": "H",
+            "20": "H",
+            "21": "H"
+          }
+        },
+        {
+          "label": "step1_reactant2",
+          "smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+          "files": {
+            "charges_mop": "experiment/celecoxib/mopac/step1_reactant2_charges.mop",
+            "charges_out": "experiment/celecoxib/mopac/step1_reactant2_charges.out",
+            "pm6_mop": "experiment/celecoxib/mopac/step1_reactant2_pm6.mop",
+            "pm6_out": "experiment/celecoxib/mopac/step1_reactant2_pm6.out",
+            "pka_mop": "experiment/celecoxib/mopac/step1_reactant2_pka.mop",
+            "pka_out": "experiment/celecoxib/mopac/step1_reactant2_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": true,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": -222.20925,
+                "total_energy_eV": null,
+                "homo_eV": -9.933,
+                "ionization_potential_eV": 9.93304,
+                "dipole_debye": 9.963,
+                "molecular_weight": 230.1861,
+                "cosmo_area_A2": 235.88,
+                "cosmo_volume_A3": 248.57,
+                "lumo_eV": -1.002,
+                "homo_lumo_gap_eV": 8.931,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "C",
+            "7": "O",
+            "8": "C",
+            "9": "C",
+            "10": "O",
+            "11": "C",
+            "12": "F",
+            "13": "F",
+            "14": "F",
+            "15": "C",
+            "16": "C",
+            "17": "H",
+            "18": "H",
+            "19": "H",
+            "20": "H",
+            "21": "H",
+            "22": "H",
+            "23": "H",
+            "24": "H",
+            "25": "H"
+          }
+        },
+        {
+          "label": "step1_product",
+          "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+          "files": {
+            "charges_mop": "experiment/celecoxib/mopac/step1_product_charges.mop",
+            "charges_out": "experiment/celecoxib/mopac/step1_product_charges.out",
+            "pm6_mop": "experiment/celecoxib/mopac/step1_product_pm6.mop",
+            "pm6_out": "experiment/celecoxib/mopac/step1_product_pm6.out",
+            "pka_mop": "experiment/celecoxib/mopac/step1_product_pka.mop",
+            "pka_out": "experiment/celecoxib/mopac/step1_product_pka.out"
+          },
+          "stages": {
+            "charges": {
+              "returncode": 0,
+              "ended_normally": true,
+              "no_charges_found": false,
+              "ions": [],
+              "computed_charge": null
+            },
+            "pm6": {
+              "returncode": 0,
+              "ended_normally": true,
+              "keywords": "PM6 EPS=78.4 CHARGE=0",
+              "solvent": "COSMO, EPS=78.4 (물)",
+              "properties": {
+                "heat_of_formation_kcal_per_mol": -172.87977,
+                "total_energy_eV": null,
+                "homo_eV": -9.543,
+                "ionization_potential_eV": 9.543452,
+                "dipole_debye": 7.606,
+                "molecular_weight": 381.3717,
+                "cosmo_area_A2": 362.58,
+                "cosmo_volume_A3": 406.04,
+                "lumo_eV": -1.342,
+                "homo_lumo_gap_eV": 8.201,
+                "_note": "PM6 반경험적 계산의 추정치다. 실험값이 아니다."
+              }
+            },
+            "pka": {
+              "returncode": 0,
+              "ended_normally": true,
+              "charge_keyword": "CHARGE=0",
+              "hydroxyl_pka": [],
+              "note": "O-H 수소만 해당.",
+              "not_applicable": true,
+              "message": "이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY' 가 찍혀도 계산된 pKa 는 없다."
+            }
+          },
+          "atom_symbols_1based": {
+            "1": "C",
+            "2": "C",
+            "3": "C",
+            "4": "C",
+            "5": "C",
+            "6": "C",
+            "7": "C",
+            "8": "C",
+            "9": "C",
+            "10": "F",
+            "11": "F",
+            "12": "F",
+            "13": "N",
+            "14": "N",
+            "15": "C",
+            "16": "C",
+            "17": "C",
+            "18": "C",
+            "19": "S",
+            "20": "N",
+            "21": "O",
+            "22": "O",
+            "23": "C",
+            "24": "C",
+            "25": "C",
+            "26": "C",
+            "27": "H",
+            "28": "H",
+            "29": "H",
+            "30": "H",
+            "31": "H",
+            "32": "H",
+            "33": "H",
+            "34": "H",
+            "35": "H",
+            "36": "H",
+            "37": "H",
+            "38": "H",
+            "39": "H",
+            "40": "H"
+          }
+        }
+      ],
+      "sources": {
+        "route": "experiment/celecoxib/route_reactions.json",
+        "conditions": "experiment/celecoxib/conditions.json",
+        "yields": "experiment/celecoxib/yield_results.json",
+        "mopac": "experiment/celecoxib/mopac_results.json",
+        "figures": "experiment/celecoxib/figures/captions.json"
+      }
+    }
+  },
+  "validation": {
+    "yield_models": "experiment/yield_validation/yield_validation.json",
+    "mopac": "experiment/mopac_validation/mopac_validation.json"
+  },
+  "harness_comparison": "experiment/harness_compare/harness_comparison.json"
+}

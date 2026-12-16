@@ -1,9 +1,9 @@
 {
   "origin": "generated",
   "strategies": [
-    "Forming the central pyrazole ring via condensation of a 1,3-dicarbonyl equivalent with the trifluoromethyl-substituted aniline, followed by sulfonylation of the nitrogen.",
-    "Constructing the pyrazole scaffold by cyclizing a hydrazine derivative with a trifluoromethyl-substituted 1,3-dicarbonyl precursor, then introducing the sulfonamide group.",
-    "Synthesizing the pyrazole core through a 1,3-dipolar cycloaddition between a nitrile imine and a trifluoromethyl-substituted alkene, followed by functional group manipulation.",
-    "Building the pyrazole ring by reacting a trifluoromethyl-substituted enone with a hydrazine, then installing the sulfonamide moiety on the nitrogen atom."
+    "Forming the 6-membered heterocyclic core via a [3+3] cyclocondensation between a substituted benzaldehyde and a fluorinated hydrazonoyl salt.",
+    "Constructing the central pyrazole ring by cyclizing a hydrazone intermediate derived from the fluorinated benzaldehyde and a sulfonamide-substituted hydrazine.",
+    "Building the scaffold through a nucleophilic aromatic substitution where a fluorinated aniline attacks a pre-formed heterocyclic electrophile.",
+    "Assembling the core via a palladium-catalyzed cross-coupling between a fluorinated aryl halide and a heterocyclic boronic acid derivative."
   ]
 }

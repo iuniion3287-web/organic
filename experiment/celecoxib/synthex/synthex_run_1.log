@@ -1,0 +1,7 @@
+
+--- stderr ---
+[17:40:41] Explicit valence for atom # 8 C, 5, is greater than permitted
+[17:40:53] Can't kekulize mol.  Unkekulized atoms: 5 6 7
+[17:40:55] Explicit valence for atom # 13 N, 5, is greater than permitted
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 12 and 6
+  op_dict: {'op': 'break_bond', 'map_a': 11, 'map_b': 9}

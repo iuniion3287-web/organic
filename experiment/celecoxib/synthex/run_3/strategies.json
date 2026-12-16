@@ -1,0 +1,9 @@
+{
+  "origin": "generated",
+  "strategies": [
+    "Form the pyrazolo[1,5-a]pyridine core via condensation of 2-hydrazinopyridine with 2,2,2-trifluoroacetophenone followed by oxidative cyclization.",
+    "Construct the fused heterocycle by reacting 2-hydrazinopyridine with 2,2,2-trifluoroacetaldehyde to form a hydrazone, then cyclizing under acidic conditions.",
+    "Build the scaffold through a [3+2] cycloaddition between a pyridine-based nitrile imine and a trifluoromethyl-substituted alkyne.",
+    "Assemble the core via palladium-catalyzed cross-coupling of a 2-pyridyl triflate with a trifluoromethylated hydrazine derivative, followed by ring closure."
+  ]
+}

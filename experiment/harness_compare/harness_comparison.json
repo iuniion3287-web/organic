@@ -1,0 +1,39 @@
+{
+  "comparison": "같은 SKILL.md, 같은 실험 결과, 같은 LLM(Solar Pro 4). 하네스만 다르다.",
+  "model": "solar-pro4",
+  "skill_file": "skill/synthesis-report/SKILL.md",
+  "skill_mirrors": {
+    "opencode": ".opencode/skills/synthesis-report/SKILL.md",
+    "pi": ".agents/skills/synthesis-report/SKILL.md"
+  },
+  "prompt": "synthesis-report 스킬을 그대로 따라서 최종 보고서를 작성하라. experiment/ 아래에 이미 모든 실행 결과가 있으므로 스크립트를 새로 돌리지 말고 그 결과 파일만 읽어서 쓴다. 보고서는 report/ 아래에 마크다운으로 저장한다.",
+  "excluded": {
+    "feynman": "공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. 교수님 공지의 'opencode, pi, feynman 등' 은 예시 목록이다."
+  },
+  "results": [
+    {
+      "harness": "opencode",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\opencode.cmd run -m ...",
+      "exit_code": 1,
+      "elapsed_seconds": 0.7,
+      "status": "failed",
+      "log": "experiment/harness_compare/opencode/run.log",
+      "report": {
+        "produced": false,
+        "files": []
+      }
+    },
+    {
+      "harness": "pi",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
+      "exit_code": 0,
+      "elapsed_seconds": 5.1,
+      "status": "ok",
+      "log": "experiment/harness_compare/pi/run.log",
+      "report": {
+        "produced": false,
+        "files": []
+      }
+    }
+  ]
+}

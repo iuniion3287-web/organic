@@ -65,19 +65,6 @@
       ]
     },
     {
-      "step": "s7_synthex",
-      "status": "partial",
-      "at": "2026-12-16T17:24:45+09:00",
-      "provider": "solar",
-      "model": "solar-pro-4",
-      "stage_failed": "reviewed_routes",
-      "n_strategies": 4,
-      "outputs": [
-        "experiment/celecoxib/synthex_summary.json",
-        "experiment/celecoxib/synthex/synthex_run.log"
-      ]
-    },
-    {
       "step": "s2_conditions",
       "status": "ok",
       "at": "2026-12-16T17:35:56+09:00",
@@ -86,7 +73,20 @@
       "outputs": [
         "experiment/celecoxib/conditions.json"
       ]
+    },
+    {
+      "step": "s7_synthex",
+      "status": "partial",
+      "at": "2026-12-16T17:42:49+09:00",
+      "provider": "solar",
+      "model": "solar-pro-4",
+      "stage_failed": "routes",
+      "n_strategies": 4,
+      "outputs": [
+        "experiment/celecoxib/synthex_summary_3.json",
+        "experiment/celecoxib/synthex/synthex_run_3.log"
+      ]
     }
   ],
-  "updated": "2026-12-16T17:35:56+09:00"
+  "updated": "2026-12-16T17:42:49+09:00"
 }

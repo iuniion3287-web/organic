@@ -1,9 +1,9 @@
 {
   "origin": "generated",
   "strategies": [
-    "Forming the C-C bond between the thiophene and phenyl rings via a palladium-catalyzed Suzuki-Miyaura cross-coupling between a thiophene boronic ester and a bromo-substituted phenyl ring bearing the amine side chain.",
-    "Constructing the biaryl scaffold by a direct C-H arylation of a thiophene derivative with a phenyl halide using a palladium catalyst, followed by installation of the amine side chain.",
-    "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) between a thiophene thiolate and a suitably activated phenyl ring, though this requires careful functional group compatibility.",
-    "Building the biaryl system through a copper-catalyzed Ullmann-type coupling between a thiophene and a phenyl halide, potentially requiring protection of the amine side chain to prevent catalyst poisoning."
+    "Forming the biaryl C-C bond via a palladium-catalyzed Suzuki-Miyaura cross-coupling between a thiophene boronic ester and a pyridine halide.",
+    "Constructing the biaryl linkage using a palladium-catalyzed direct C-H arylation of the thiophene ring with a pyridine derivative.",
+    "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) reaction between a thiophene thiolate and a chloropyridine derivative.",
+    "Building the biaryl core through a palladium-catalyzed Stille cross-coupling between a thiophene stannane and a pyridine triflate."
   ]
 }

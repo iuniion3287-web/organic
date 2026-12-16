@@ -154,6 +154,8 @@ def main() -> int:
     ap.add_argument("--no-completion", action="store_true",
                     help="AiZynthFinder 로 잎 노드를 메우는 단계를 끈다")
     ap.add_argument("--model", default="solar-pro-4")
+    ap.add_argument("--attempt", type=int, default=0,
+                    help="같은 설정으로 여러 번 돌릴 때의 회차. 산출물을 회차별로 따로 남긴다")
     args = ap.parse_args()
 
     targets = load_targets()
@@ -203,7 +205,8 @@ def main() -> int:
     env_path = synthex_root / ".env"
     env_path.write_text(f"UPSTAGE_API_KEY={read_upstage_key(key_file)}\n", encoding="utf-8")
 
-    run_dir = work / "run"
+    attempt = args.attempt
+    run_dir = work / (f"run_{attempt}" if attempt else "run")
     if run_dir.exists():
         shutil.rmtree(run_dir)
 
@@ -215,7 +218,7 @@ def main() -> int:
     ]
     print("실행:", " ".join(cmd[:6]), "...")
     proc = subprocess.run(cmd, cwd=str(synthex_root), capture_output=True, text=True, timeout=14400)
-    log = work / "synthex_run.log"
+    log = work / (f"synthex_run_{attempt}.log" if attempt else "synthex_run.log")
     log.write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr, encoding="utf-8")
 
     if proc.returncode != 0:
@@ -236,6 +239,37 @@ def main() -> int:
             stage = m.group(1)
         errors = re.findall(r"ValueError: ([^\n]+)", combined)
 
+        # 경로 단계까지 갔다면 전략마다 무엇이 나왔는지 하나씩 센다.
+        # '경로가 나왔다' 와 '단계가 든 경로가 나왔다' 는 다르다.
+        routes_outcome = None
+        routes_file = run_dir / "routes.json"
+        if routes_file.exists():
+            entries = read_json(routes_file)
+            built, empty, failed_items, messages = 0, 0, 0, []
+            for item in entries if isinstance(entries, list) else []:
+                if "route" in item:
+                    n_steps = len(item["route"].get("steps") or [])
+                    if n_steps:
+                        built += 1
+                    else:
+                        empty += 1
+                else:
+                    failed_items += 1
+                    msg = (item.get("failure") or {}).get("message")
+                    if msg:
+                        messages.append(msg)
+            routes_outcome = {
+                "attempted": len(entries) if isinstance(entries, list) else 0,
+                "routes_with_steps": built,
+                "routes_returned_empty": empty,
+                "proposals_rejected": failed_items,
+                "note": (
+                    "단계가 0개인 경로는 LLM 이 더 할 일이 없다고 선언했지만 실제로는 "
+                    "아무 분해도 하지 않은 것이다. 경로로 세지 않는다."
+                ),
+            }
+            errors = sorted(set(errors + messages))
+
         summary = {
             "target": args.target_key,
             "status": "partial" if strategies else "failed",
@@ -248,12 +282,14 @@ def main() -> int:
                 "strategy_count": args.strategies,
                 "route_proposal_attempts": args.proposals,
             },
-            "stages_completed": ["strategies"] if strategies else [],
+            "stages_completed": (["strategies"] + (["routes"] if routes_outcome else []))
+                                 if strategies else [],
+            "routes_outcome": routes_outcome,
             "stage_failed": stage,
             "strategies_generated": strategies,
             "errors": sorted(set(errors))[:10],
             "interpretation": (
-                "전략 단계는 통과했다. 멈춘 자리는 RouteBuilder 로, LLM 이 내놓은 결합 조작"
+                "전략 단계는 통과했다. 그 뒤 RouteBuilder 에서 막힌다. LLM 이 내놓은 결합 조작"
                 "(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서"
                 "SynthEx 가 거부했다. 화학 전략을 세우는 일과, SynthEx 가 요구하는 분자 그래프"
                 "편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx 는 Gemini 로만"
@@ -262,7 +298,8 @@ def main() -> int:
             "run_dir": rel(run_dir),
             "log": rel(log),
         }
-        path = write_json(out / "synthex_summary.json", summary)
+        path = write_json(
+            out / (f"synthex_summary_{attempt}.json" if attempt else "synthex_summary.json"), summary)
         append_manifest(args.target_key, run_record(
             "s7_synthex", status=summary["status"],
             provider="solar", model=args.model, stage_failed=stage,
@@ -294,7 +331,8 @@ def main() -> int:
         "log": rel(log),
         "files": [rel(p) for p in produced],
     }
-    path = write_json(out / "synthex_summary.json", summary)
+    path = write_json(
+        out / (f"synthex_summary_{attempt}.json" if attempt else "synthex_summary.json"), summary)
     append_manifest(args.target_key, run_record(
         "s7_synthex", status="ok", provider="solar", model=args.model,
         n_files=len(produced), outputs=[rel(path), rel(run_dir)],
