@@ -10,9 +10,9 @@ llm:
   thinking_level: null
 
 agents:
-  strategy_count: 3
+  strategy_count: 4
   route_step_limit: 25
-  route_proposal_attempts: 3
+  route_proposal_attempts: 6
   edit_iteration_limit: 6
   editor_turn_limit: 60
   strategy_temperature: 0.1

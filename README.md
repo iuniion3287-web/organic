@@ -89,10 +89,39 @@ python skill/synthesis-report/scripts/s2_conditions.py vortioxetine
 python skill/synthesis-report/scripts/s3_yield.py  vortioxetine
 python skill/synthesis-report/scripts/s4_depict.py vortioxetine
 python skill/synthesis-report/scripts/s5_mopac.py  vortioxetine
+python skill/synthesis-report/scripts/s7_synthex.py vortioxetine --no-completion
 ```
 
 `celecoxib` 도 같은 순서로 돌린다.
 각 단계는 `experiment/<표적키>/manifest.json` 에 성공·실패를 남긴다.
+
+### 사람 손이 필요한 단계
+
+`s6_episuite.py` 는 두 번에 나눠 돌린다. EPI Suite 는 웹에서만 조회할 수 있고
+SMILES 입력도 일괄 조회도 받지 않기 때문이다.
+
+```
+python skill/synthesis-report/scripts/s6_episuite.py vortioxetine --template
+```
+
+나온 `experiment/<표적키>/episuite_lookup.csv` 를 https://episuite.dev 에서
+CAS 번호나 이름으로 찾아 녹는점·끓는점 칸을 채운다. 실측값이 있으면 실측을 쓰고,
+어느 모델이 낸 값인지 `mp_source`, `bp_source` 에 적는다. 그다음:
+
+```
+python skill/synthesis-report/scripts/s6_episuite.py vortioxetine
+```
+
+CAS 번호는 스크립트가 채우지 않는다. 틀린 CAS 는 조용히 다른 물질의 물성을 가져온다.
+
+### 하네스 비교
+
+```
+python skill/synthesis-report/scripts/s8_harness.py --harness opencode pi
+```
+
+같은 `SKILL.md` 와 같은 실험 결과, 같은 LLM(Solar Pro 4)을 두고 하네스만 바꾼다.
+결과는 `experiment/harness_compare/harness_comparison.json`.
 
 보고서 생성은 opencode 에서 Solar Pro 4 로 스킬을 불러 실행한다.
 

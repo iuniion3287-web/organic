@@ -92,8 +92,15 @@ def package_version(name: str) -> str | None:
 
 
 def run_record(step: str, *, status: str, **extra) -> dict:
-    """단계별 실행 기록 한 줄. status 는 ok / failed / skipped 중 하나."""
-    assert status in {"ok", "failed", "skipped"}
+    """단계별 실행 기록 한 줄.
+
+    status
+      ok       끝까지 돌아 쓸 수 있는 결과가 나왔다
+      partial  중간 단계까지는 나왔지만 끝내지 못했다. 그 중간 산출물도 결과로 쓴다
+      failed   쓸 수 있는 것이 나오지 않았다
+      skipped  일부러 건너뛰었다
+    """
+    assert status in {"ok", "partial", "failed", "skipped"}
     rec = {"step": step, "status": status, "at": now_iso()}
     rec.update(extra)
     return rec

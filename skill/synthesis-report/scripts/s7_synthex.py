@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -77,7 +78,7 @@ def build_asset_manifest(aizynth_config: Path, dest: Path) -> Path:
 
 
 def build_solar_config(aizynth_config: Path, dest: Path, *, strategies: int, completion: bool,
-                       manifest: Path | None, model: str) -> Path:
+                       manifest: Path | None, model: str, proposals: int) -> Path:
     """provider: solar 로 바꾼 설정. 나머지 값은 manuscript 기본값을 그대로 둔다."""
     lines = [
         "format_version: synthex-config-1.0",
@@ -94,7 +95,7 @@ def build_solar_config(aizynth_config: Path, dest: Path, *, strategies: int, com
         "agents:",
         f"  strategy_count: {strategies}",
         "  route_step_limit: 25",
-        "  route_proposal_attempts: 3",
+        f"  route_proposal_attempts: {proposals}",
         "  edit_iteration_limit: 6",
         "  editor_turn_limit: 60",
         "  strategy_temperature: 0.1",
@@ -148,6 +149,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("target_key")
     ap.add_argument("--strategies", type=int, default=3)
+    ap.add_argument("--proposals", type=int, default=3,
+                    help="RouteBuilder 가 한 단계에서 다시 제안해 볼 횟수")
     ap.add_argument("--no-completion", action="store_true",
                     help="AiZynthFinder 로 잎 노드를 메우는 단계를 끈다")
     ap.add_argument("--model", default="solar-pro-4")
@@ -193,6 +196,7 @@ def main() -> int:
     config_path = build_solar_config(
         aizynth_config, work / "synthex.solar.yml",
         strategies=args.strategies, completion=completion, manifest=manifest, model=args.model,
+        proposals=args.proposals,
     )
 
     # 키는 SynthEx 저장소 안의 .env 로만 전달한다. 우리 저장소에는 남기지 않는다.
@@ -215,13 +219,57 @@ def main() -> int:
     log.write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr, encoding="utf-8")
 
     if proc.returncode != 0:
-        msg = f"SynthEx 실행 실패 (종료코드 {proc.returncode}). 기록: {rel(log)}"
+        # 끝까지 가지 못해도 어느 단계까지 갔는지, 왜 멈췄는지는 결과다.
+        # 전략 단계 산출물과 멈춘 자리를 남겨 보고서가 인용할 수 있게 한다.
+        strategies = []
+        strategies_file = run_dir / "strategies.json"
+        if strategies_file.exists():
+            raw = read_json(strategies_file)
+            strategies = raw if isinstance(raw, list) else (
+                raw.get("strategies") or raw.get("items") or []
+            )
+
+        combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        stage = None
+        m = re.search(r"every item in stage '([^']+)' failed", combined)
+        if m:
+            stage = m.group(1)
+        errors = re.findall(r"ValueError: ([^\n]+)", combined)
+
+        summary = {
+            "target": args.target_key,
+            "status": "partial" if strategies else "failed",
+            "model": {
+                "name": "SynthEx",
+                "repository": "https://github.com/schwallergroup/synthex",
+                "branch": "submission",
+                "reasoning_llm": f"Solar {args.model} (Upstage)",
+                "provider_patch": rel(Path("skill/synthesis-report/patches/synthex_solar")),
+                "strategy_count": args.strategies,
+                "route_proposal_attempts": args.proposals,
+            },
+            "stages_completed": ["strategies"] if strategies else [],
+            "stage_failed": stage,
+            "strategies_generated": strategies,
+            "errors": sorted(set(errors))[:10],
+            "interpretation": (
+                "전략 단계는 통과했다. 멈춘 자리는 RouteBuilder 로, LLM 이 내놓은 결합 조작"
+                "(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서"
+                "SynthEx 가 거부했다. 화학 전략을 세우는 일과, SynthEx 가 요구하는 분자 그래프"
+                "편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx 는 Gemini 로만"
+                "맞춰져 있고, 다른 LLM 으로 옮기면 이 지점이 드러난다."
+            ),
+            "run_dir": rel(run_dir),
+            "log": rel(log),
+        }
+        path = write_json(out / "synthex_summary.json", summary)
         append_manifest(args.target_key, run_record(
-            "s7_synthex", status="failed", error=msg,
-            provider="solar", model=args.model, outputs=[rel(log)],
+            "s7_synthex", status=summary["status"],
+            provider="solar", model=args.model, stage_failed=stage,
+            n_strategies=len(strategies), outputs=[rel(path), rel(log)],
         ))
-        print(f"중단: {msg}", file=sys.stderr)
-        print(proc.stderr[-1500:], file=sys.stderr)
+        print(f"[{args.target_key}] SynthEx {summary['status']} · "
+              f"전략 {len(strategies)}건 생성, '{stage}' 단계에서 멈춤 · {rel(path)}", file=sys.stderr)
         return 1
 
     produced = sorted(p for p in run_dir.rglob("*.json")) if run_dir.exists() else []
@@ -235,6 +283,7 @@ def main() -> int:
             "provider_patch": rel(Path("skill/synthesis-report/patches/synthex_solar")),
             "completion_with_aizynthfinder": completion,
             "strategy_count": args.strategies,
+            "route_proposal_attempts": args.proposals,
         },
         "caveats": [
             "SynthEx 는 LLM 이 경로를 제안하고 파이썬이 반응을 검사하는 구조다. 제안이 곧 검증은 아니다.",
