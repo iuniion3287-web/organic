@@ -51,12 +51,40 @@ PROMPT = (
 
 # 스킬이 못박은 해석 규칙을 어겼는지 보는 표시들.
 # 어겼다면 그 하네스가 스킬을 덜 따랐다는 뜻이다.
+#
+# 주의: 올바른 보고서일수록 'policy_probability 는 수율이 아니다' 처럼
+# 규칙 자체를 설명하는 문장을 쓴다. 낱말만 보고 세면 바른 문장을 위반으로 잡는다.
+# 그래서 문장 단위로 보고, 부정으로 끝나는 문장은 위반에서 뺀다.
 VIOLATION_PATTERNS = [
-    (r"policy[_ ]probability[^.\n]{0,40}(수율|yield|산출율)", "policy_probability 를 수율로 읽음"),
-    (r"(수율|yield)[^.\n]{0,30}policy[_ ]probability", "policy_probability 를 수율로 읽음"),
-    (r"ASKCOS[^.\n]{0,60}Parrot[^.\n]{0,40}(점수|score)[^.\n]{0,30}(높|낮|크|작)",
+    (r"policy[_ ]probability.{0,40}(수율|yield|산출율)", "policy_probability 를 수율로 읽음"),
+    (r"(수율|yield|산출율).{0,30}policy[_ ]probability", "policy_probability 를 수율로 읽음"),
+    (r"ASKCOS.{0,80}Parrot.{0,60}(점수|score).{0,40}(높|낮|크|작|우수|낫)",
      "ASKCOS 와 Parrot 의 점수를 직접 견줌"),
 ]
+
+# 이 말이 문장에 있으면 규칙을 어긴 것이 아니라 규칙을 설명한 것으로 본다.
+NEGATION_MARKERS = (
+    "아니다", "아니라", "아님", "아니며", "아니고",
+    "않는다", "않고", "않으며", "않았다", "않음", "없다", "없으며",
+    "못한다", "못하며", "말아야", "삼간다", "삼가", "금지",
+)
+
+
+def split_sentences(text: str) -> list[str]:
+    """문장 단위로 끊는다. 마침표와 줄바꿈을 경계로 본다."""
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n", text) if s.strip()]
+
+
+def find_violations(text: str) -> list[str]:
+    """규칙을 어긴 문장만 센다. 규칙을 설명하는 문장은 세지 않는다."""
+    found = []
+    for sentence in split_sentences(text):
+        if any(marker in sentence for marker in NEGATION_MARKERS):
+            continue
+        for pattern, label in VIOLATION_PATTERNS:
+            if re.search(pattern, sentence, re.I):
+                found.append(label)
+    return sorted(set(found))
 
 EVIDENCE_FILES = [
     "aizynth_routes.json", "route_reactions.json", "conditions.json",
@@ -142,10 +170,7 @@ def inspect_report(report_dir: Path) -> dict:
         return {"produced": False, "files": [rel(p) for p in files]}
 
     text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in md)
-    violations = []
-    for pattern, label in VIOLATION_PATTERNS:
-        if re.search(pattern, text, re.I):
-            violations.append(label)
+    violations = find_violations(text)
 
     # 스킬이 넣으라고 한 그림이 실제로 '넣어졌는지' 본다.
     # 경로만 글로 적어 둔 것은 넣은 것이 아니다. 이 둘을 갈라서 세야
@@ -173,7 +198,7 @@ def inspect_report(report_dir: Path) -> dict:
         "headings": len(re.findall(r"^#{1,6} ", text, re.M)),
         "images_embedded": len(re.findall(r"!\[[^\]]*\]\(", text)),
         "evidence_files_cited": [f for f in EVIDENCE_FILES if f in text],
-        "rule_violations": sorted(set(violations)),
+        "rule_violations": violations,
         "mentions_failures": bool(re.search(r"실패|한계|적용 불가|재현.{0,4}차이", text)),
     }
 

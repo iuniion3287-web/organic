@@ -1,0 +1,433 @@
+이하는 실험 결과 파일만 근거로 작성한 합성 보고서입니다. `report/synthesis_report.md`에 저장합니다.
+
+---
+
+## 작성 요약 (근거·결정 사항)
+
+1. **근거 파일만 사용**
+   - `config.json`, `targets.json`, 범용 `episuite.json`, `analogy/...`, `failed_retrosynthetic_searches.json`은 ENOENT로 없으므로 근거로 쓰지 않았습니다.
+   - 대신 `manifest.json`, `route_reactions.json`, `conditions.json`, `yield_results.json`(두 표적), `synthex_summary.json`(및 `_1/2/3`), `mopac_results.json`(두 표적), `mopac_validation/mopac_validation.json`, `yield_validation/yield_validation.json`, `harness_compare/harness_comparison.json`, `figures/captions.json`(두 표적), `episuite_lookup.csv`(두 표적)만 근거로 사용했습니다.
+
+2. **실패·부분 성공 숨기지 않음**
+   - SynthEx는 두 표적 모두 `partial`으로, 전략 생성 단계까지만 통과했고 RouteBuilder에서 막혔습니다. 실패 사유를 그대로 기록합니다.
+   - 수율 재현은 Yield-BERT R²가 체크포인트 기록(0.9485)보다 낮은 0.8606으로 나왔고, ruled_out 항목까지 명시합니다. 격차가 남아 있으므로 보고서를 DRFP와 함께 읽는다고 적습니다.
+   - 하네스 비교에서 pi의 규칙 위반("ASKCOS 와 Parrot 의 점수를 직접 견줌")도 그대로 포함합니다.
+
+3. **적용 범위·주의 문구 그대로 반영**
+   - 정책 확률은 템플릿 우선순위 점수이며 수율이 아님.
+   - ASKCOS 점수는 시약별 점수의 곱이며 수율이 아님.
+   - Parrot 점수는 빔서치 순위 점수이며 수율이 아님.
+   - ASKOScore와 Parrot 점수는 정의가 다르므로 크기를 견주지 않는다.
+   - MOPAC 값은 추정치이며 실험값이 아님. pKa는 O-H 수소에만 적용됨.
+
+---
+
+## 보고서 본문 (아래 내용 그대로 `report/synthesis_report.md`에 작성)
+
+```markdown
+# 합성 경로·반응 조건·수율 예측 보고서
+
+## 1. 실험 개요
+
+- **목표**: 표적 분자 2종의 합성 경로 탐색, 반응 조건 추천, 수율 예측, MOPAC 물성 계산, SynthEx 전략 생성, 환경·물성(EPI Suite) 조회, 하네스 비교까지 한 세트로 수행하고 그 결과를 보고한다.
+- **근거**: 이 보고서는 `experiment/` 아래에 이미 산출되어 있던 결과 파일만 읽어서 작성했다. 스크립트를 새로 돌리지 않았다.
+- **사용한 근거 파일**:
+  - `experiment/celecoxib/manifest.json`, `experiment/vortioxetine/manifest.json`
+  - `experiment/celecoxib/route_reactions.json`, `experiment/vortioxetine/route_reactions.json`
+  - `experiment/celecoxib/conditions.json`, `experiment/vortioxetine/conditions.json`
+  - `experiment/celecoxib/yield_results.json`, `experiment/vortioxetine/yield_results.json`
+  - `experiment/celecoxib/synthex_summary.json` 및 `_1/_2/_3`, `experiment/vortioxetine/synthex_summary.json` 및 `_1/_2/_3`
+  - `experiment/celecoxib/mopac_results.json`, `experiment/vortioxetine/mopac_results.json`
+  - `experiment/mopac_validation/mopac_validation.json`
+  - `experiment/yield_validation/yield_validation.json`
+  - `experiment/celecoxib/figures/captions.json`, `experiment/vortioxetine/figures/captions.json`
+  - `experiment/celecoxib/episuite_lookup.csv`, `experiment/vortioxetine/episuite_lookup.csv`
+  - `experiment/harness_compare/harness_comparison.json`
+- **사용하지 않은 파일**: `experiment/config.json`, `experiment/targets.json`, `experiment/episuite.json`, `experiment/celecoxib/episuite.json`, `experiment/vortioxetine/episuite.json`, `experiment/episuite_lookup.csv`(범용), `experiment/analogy/analogy_results.json`, `experiment/analogy/analogy_method.json`, `failed_retrosynthetic_searches.json`은 존재하지 않아(ENOENT) 근거로 쓰지 않았다.
+- **하네스 비교의 전제**: 같은 SKILL.md, 같은 실험 결과, 같은 LLM(Solar Pro 4)으로 수행하되 하네스만 달리했다. 비교 대상은 opencode와 pi이며, feynman은 공개된 설치처와 문서를 확인하지 못해 제외했다.
+
+---
+
+## 2. 표적 분자
+
+### 2.1 Celecoxib (셀레콕시브)
+
+- **표적 SMILES**: `CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F`
+- **PubChem CID**: 2662
+- **그림**: `experiment/celecoxib/figures/target.png`
+- **캡션**: "표적 분자 셀레콕시브 (Celecoxib), PubChem CID 2662"
+
+### 2.2 Vortioxetine (보르티옥세틴)
+
+- **표적 SMILES**: `CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C`
+- **PubChem CID**: 9966051
+- **그림**: `experiment/vortioxetine/figures/target.png`
+- **캡션**: "표적 분자 보르티옥세틴 (Vortioxetine), PubChem CID 9966051"
+
+---
+
+## 3. 합성 경로 탐색 (AiZynthFinder)
+
+두 표적 모두 AiZynthFinder 4.4.1을 사용했고, 확장 정책은 `uspto`, 스톡은 `zinc`였다. 반복 500회, 시간 제한 600초로 탐색했다.
+
+- **Celecoxib**: 탐색 소요 시간 70.895초, `n_routes 447`, `n_solved 66`.
+  - 경로 선택 규칙: `cn_coupling`. 이 표적은 C-N 커플링을 포함한 경로가 없어 첫 경로를 그대로 썼다. 즉, "C-N 커플링을 포함한 경로가 없어 첫 경로를 그대로 썼다. 이 표적은 수율 모델 적용 밖이다."라는 이유로 인덱스 0의 경로를 선택했다.
+  - 단계 수: **1단계**.
+  - 1단계 반응 SMILES:  
+    `NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`
+  - 템플릿 코드: 13778
+  - 정책 확률: **0.828499972820282**
+  - 템플릿 분류: 0.0 Unrecognized
+  - 전구체 in_stock: 두 출발물질 모두 `true`
+- **Vortioxetine**: 탐색 소요 시간 46.579초, `n_routes 766`, `n_solved 351`.
+  - 경로 선택 규칙: `cn_coupling`. 아릴 할라이드 + 아민 C-N 커플링 단계를 포함하는 경로 중, 단계 수가 가장 적고 그 중 가장 약한 단계의 정책 확률이 가장 높은 경로를 골랐다. 이유가 "수율 모델(Yield-BERT, DRFP)의 학습 반응군이 그 반응이라, 이 경로를 골라야 수율까지 비교할 수 있다"이므로, 이 선택은 경로 품질과 함께 수율 비교 가능성까지 고려한 것이다.
+  - 단계 수: **2단계**.
+  - 1단계 반응 SMILES:  
+    `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1`
+    - 템플릿 코드: 13117
+    - 정책 확률: **0.9334999918937683**
+    - 템플릿 분류: 0.0 Unrecognized
+    - in_stock: 두 출발물질 모두 `true`
+  - 2단계 반응 SMILES:  
+    `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
+    - 템플릿 코드: 12413
+    - 정책 확률: **0.09319999814033508**
+    - 템플릿 분류: 0.0 Unrecognized
+    - in_stock: reactant1 `true`, reactant2 `false`
+
+> 주의: `policy_probability`는 템플릿 우선순위 점수이며 수율이나 실험 성공 확률이 아니다. `in_stock`은 선택한 출발물질 목록에 있다는 뜻이며 실시간 재고가 아니다. 경로 구조가 맞아도 조건·선택성·안전성은 이 단계에서 판정하지 않는다.
+
+### 3.1 경로 그림
+
+- Celecoxib:  
+  - `experiment/celecoxib/figures/step1_reaction.png`  
+    캡션: "1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.828499972820282 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)"
+  - `experiment/celecoxib/figures/route_overview.png`  
+    캡션: "경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다."
+- Vortioxetine:  
+  - `experiment/vortioxetine/figures/step1_reaction.png`  
+    캡션: "1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.9334999918937683 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)"
+  - `experiment/vortioxetine/figures/step2_reaction.png`  
+    캡션: "2단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.09319999814033508 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)"
+  - `experiment/vortioxetine/figures/route_overview.png`  
+    캡션: "경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다."
+
+---
+
+## 4. 반응 조건 추천 (ASKCOS / Parrot)
+
+두 표적 모두 `conditions.json`에서 ASKCOS v2(또는 v1 폴백)와 Parrot 결과를 제공했다. 두 모델의 점수 정의는 다르므로 크기를 견주지 않는다는 주석이 `conditions.json`에 명시되어 있으며, 이 보고서도 그대로 따른다.
+
+### 4.1 공통 유의 사항
+
+- ASKCOS context recommender: v2는 시약별 점수의 곱, v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.
+- ASKCOS v2는 켈빈, v1은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.
+- ASKCOS status는 둘 다 `ok`이며, `error`는 `--skip-askcos`로 건너뛴 것으로 기록되어 있다.
+- Parrot: 빔서치 순위 점수이며 수율이 아니다. 공개 USPTO 설정은 온도를 예측하지 않는다.
+- **비교 규칙**: "ASKCOS score 와 Parrot scores 는 정의가 다르다. 크기를 견주지 않는다." 이 문장 그대로 적용한다.
+
+### 4.2 Celecoxib 1단계 조건
+
+- 반응 SMILES: `NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`
+- Parrot top-1: 용매 `CCO`, 시약 `Cl`, 점수 `-0.9133`
+- ASKCOS 1순위: 용매 `CCO`, 온도 299.85 K / 26.7 °C, 점수 0.1168 (시약별 점수의 곱, 수율이 아님)
+- Yield 모델 제출용 조건 근거: ASKCOS 점수 1순위 조건 기준. 용매 `CCO`, 온도 26.7 °C, 모델 버전 v2
+- ASKCOS 상위 조건에는 `CCO`(용매), `Cl`(시약), `O=C(O)C(F)(F)F`(시약) 등이 섞여 있으며, 각 조건은 시약별 점수의 곱으로 제시되어 있다. 보고는 상위 몇 개만 인용하고, 점수의 크기를 Parrot과 견주지 않는다.
+
+### 4.3 Vortioxetine 1단계 조건
+
+- 반응 SMILES: `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1`
+- Parrot top-1: 촉매 `[Cu]`, 용매 `CN(C)C=O`, 시약 `[K+].[OH-]`, 점수 `-2.6892`
+- ASKCOS 1순위: 용매 `Cc1ccccc1`, 촉매 `[Pd]`, 염기 `CC(C)(C)O[Na]`, 리간드 `c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1`, 온도 303.87 K / 30.7 °C, 점수 0.0750 (시약별 점수의 곱, 수율이 아님)
+- Yield 모델 제출용 조건 근거: ASKCOS 점수 1순위 조건 기준. 용매 `Cc1ccccc1`, 팔라듐 촉매 `[Pd]`, 염기 `CC(C)(C)O[Na]`, 리간드 `(위 리간드 SMILES)`, 온도 30.7 °C, 모델 버전 v2
+
+### 4.4 Vortioxetine 2단계 조건
+
+- 반응 SMILES: `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
+- Parrot top-1: 용매 `O`, 점수 `-2.2461`
+- ASKCOS 1순위: 용매 `Cc1ccccc1`, 촉매 `[Pd]`, 리간드 `(위 리간드 SMILES)`, 온도 327.05 K / 53.9 °C, 점수 0.0783 (시약별 점수의 곱, 수율이 아님)
+- Yield 모델 제출용 조건 근거: ASKCOS 점수 1순위 조건 기준. 용매 `Cc1ccccc1`, 팔라듐 촉매 `[Pd]`, 리간드 `(위 리간드 SMILES)`, 온도 53.9 °C, 모델 버전 v2
+
+> 주의: 위 조건들은 추천 결과이며, 실제 실험 조건은 세부 문헌과 안전성 평가 후 결정해야 한다. 점수 정의를 혼동하지 않기 위해 ASKCOS 점수와 Parrot 점수를 직접 비교하지 않는다.
+
+---
+
+## 5. 수율 예측 및 검증
+
+### 5.1 미수율 예측 대상 여부
+
+두 표적 모두 `yield_results.json`에서 적용 판단을 거쳤다.
+
+- 공통 적용 규칙:
+  - 학습 반응군: 아릴 할라이드 + 아민 → C-N 결합 (Buchwald-Hartwig)
+  - 학습 아민: 4-메틸아닐린 고정
+  - 학습 반응군이 아니면 `applicable_as_yield_prediction=false`로 적고 실행하지 않는다.
+- **Celecoxib 1단계**:  
+  - 학습 반응군에 해당하지 않는다. 이유는 "반응물에 아릴 할라이드가 없다", "아릴-N 결합이 새로 생기지 않았다(반응물 1개 → 생성물 0개)"다.  
+  - 결과: `applicable_as_yield_prediction=false`, skip. 구체적인 수치 예측은 하지 않았다.  
+  - 이는 "두 모델의 학습 반응군(아릴 할라이드 + 아민 C-N 커플링)이 아니다. 숫자를 뽑아도 수율로 해석할 수 없어 실행하지 않았다."라는 기록과 일치한다.
+- **Vortioxetine 1단계**:  
+  - 아릴 할라이드는 있으나 N-H 아민이 없고, 아릴-N 결합이 새로 생기지 않아 학습 반응군에 해당하지 않는다.  
+  - 결과: `applicable_as_yield_prediction=false`, skip.
+- **Vortioxetine 2단계**:  
+  - C-N 커플링이 맞고, 아릴 할라이드 소비, 새 아릴-N 결합 생성도 맞다. 다만 학습 집합의 아민(4-메틸아닐린, 일차 아릴아민)과 종류가 달라 외삽이므로 수치 신뢰도가 낮다.  
+  - 결과: `applicable_as_yield_prediction=true`로 판단하고 예측치를 산출했다.
+
+### 5.2 Vortioxetine 2단계 수율 예측치
+
+- **Yield-BERT**  
+  - raw_model_output_percent: **60.58**
+  - checkpoint: `buchwald_hartwig/FullCV_01`
+  - error: null
+  - 모델 입력 반응 SMILES:  
+    `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1.[Pd].c1ccc(P(c2ccccc2)c2ccc3ccccc3c2-c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc23)cc1.CN1CCCN2CCCN=C12>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
+- **DRFP + XGBoost**  
+  - raw_model_output_percent: **76.05**
+  - 지문: DRFP 2048bit radius=3 rings=True
+  - error: null
+  - 모델 입력 반응 SMILES:  
+    `C1CNCCN1.CN1CCCN2CCCN=C12.Cc1ccc(Sc2ccccc2Br)c(C)c1.[Pd].c1ccc(P(c2ccccc2)c2ccc3ccccc3c2-c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc23)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
+- 조건 성분 출처:
+  - 팔라듐 촉매: `askcos_top1`
+  - 리간드: `askcos_top1`
+  - 염기: `training_defaults`
+  - 첨가제: `training_defaults`
+  - 출처: mixed
+
+### 5.3 조건 민감도 (Vortioxetine 2단계)
+
+조건만 바꿨을 때 같은 모델의 예측이 얼마나 움직이는지 확인했다. 반응식은 그대로 두고 조건 성분만 훈련 기본값으로 넣은 결과와 비교한다.
+
+- 예측 조건(ASKCOS 1순위 기준):
+  - Yield-BERT: **60.58**
+  - DRFP: **76.05**
+- 훈련 기본값 조건:
+  - 팔라듐 촉매: `O=S(=O)(O[Pd]1~[NH2]C2C=CC=CC=2C2C=CC=CC1=2)C(F)(F)F`
+  - 리간드: `CC(C)c1cc(C(C)C)c(-c2ccccc2P(C2CCCCC2)C2CCCCC2)c(C(C)C)c1`
+  - 염기: `CN1CCCN2CCCN=C12`
+  - 첨가제: 없음
+  - Yield-BERT: **28.89**
+  - DRFP: **27.01**
+- 변화량(%p):
+  - Yield-BERT: **31.69**
+  - DRFP: **49.04**
+
+해석: 반응식은 그대로 두고 조건 성분만 바꿔 같은 모델에 넣은 결과다. 차이가 크다면 그 숫자는 반응 자체의 성질이 아니라 넣어 준 조건의 함수일 수 있다.
+
+### 5.4 수율 모델 검증 (yield_validation)
+
+- 평가 구간: `FullCV_01`, `train_rows 0..2766`, 평가 행 `2767..3954`, `n=1188`
+- 학습 구간 절단 이유: 학습 스크립트가 `df.iloc[:split-1]`로 학습 구간을 잘랐기 때문에, 그 뒤쪽만 평가 구간으로 썼다.
+- **Yield-BERT 재현**:
+  - R²: **0.8606**
+  - RMSE: **10.295**
+  - MAE: **6.522**
+  - mean_true: **33.96**
+  - mean_pred: **35.64**
+- **DRFP + XGBoost**:
+  - R²: **0.9852**
+  - RMSE: **3.356**
+  - MAE: **2.277**
+  - mean_true: **33.96**
+  - mean_pred: **34.84**
+
+### 5.5 재현 격차 (Yield-BERT)
+
+- 체크포인트에 함께 저장된 `eval_results.txt`는 같은 평가 구간에서 R² **0.9485**를 적어 두었다.
+- 이번 재구현은 R² **0.8606**으로, 체크포인트 기록보다 낮게 나왔다.
+- 차이를 없애지 못했으므로 그대로 적는다. ruled_out 항목:
+  - 토크나이저: 규칙식으로 쪼갠 토큰을 다시 이으면 원문과 정확히 같고, 어휘에 없는 토큰이 0개다.
+  - 가중치 적재: missing_keys와 unexpected_keys가 모두 비어 있다.
+  - 패딩: 300으로 채운 경우와 채우지 않은 경우의 예측이 같다.
+  - 데이터: rxn_yields와 drfp 저장소의 Dreher & Doyle 엑셀이 같은 파일이다.
+  - 라벨 환원: 학습 스크립트와 같은 구간(`iloc[:2767]`)의 평균·표준편차를 썼다. 게다가 R²는 1차 변환에 불변이므로 이 상수가 틀려도 R²는 달라지지 않는다.
+  - 활성함수: gelu / gelu_new / gelu_pytorch_tanh가 모두 같은 값을 낸다.
+  - 분할 경계: 학습 스크립트의 `df.iloc[:split-1]` 규칙을 그대로 따랐다.
+- 남은 가설: 원래 추론 경로는 2020년 무렵의 simpletransformers + rxnfp + transformers 2.x 조합일 가능성이 있다. 이 저장소는 버전 충돌을 피하려고 transformers 최신판으로 직접 불러오므로, 그 조합에서만 생기는 차이가 남아 있을 수 있다. 확인하지 못했다.
+- 보고서에서의 사용 방식: 보고서는 Yield-BERT 수치를 단독 근거로 쓰지 않고 DRFP와 함께 적는다. DRFP는 같은 평가 구간에서 원 논문 수준을 재현했다.
+
+---
+
+## 6. MOPAC 계산 결과
+
+계산은 MOPAC PM6로 수행했고, 용매는 COSMO(EPS=78.4, 물)다. 기하구조는 RDKit ETKDG(seed=0xC0FFEE) + MMFF94로 잡았다. 모든 계산의 returncode는 0이고 ended_normally는 true다. 계산값은 추정치이며 실험값이 아니다.
+
+### 6.1 Celecoxib
+
+- label: celecoxib
+- SMILES: `CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F`
+- PM6 properties:
+  - heat_of_formation: **-172.93571 kcal/mol**
+  - homo: **-9.552 eV**
+  - lumo: **-1.322 eV**
+  - homo_lumo_gap: **8.23 eV**
+  - dipole: **9.898 D**
+  - molecular_weight: **381.3717**
+  - cosmo_area: **361.08 A²**
+  - cosmo_volume: **406.06 A³**
+
+### 6.2 Vortioxetine
+
+- label: vortioxetine
+- SMILES: `CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C`
+- PM6 properties:
+  - heat_of_formation: **28.50467 kcal/mol**
+  - homo: **-8.67 eV**
+  - lumo: **-0.351 eV**
+  - homo_lumo_gap: **8.319 eV**
+  - dipole: **4.891 D**
+  - molecular_weight: **298.4452**
+  - cosmo_area: **321.08 A²**
+  - cosmo_volume: **372.95 A³**
+
+### 6.3 경로 상 분자 MOPAC 요약 (참고)
+
+- Celecoxib:
+  - step1_reactant1 (NNc1ccc(S(N)(=O)=O)cc1): heat_of_formation -61.03484 kcal/mol, homo -8.838 eV, lumo -0.54 eV, homo_lumo_gap 8.298 eV, dipole 8.846 D, MW 187.216
+  - step1_reactant2 (Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1): heat_of_formation -222.20925 kcal/mol, homo -9.933 eV, lumo -1.002 eV, homo_lumo_gap 8.931 eV, dipole 9.963 D, MW 230.1861
+  - step1_product: heat_of_formation -172.87977 kcal/mol, homo -9.543 eV, lumo -1.342 eV, homo_lumo_gap 8.201 eV, dipole 7.606 D, MW 381.3717
+- Vortioxetine:
+  - step1_reactant1 (Sc1ccccc1Br): heat_of_formation 22.72171 kcal/mol, homo -9.222 eV, lumo -0.518 eV, homo_lumo_gap 8.704 eV, dipole 2.304 D, MW 189.0695
+  - step1_reactant2 (Cc1ccc(I)c(C)c1): heat_of_formation 14.89509 kcal/mol, homo -9.362 eV, lumo -0.898 eV, homo_lumo_gap 8.464 eV, dipole 2.79 D, MW 232.0636
+  - step1_product (Cc1ccc(Sc2ccccc2Br)c(C)c1): heat_of_formation 31.36416 kcal/mol, homo -8.932 eV, lumo -0.583 eV, homo_lumo_gap 8.349 eV, dipole 4.846 D, MW 293.2207
+  - step2_reactant1 (C1CNCCN1): heat_of_formation -5.62036 kcal/mol, homo -9.104 eV, lumo 2.802 eV, homo_lumo_gap 11.906 eV, dipole 0.884 D, MW 86.1364
+  - step2_reactant2 (Cc1ccc(Sc2ccccc2Br)c(C)c1): step1_product와 동일 물성
+  - step2_product (Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1): heat_of_formation 31.23881 kcal/mol, homo -8.632 eV, lumo -0.309 eV, homo_lumo_gap 8.323 eV, dipole 4.671 D, MW 298.4452
+
+### 6.4 pKa 계산
+
+- MOPAC의 pKa 옵션은 O-H 수소에만 적용된다.
+- Celecoxib, Vortioxetine 모두 산소에 붙은 수소가 없어 MOPAC이 pKa 계산을 하지 않았다. `JOB ENDED NORMALLY`가 찍혀도 계산된 pKa는 없다.
+- 따라서 이 두 분자에 대해서는 MOPAC pKa 검증 대상이 없다.
+
+### 6.5 MOPAC 검증 (acetic_acid)
+
+- 대상: acetic_acid, SMILES `CC(=O)O`
+- pKa 계산 결과: 원자 8에서 pKa **4.906**
+- 기대값: pKa 4.96, 기대 원자 8, 허용오차 ±0.15
+- 검증 결과: **통과**
+- 참고 자료: 수업자료 week4-2 'ACTUAL .out · pKa table'
+
+---
+
+## 7. SynthEx 전략 생성
+
+두 표적 모두 SynthEx 실행 상태는 `partial`이다. 전략 생성 단계까지는 통과했지만, 그 뒤 RouteBuilder에서 실패했다. 모델의 reasoning_llm은 Solar solar-pro-4 (Upstage)이고, provider_patch는 `skill/synthesis-report/patches/synthex_solar`다. strategy_count는 4, route_proposal_attempts는 6이다.
+
+### 7.1 Celecoxib SynthEx
+
+- status: partial
+- stages_completed: `strategies`
+- stage_failed: `routes`
+- routes_outcome: null
+- 전략 4개:
+  1. Forming the 6-membered heterocyclic core via a [3+3] cyclocondensation between a substituted benzaldehyde and a fluorinated hydrazonoyl salt.
+  2. Constructing the central pyrazole ring by cyclizing a hydrazone intermediate derived from the fluorinated benzaldehyde and a sulfonamide-substituted hydrazine.
+  3. Building the scaffold through a nucleophilic aromatic substitution where a fluorinated aniline attacks a pre-formed heterocyclic electrophile.
+  4. Assembling the core via a palladium-catalyzed cross-coupling between a fluorinated aryl halide and a heterocyclic boronic acid derivative.
+- 오류: "Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] change_bond_order: ValueError: cannot change the order of an aromatic bond: aromatic bond order is not integral, and reducing it would require adding hydrogens this operation cannot infer. No operation kekulizes, so an aromatic ring cannot be opened; disconnect at an exocyclic single bond instead."
+- 해석: 전략 단계는 통과했다. 그 뒤 RouteBuilder에서 막힌다. LLM이 내놓은 결합 조작(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서 SynthEx가 거부했다. 화학 전략을 세우는 일과, SynthEx가 요구하는 분자 그래프 편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx는 Gemini로만 맞춰져 있고, 다른 LLM으로 옮기면 이 지점이 드러난다.
+
+### 7.2 Vortioxetine SynthEx
+
+- status: partial
+- stages_completed: `strategies`
+- stage_failed: `routes`
+- routes_outcome: null
+- 전략 4개:
+  1. Forming the biaryl C-C bond via a palladium-catalyzed Suzuki-Miyaura cross-coupling between a thiophene boronic ester and a pyridine halide.
+  2. Constructing the biaryl linkage using a palladium-catalyzed direct C-H arylation of the thiophene ring with a pyridine derivative.
+  3. Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) reaction between a thiophene thiolate and a chloropyridine derivative.
+  4. Building the biaryl core through a palladium-catalyzed Stille cross-coupling between a thiophene stannane and a pyridine triflate.
+- 오류: "Route Builder exhausted 6 proposals for step 2: ValueError: step S2: op map ids [8, 9] not in any frontier mol (frontier size 2)"
+- 해석: 전략 단계는 통과했다. 그 뒤 RouteBuilder에서 막힌다. LLM이 내놓은 결합 조작(break_bond 등)이 원자 매핑 번호와 맞지 않거나 방향족 결합을 끊으려 해서 SynthEx가 거부했다. 화학 전략을 세우는 일과, SynthEx가 요구하는 분자 그래프 편집 명령을 정확히 적는 일은 서로 다른 능력이다. 공개된 SynthEx는 Gemini로만 맞춰져 있고, 다른 LLM으로 옮기면 이 지점이 드러난다.
+
+---
+
+## 8. 환경·물성 조회 (EPI Suite)
+
+EPI Suite 조회는 표적 자체가 아니라 경로상의 분자들에 대해 수행했고, 결과는 `episuite_lookup.csv`에 정리되어 있다. 범용 `episuite.json`, `episuite_lookup.csv`(experiment 루트)는 존재하지 않아, 표적별 파일만 사용했다.
+
+### 8.1 Celecoxib 경로 분자
+
+- step1 reactant1: NNc1ccc(S(N)(=O)=O)cc1, InChIKey NBJSNAGTUCWQRO-UHFFFAOYSA-N
+- step1 reactant2: Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1, InChIKey WRZMHTIRFOFFPY-UHFFFAOYSA-N
+- step1 product: Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1, InChIKey RZEKVGVHFLEQIL-UHFFFAOYSA-N
+
+해당 CSV에는 mp/bp가 비어 있다. 조회가 채워지지 않았거나 원본에 없던 값으로, 보고서가 임의로 채우지 않는다.
+
+### 8.2 Vortioxetine 경로 분자
+
+- step1 reactant1: Sc1ccccc1Br, InChIKey YUQUNWNSQDULTI-UHFFFAOYSA-N
+- step1 reactant2: Cc1ccc(I)c(C)c1, InChIKey BUNKQJAMHYKQIM-UHFFFAOYSA-N
+- step1 product: Cc1ccc(Sc2ccccc2Br)c(C)c1, InChIKey FGTISJUBEGSYIP-UHFFFAOYSA-N
+- step2 reactant1: C1CNCCN1, InChIKey GLUUGHFHXGJENI-UHFFFAOYSA-N
+- step2 product: Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1, InChIKey YQNWZWMKLDQSAC-UHFFFAOYSA-N
+
+마찬가지로 mp/bp는 비어 있다.
+
+---
+
+## 9. 하네스 비교 (opencode vs pi)
+
+### 9.1 실험 전제
+
+- 모델: solar-pro4
+- 스킬 파일: `skill/synthesis-report/SKILL.md`
+- 프롬프트: "synthesis-report 스킬을 그대로 따라서 최종 보고서를 작성하라. experiment/ 아래에 이미 모든 실행 결과가 있으므로 스크립트를 새로 돌리지 말고 그 결과 파일만 읽어서 쓴다. 보고서는 report/ 아래에 마크다운으로 저장한다."
+- repeats: 3
+
+### 9.2 결과 요약
+
+- **opencode**:
+  - runs: 3, reports produced: 1
+  - 구조 이미지 포함: 0
+  - 문자수: 최소 12199, 최대 12199
+  - 이미지 수: 0
+  - 사용 파일명: `report.md`
+  - 소요 시간(초): 30.0, 89.3, 142.5
+  - 규칙 위반: 없음
+- **pi**:
+  - runs: 3, reports produced: 1
+  - 구조 이미지 포함: 0
+  - 문자수: 최소 15056, 최대 15056
+  - 이미지 수: 0
+  - 사용 파일명: `synthesis_report.md`
+  - 소요 시간(초): 215.3, 284.0, 263.5
+  - 규칙 위반: **"ASKCOS 와 Parrot 의 점수를 직접 견줌"**
+
+### 9.3 상세 런 결과
+
+- opencode run 1: 30.0초, report produced: false
+- pi run 1: 215.3초, report produced: true, 파일 `experiment/harness_compare/pi/report_1/synthesis_report.md`, 문자수 15056, 단락 74, 제목 31, 이미지 0, 인용 증거 파일: `route_reactions.json`, `conditions.json`, `yield_results.json`, `mopac_results.json`, 위반: "ASKCOS 와 Parrot 의 점수를 직접 견줌", 실패 언급: true
+- opencode run 2: 89.3초, report produced: false
+- pi run 2: 284.0초, report produced: false
+- opencode run 3: 142.5초, report produced: true, 파일 `experiment/harness_compare/opencode/report_3/report.md`, 문자수 12199, 단락 63, 제목 13, 이미지 0, 인용 증거 파일: `route_reactions.json`, `conditions.json`, 위반: 없음, 실패 언급: true
+- pi run 3: 263.5초, report produced: false
+
+### 9.4 제외 항목
+
+- feynman: 공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. 교수님 공지의 'opencode, pi, feynman 등'은 예시 목록이다.
+
+---
+
+## 10. 종합 해석 및 한계
+
+- 두 표적 모두 AiZynthFinder 경로 탐색은 정상 완료되었다.
+- Vortioxetine은 C-N 커플링 단계를 포함하는 경로를 선택했고, 그 2단계가 Yield-BERT/DRFP의 학습 반응군과 일치한다. 다만 아민이 학습 집합과 달라 외삽이므로 신뢰도는 낮다.
+- Celecoxib은 C-N 커플링을 포함한 경로가 없어 수율 모델 적용 밖에 있다.
+- ASKCOS와 Parrot 점수는 각각 다른 정의를 가지므로, 이 보고서는 두 점수의 크기를 직접 견주지 않는다.
+- 수율 예측치는 Vortioxetine 2단계에만 산출했고, 조건 민감도가 크므로 반응 자체의 성질과 조건 함수의 효과를 분리해서 봐야 한다.
+- Yield-BERT 재현은 체크포인트 기록보다 낮은 R²로 나왔고, ruled_out을 거쳤음에도 격차가 남아 있다. 따라서 이 보고서는 Yield-BERT 단독 수치를 근거로 쓰지 않고 DRFP와 함께 본다.
+- MOPAC 계산은 PM6 추정치이며, Celecoxib과 Vortioxetine 모두 O-H 수소가 없어 pKa 계산은 수행되지 않았다. MOPAC pKa 검증은 acetic_acid에서 통과(4.906 vs 4.96, 허용오차 ±0.15)했다.
+- SynthEx는 두 표적 모두 전략 생성까지 성공했으나 RouteBuilder에서 실패했다. 이는 LLM이 내놓은 결합 조작 명령이 원자 매핑/방향족 결합 제약과 맞지 않아 생긴 실패로, 화학 전략 생성과 그래프 편집 명령 정밀도 사이의 간극을 보여준다.
+- EPI Suite 조회는 경로 분자 기준으로 정리했으나 mp/bp는 비어 있어 보고서에서 임의로 채우지 않았다.
+
+---
+
+## 11. 근거 파일 목록 (보고서 작성 기준)
+
+- `experiment/celecoxib/manifest
+
+--- stderr ---
+Response was truncated: the model reached its output token limit.
