@@ -3,20 +3,20 @@
   "models": {
     "askcos_context_recommender": {
       "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
-      "endpoint": "http://0.0.0.0:9901/api/v2/condition/FP",
-      "model_version": "v2",
+      "endpoint": null,
+      "model_version": null,
       "version_note": "v2 를 먼저 부르고 서버가 500 을 내면 v1 으로 내려간다. v2 는 단계마다 수 GB 를 올려서, 메모리가 모자란 기기에서는 가중치 복원이 끊긴다.",
       "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
       "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
       "status": "ok",
-      "error": null
+      "error": "--skip-askcos 로 건너뜀"
     },
     "parrot": {
       "repository": "https://github.com/wangxr0526/Parrot",
       "score_meaning": "빔서치 순위 점수. 수율이 아니다.",
       "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다.",
-      "status": "failed",
-      "error": "--skip-parrot 로 건너뜀"
+      "status": "ok",
+      "error": null
     }
   },
   "comparison_rule": "ASKCOS score 와 Parrot scores 는 정의가 다르다. 크기를 견주지 않는다.",
@@ -117,8 +117,159 @@
         "error": null
       },
       "parrot": {
-        "rows": [],
-        "error": "--skip-parrot 로 건너뜀"
+        "rows": [
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-1",
+            "catalyst1": "",
+            "solvent1": "CCO",
+            "solvent2": "",
+            "reagent1": "Cl",
+            "reagent2": "",
+            "scores": "-0.9133"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-2",
+            "catalyst1": "",
+            "solvent1": "CO",
+            "solvent2": "",
+            "reagent1": "Cl",
+            "reagent2": "",
+            "scores": "-3.2266"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-3",
+            "catalyst1": "",
+            "solvent1": "CC(=O)O",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-3.4435"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-4",
+            "catalyst1": "",
+            "solvent1": "CC(=O)O",
+            "solvent2": "",
+            "reagent1": "Cl",
+            "reagent2": "",
+            "scores": "-3.6714"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-5",
+            "catalyst1": "Cl",
+            "solvent1": "CCO",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-3.7089"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-6",
+            "catalyst1": "",
+            "solvent1": "CC(=O)O",
+            "solvent2": "",
+            "reagent1": "O",
+            "reagent2": "",
+            "scores": "-4.5502"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-7",
+            "catalyst1": "",
+            "solvent1": "CCO",
+            "solvent2": "",
+            "reagent1": "CCN(CC)CC",
+            "reagent2": "Cl",
+            "scores": "-4.583"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-8",
+            "catalyst1": "",
+            "solvent1": "CCO",
+            "solvent2": "",
+            "reagent1": "CC(=O)O",
+            "reagent2": "Cl",
+            "scores": "-4.7303"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-9",
+            "catalyst1": "Cl",
+            "solvent1": "CCO",
+            "solvent2": "",
+            "reagent1": "O",
+            "reagent2": "",
+            "scores": "-5.478"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-10",
+            "catalyst1": "",
+            "solvent1": "CO",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-6.4589"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-11",
+            "catalyst1": "Cl",
+            "solvent1": "CO",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-6.556"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-12",
+            "catalyst1": "Cl",
+            "solvent1": "CCO",
+            "solvent2": "",
+            "reagent1": "Cl",
+            "reagent2": "",
+            "scores": "-6.8723"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-13",
+            "catalyst1": "",
+            "solvent1": "CO",
+            "solvent2": "",
+            "reagent1": "CC(=O)O",
+            "reagent2": "Cl",
+            "scores": "-6.9951"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-14",
+            "catalyst1": "Cl",
+            "solvent1": "CC(C)O",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-7.4833"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+            "top-k": "top-15",
+            "catalyst1": "Cl",
+            "solvent1": "CC(C)O",
+            "solvent2": "",
+            "reagent1": "Cl",
+            "reagent2": "",
+            "scores": "-7.9872"
+          }
+        ],
+        "error": null
       },
       "for_yield_model": {
         "source": "askcos_top1",
@@ -132,6 +283,6 @@
   "source_files": {
     "route": "experiment/celecoxib/route_reactions.json",
     "askcos_raw": "experiment/celecoxib/askcos_raw.json",
-    "parrot_dir": null
+    "parrot_dir": "experiment/celecoxib/parrot"
   }
 }

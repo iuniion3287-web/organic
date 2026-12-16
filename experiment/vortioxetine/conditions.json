@@ -3,20 +3,20 @@
   "models": {
     "askcos_context_recommender": {
       "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
-      "endpoint": "http://0.0.0.0:9901/api/v2/condition/FP",
-      "model_version": "v2",
+      "endpoint": null,
+      "model_version": null,
       "version_note": "v2 를 먼저 부르고 서버가 500 을 내면 v1 으로 내려간다. v2 는 단계마다 수 GB 를 올려서, 메모리가 모자란 기기에서는 가중치 복원이 끊긴다.",
       "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
       "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
       "status": "ok",
-      "error": null
+      "error": "--skip-askcos 로 건너뜀"
     },
     "parrot": {
       "repository": "https://github.com/wangxr0526/Parrot",
       "score_meaning": "빔서치 순위 점수. 수율이 아니다.",
       "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다.",
-      "status": "failed",
-      "error": "--skip-parrot 로 건너뜀"
+      "status": "ok",
+      "error": null
     }
   },
   "comparison_rule": "ASKCOS score 와 Parrot scores 는 정의가 다르다. 크기를 견주지 않는다.",
@@ -177,8 +177,159 @@
         "error": null
       },
       "parrot": {
-        "rows": [],
-        "error": "--skip-parrot 로 건너뜀"
+        "rows": [
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-1",
+            "catalyst1": "[Cu]",
+            "solvent1": "CN(C)C=O",
+            "solvent2": "",
+            "reagent1": "[K+].[OH-]",
+            "reagent2": "",
+            "scores": "-2.6892"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-2",
+            "catalyst1": "[Cu]",
+            "solvent1": "CO",
+            "solvent2": "",
+            "reagent1": "[K+].[OH-]",
+            "reagent2": "",
+            "scores": "-3.0974"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-3",
+            "catalyst1": "[Cu]",
+            "solvent1": "",
+            "solvent2": "",
+            "reagent1": "[K+].[OH-]",
+            "reagent2": "",
+            "scores": "-3.2028"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-4",
+            "catalyst1": "[Cu]",
+            "solvent1": "CN(C)C=O",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-3.9463"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-5",
+            "catalyst1": "",
+            "solvent1": "CN(C)C=O",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-4.351"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-6",
+            "catalyst1": "",
+            "solvent1": "CN(C)C=O",
+            "solvent2": "",
+            "reagent1": "[K+].[OH-]",
+            "reagent2": "",
+            "scores": "-4.4061"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-7",
+            "catalyst1": "",
+            "solvent1": "CN(C)C=O",
+            "solvent2": "",
+            "reagent1": "[H-].[Na+]",
+            "reagent2": "",
+            "scores": "-4.6298"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-8",
+            "catalyst1": "",
+            "solvent1": "CCO",
+            "solvent2": "",
+            "reagent1": "[K+].[OH-]",
+            "reagent2": "",
+            "scores": "-5.0186"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-9",
+            "catalyst1": "[Cu]",
+            "solvent1": "CN(C)C=O",
+            "solvent2": "",
+            "reagent1": "C1COCCOCCOCCOCCOCCO1",
+            "reagent2": "O=C([O-])[O-].[K+].[K+]",
+            "scores": "-5.0691"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-10",
+            "catalyst1": "[Cu]",
+            "solvent1": "",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-5.576"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-11",
+            "catalyst1": "",
+            "solvent1": "CN1CCCC1=O",
+            "solvent2": "",
+            "reagent1": "[K+].[OH-]",
+            "reagent2": "",
+            "scores": "-5.7757"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-12",
+            "catalyst1": "[Cu]",
+            "solvent1": "",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-6.1371"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-13",
+            "catalyst1": "[Cu]",
+            "solvent1": "CO",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-6.1491"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-14",
+            "catalyst1": "[Cu]",
+            "solvent1": "CO",
+            "solvent2": "",
+            "reagent1": "[Na+].[OH-]",
+            "reagent2": "",
+            "scores": "-6.2045"
+          },
+          {
+            "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+            "top-k": "top-15",
+            "catalyst1": "",
+            "solvent1": "CN1CCCC1=O",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-6.7938"
+          }
+        ],
+        "error": null
       },
       "for_yield_model": {
         "source": "askcos_top1",
@@ -347,8 +498,159 @@
         "error": null
       },
       "parrot": {
-        "rows": [],
-        "error": "--skip-parrot 로 건너뜀"
+        "rows": [
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-1",
+            "catalyst1": "",
+            "solvent1": "O",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-2.2461"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-2",
+            "catalyst1": "",
+            "solvent1": "c1ccncc1",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-2.928"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-3",
+            "catalyst1": "",
+            "solvent1": "Cc1ccccc1",
+            "solvent2": "",
+            "reagent1": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2-c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc23)cc1",
+            "reagent2": "O=C([O-])[O-].[Cs+].[Cs+]",
+            "scores": "-3.0377"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-4",
+            "catalyst1": "",
+            "solvent1": "Cc1ccccc1",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-3.9868"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-5",
+            "catalyst1": "",
+            "solvent1": "c1ccncc1",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-4.1863"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-6",
+            "catalyst1": "",
+            "solvent1": "Cc1ccccc1",
+            "solvent2": "",
+            "reagent1": "CC(C)(C)[O-].[K+]",
+            "reagent2": "",
+            "scores": "-4.7454"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-7",
+            "catalyst1": "",
+            "solvent1": "O",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-5.6149"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-8",
+            "catalyst1": "[Cu]I",
+            "solvent1": "CS(C)=O",
+            "solvent2": "",
+            "reagent1": "O=C(O)[C@@H]1CCCN1",
+            "reagent2": "O=C([O-])[O-].[K+].[K+]",
+            "scores": "-5.6537"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-9",
+            "catalyst1": "",
+            "solvent1": "c1ccncc1",
+            "solvent2": "",
+            "reagent1": "O",
+            "reagent2": "",
+            "scores": "-5.7319"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-10",
+            "catalyst1": "",
+            "solvent1": "O",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[Na+].[Na+]",
+            "reagent2": "",
+            "scores": "-5.9606"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-11",
+            "catalyst1": "[Cu]I",
+            "solvent1": "",
+            "solvent2": "",
+            "reagent1": "",
+            "reagent2": "",
+            "scores": "-6.0188"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-12",
+            "catalyst1": "[Cu]I",
+            "solvent1": "",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-6.0356"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-13",
+            "catalyst1": "[Cu]I",
+            "solvent1": "CN(C)C=O",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-6.1563"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-14",
+            "catalyst1": "[Cu]I",
+            "solvent1": "",
+            "solvent2": "",
+            "reagent1": "O=C(O)[C@@H]1CCCN1",
+            "reagent2": "O=C([O-])[O-].[K+].[K+]",
+            "scores": "-6.197"
+          },
+          {
+            "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "top-k": "top-15",
+            "catalyst1": "[Cu]I",
+            "solvent1": "CS(C)=O",
+            "solvent2": "",
+            "reagent1": "O=C([O-])[O-].[K+].[K+]",
+            "reagent2": "",
+            "scores": "-7.0652"
+          }
+        ],
+        "error": null
       },
       "for_yield_model": {
         "source": "askcos_top1",
@@ -364,6 +666,6 @@
   "source_files": {
     "route": "experiment/vortioxetine/route_reactions.json",
     "askcos_raw": "experiment/vortioxetine/askcos_raw.json",
-    "parrot_dir": null
+    "parrot_dir": "experiment/vortioxetine/parrot"
   }
 }

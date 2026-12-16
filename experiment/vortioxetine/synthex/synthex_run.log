@@ -1,8 +1,14 @@
 
 --- stderr ---
-[17:20:47] Can't kekulize mol.  Unkekulized atoms: 8 9 10 11 12
-[17:20:55] Can't kekulize mol.  Unkekulized atoms: 1 2 3 7 8
-[17:21:01] Explicit valence for atom # 21 C, 5, is greater than permitted
-[17:21:02] Explicit valence for atom # 13 N, 5, is greater than permitted
-synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 5 and 12
-  op_dict: {'op': 'break_bond', 'map_a': 5, 'map_b': 14}
+[17:24:58] SMILES Parse Error: ring closure 1 duplicates bond between atom 1 and atom 3 for input: '*B1(O)O1'
+[17:25:00] Can't kekulize mol.  Unkekulized atoms: 1 2 3 19 20
+[17:26:08] Explicit valence for atom # 6 O, 3, is greater than permitted
+[17:26:10] Explicit valence for atom # 6 O, 3, is greater than permitted
+[17:26:20] SMILES Parse Error: unclosed ring for input: '*c:30([Br:31])'
+[17:26:21] Explicit valence for atom # 16 N, 4, is greater than permitted
+[17:26:25] Explicit valence for atom # 16 N, 4, is greater than permitted
+[17:26:27] Explicit valence for atom # 16 N, 4, is greater than permitted
+[17:26:28] Explicit valence for atom # 16 N, 4, is greater than permitted
+[17:26:29] Explicit valence for atom # 16 N, 4, is greater than permitted
+synthex: error: every item in stage 'routes' failed; first failure was ValueError: Route Builder exhausted 6 proposals for step 1: ValueError: step S1: execute_ops failed: Op [0] break_bond: ValueError: no bond exists between atoms 3 and 7
+  op_dict: {'op': 'break_bond', 'map_a': 4, 'map_b': 9}

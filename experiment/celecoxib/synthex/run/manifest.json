@@ -118,35 +118,91 @@
         }
       },
       "external_asset_manifest": null
+    },
+    "routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "solar",
+        "model": "solar-pro-4",
+        "use_vertex_ai": false,
+        "timeout_seconds": 600.0,
+        "max_attempts": 3,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 4,
+        "route_step_limit": 25,
+        "route_proposal_attempts": 6,
+        "edit_iteration_limit": 6,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "medium",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
     }
   },
   "stage_config_sha256": {
-    "strategies": "2274d638a3bf2e301c5dddd4c8595e02f0d2881235aeaeca85269c158fb023cd"
+    "strategies": "2274d638a3bf2e301c5dddd4c8595e02f0d2881235aeaeca85269c158fb023cd",
+    "routes": "2274d638a3bf2e301c5dddd4c8595e02f0d2881235aeaeca85269c158fb023cd"
   },
   "llm_usage": {
-    "calls": 1,
-    "input_tokens": 466,
-    "cached_input_tokens": 0,
-    "output_tokens": 166,
+    "calls": 84,
+    "input_tokens": 1256495,
+    "cached_input_tokens": 1042720,
+    "output_tokens": 39146,
     "thought_tokens": 0,
-    "total_tokens": 632
+    "total_tokens": 1295641
   },
   "stage_durations_seconds": {
-    "strategies": 1.70428
+    "strategies": 1.70428,
+    "routes": 52.504779,
+    "reviewed_routes": 137.239314
   },
-  "status": "running",
-  "current_stage": "strategies",
+  "status": "failed",
+  "current_stage": "reviewed_routes",
   "completed_stages": [
-    "strategies"
+    "strategies",
+    "routes"
   ],
   "artifacts": {
     "strategies": {
       "path": "strategies.json",
       "sha256": "5c2a8544c9b1490e78fddeb9d9c3149482298784dcfd4b5ef52fb0fb0bab18b1",
       "parent_sha256": null
+    },
+    "routes": {
+      "path": "routes.json",
+      "sha256": "b2a276faa0baf0391c82ee8d47a2ae402da2b2b8d06ef590173ab679e77ff8c6",
+      "parent_sha256": "5c2a8544c9b1490e78fddeb9d9c3149482298784dcfd4b5ef52fb0fb0bab18b1"
     }
   },
-  "failure": null,
+  "failure": {
+    "stage": "reviewed_routes",
+    "category": "ValueError",
+    "message": "every item in stage 'reviewed_routes' failed; first failure was RuntimeError: Editor did not submit within 60 turns"
+  },
   "created_at": "2026-12-16T08:21:33.531192+00:00",
-  "updated_at": "2026-12-16T08:21:35.268233+00:00"
+  "updated_at": "2026-12-16T08:24:45.017742+00:00"
 }

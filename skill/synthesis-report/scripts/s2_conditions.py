@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import subprocess
 import sys
 import urllib.error
@@ -214,6 +215,29 @@ def normalize_askcos(raw, endpoint: str) -> list[dict]:
     return out
 
 
+def conda_env_environment(python_exe: Path) -> dict:
+    """conda 환경의 python.exe 를 직접 부를 때 쓸 환경 변수.
+
+    conda 환경을 '활성화' 하지 않고 python.exe 만 부르면, 그 환경의 DLL 폴더가
+    PATH 에 없어서 C 확장이 import 될 때 'DLL load failed' 로 죽는다
+    (xxhash, rdkit 같은 것들). activate 가 해 주는 일을 여기서 대신한다.
+    """
+    env = dict(os.environ)
+    root = python_exe.parent
+    dll_dirs = [
+        root,
+        root / "Library" / "mingw-w64" / "bin",
+        root / "Library" / "usr" / "bin",
+        root / "Library" / "bin",
+        root / "Scripts",
+        root / "bin",
+    ]
+    env["PATH"] = os.pathsep.join(str(d) for d in dll_dirs if d.is_dir()) + os.pathsep + env.get("PATH", "")
+    env["CONDA_PREFIX"] = str(root)
+    env.pop("PYTHONPATH", None)  # 다른 환경의 모듈이 섞이지 않게 한다
+    return env
+
+
 def run_parrot(parrot_repo: Path, python_exe: Path, rxns: list[str], workdir: Path) -> list[dict]:
     """Parrot inference.py 를 돌린다. 모델이 없으면 그대로 올린다."""
     workdir.mkdir(parents=True, exist_ok=True)
@@ -250,6 +274,7 @@ def run_parrot(parrot_repo: Path, python_exe: Path, rxns: list[str], workdir: Pa
         capture_output=True,
         text=True,
         timeout=7200,
+        env=conda_env_environment(python_exe),
     )
     (workdir / "parrot_stdout.log").write_text(proc.stdout + "\n--- stderr ---\n" + proc.stderr, encoding="utf-8")
     if proc.returncode != 0:
@@ -260,7 +285,17 @@ def run_parrot(parrot_repo: Path, python_exe: Path, rxns: list[str], workdir: Pa
     if not outfile.exists():
         raise MissingResource(f"Parrot 결과 CSV 가 생기지 않았다: {rel(outfile)}")
     with outfile.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+
+    # Parrot 은 반응 SMILES 를 각 반응 블록의 첫 행에만 적고, 나머지 후보 행(top-2 이하)은
+    # 그 칸을 비워 둔다. 비워 둔 칸을 위에서 끌어내려 채워야 행이 어느 반응의 것인지 알 수 있다.
+    current = ""
+    for row in rows:
+        if row.get("rxn_smiles"):
+            current = row["rxn_smiles"]
+        else:
+            row["rxn_smiles"] = current
+    return rows
 
 
 def pick_for_yield_model(askcos_conditions: list[dict]) -> dict:
@@ -312,6 +347,12 @@ def main() -> int:
     cfg = load_config()
     base_url = cfg.get("services", {}).get("askcos_context_url", "http://0.0.0.0:9901")
 
+    # 한 모델만 다시 돌릴 때(--skip-askcos 등) 지난번에 얻은 다른 모델의 결과를 잃지 않도록,
+    # 이미 있는 conditions.json 을 먼저 읽어 둔다. 건너뛴 쪽은 그 값을 그대로 이어쓴다.
+    previous = read_json(out / "conditions.json") if (out / "conditions.json").exists() else {}
+    prev_steps = {s["forward_step"]: s for s in previous.get("steps", [])}
+    prev_models = previous.get("models", {})
+
     askcos_raw: dict = {}
     askcos_by_step: dict[int, list[dict]] = {}
     askcos_error = None
@@ -354,21 +395,43 @@ def main() -> int:
     else:
         parrot_error = "--skip-parrot 로 건너뜀"
 
+    # Parrot 결과를 반응 블록 단위로 끊는다. 블록의 차례가 입력 반응의 차례다.
+    parrot_blocks: list[list[dict]] = []
+    seen_order: list[str] = []
+    for row in parrot_rows:
+        key = row.get("rxn_smiles", "")
+        if key not in seen_order:
+            seen_order.append(key)
+            parrot_blocks.append([])
+        parrot_blocks[seen_order.index(key)].append(row)
+
     steps_out = []
     for step in route["steps"]:
         n = step["forward_step"]
-        conds = askcos_by_step.get(n, [])
+        prev = prev_steps.get(n, {})
+
+        # 건너뛴 모델은 지난 결과를 그대로 쓴다. 돌린 모델만 새 값으로 바꾼다.
+        if args.skip_askcos and prev.get("askcos", {}).get("conditions"):
+            askcos_block = prev["askcos"]
+        else:
+            conds = askcos_by_step.get(n, [])
+            askcos_block = {"conditions": conds, "error": askcos_error if not conds else None}
+
+        if args.skip_parrot and prev.get("parrot", {}).get("rows"):
+            parrot_block = prev["parrot"]
+        else:
+            # Parrot 은 입력 SMILES 를 자기 방식으로 정규화해서 돌려주므로 글자가 그대로 맞지 않는다
+            # (반응물 순서가 바뀐다). 대신 넣은 순서가 그대로 유지되므로 블록 차례로 짝지운다.
+            rows = parrot_blocks[n - 1] if n - 1 < len(parrot_blocks) else []
+            parrot_block = {"rows": rows, "error": parrot_error if not rows else None}
+
         steps_out.append(
             {
                 "forward_step": n,
                 "reaction_smiles": step["reaction_smiles"],
-                "askcos": {"conditions": conds, "error": askcos_error if not conds else None},
-                "parrot": {
-                    "rows": [r for r in parrot_rows if r.get("rxn_smiles", "") == step["reaction_smiles"]]
-                    or (parrot_rows[n - 1: n] if len(parrot_rows) >= n else []),
-                    "error": parrot_error if not parrot_rows else None,
-                },
-                "for_yield_model": pick_for_yield_model(conds),
+                "askcos": askcos_block,
+                "parrot": parrot_block,
+                "for_yield_model": pick_for_yield_model(askcos_block.get("conditions") or []),
             }
         )
 
@@ -386,14 +449,18 @@ def main() -> int:
                 ),
                 "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
                 "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
-                "status": "ok" if askcos_by_step else "failed",
+                "status": ("ok" if askcos_by_step
+                           else (prev_models.get("askcos_context_recommender", {}).get("status", "failed")
+                                 if args.skip_askcos else "failed")),
                 "error": askcos_error,
             },
             "parrot": {
                 "repository": "https://github.com/wangxr0526/Parrot",
                 "score_meaning": "빔서치 순위 점수. 수율이 아니다.",
                 "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다.",
-                "status": "ok" if parrot_rows else "failed",
+                "status": ("ok" if parrot_rows
+                           else (prev_models.get("parrot", {}).get("status", "failed")
+                                 if args.skip_parrot else "failed")),
                 "error": parrot_error,
             },
         },
@@ -401,25 +468,33 @@ def main() -> int:
         "steps": steps_out,
         "source_files": {
             "route": rel(route_file),
-            "askcos_raw": rel(out / "askcos_raw.json") if askcos_raw else None,
-            "parrot_dir": rel(out / "parrot") if parrot_rows else None,
+            "askcos_raw": rel(out / "askcos_raw.json") if (out / "askcos_raw.json").exists() else None,
+            "parrot_dir": rel(out / "parrot") if (out / "parrot").exists() else None,
         },
     }
     path = write_json(out / "conditions.json", payload)
 
-    ok = bool(askcos_by_step) or bool(parrot_rows)
+    have_askcos = bool(askcos_by_step) or any(s["askcos"].get("conditions") for s in steps_out)
+    have_parrot = bool(parrot_rows) or any(s["parrot"].get("rows") for s in steps_out)
+    ok = have_askcos or have_parrot
     append_manifest(
         args.target_key,
         run_record(
             "s2_conditions",
             status="ok" if ok else "failed",
-            askcos="ok" if askcos_by_step else f"failed: {askcos_error}",
-            parrot="ok" if parrot_rows else f"failed: {parrot_error}",
+            askcos="ok" if have_askcos else f"failed: {askcos_error}",
+            parrot="ok" if have_parrot else f"failed: {parrot_error}",
             outputs=[rel(path)],
         ),
     )
-    print(f"[{args.target_key}] 조건 기록 {rel(path)} · ASKCOS {'성공' if askcos_by_step else '실패'} / "
-          f"Parrot {'성공' if parrot_rows else '실패'}")
+    def _mark(ran: bool, have: bool) -> str:
+        if ran:
+            return "성공" if have else "실패"
+        return "이전 결과 유지" if have else "건너뜀(결과 없음)"
+
+    print(f"[{args.target_key}] 조건 기록 {rel(path)} · "
+          f"ASKCOS {_mark(not args.skip_askcos, have_askcos)} / "
+          f"Parrot {_mark(not args.skip_parrot, have_parrot)}")
     return 0 if ok else 1
 
 

@@ -22,7 +22,11 @@ python skill/synthesis-report/scripts/s2_conditions.py <표적키>
 python skill/synthesis-report/scripts/s3_yield.py <표적키>
 python skill/synthesis-report/scripts/s4_depict.py <표적키>
 python skill/synthesis-report/scripts/s5_mopac.py <표적키>
+python skill/synthesis-report/scripts/s7_synthex.py <표적키> --no-completion
 ```
+
+`s6_episuite.py` 는 사람이 웹에서 값을 채워야 하므로 두 번에 나눠 돈다. 방법은 `README.md` 에 있다.
+`s8_harness.py` 는 하네스 비교용이고, 보고서를 쓰는 중에는 부르지 않는다.
 
 `s1_route.py` 는 `README.md` 가 말하는 경로 탐색용 환경에서, 나머지는 분석용 환경에서 돈다.
 환경 두 개를 쓰는 이유도 `README.md` 에 적혀 있다.
@@ -37,6 +41,7 @@ python skill/synthesis-report/scripts/s5_mopac.py <표적키>
 | 내용 | 파일 |
 |---|---|
 | 합성경로 (선택된 경로) | `experiment/<표적키>/route_reactions.json` |
+| SynthEx 전략·중단 지점 | `experiment/<표적키>/synthex_summary.json` |
 | 후보 경로 전체 | `experiment/<표적키>/route_alternatives.json` |
 | 경로 탐색 원본 | `experiment/<표적키>/aizynth_routes.json`, `aizynth_stats.json` |
 | 반응조건 | `experiment/<표적키>/conditions.json`, 원본 `askcos_raw.json`, `parrot/` |
@@ -65,6 +70,13 @@ python skill/synthesis-report/scripts/s5_mopac.py <표적키>
   **둘째 칸이 false 면 첫째 칸을 수율로 인용하지 않는다.** 그 단계는 '적용 범위 밖'으로 적는다.
 - MOPAC 의 pKa 는 O-H 수소에만 해당한다. N-H 나 염기 자리의 양성자화에 쓰지 않는다.
 - 예측은 실험 증명이 아니다. 실패를 낮은 점수로 바꾸어 적지 않는다.
+- `conditions.json` 의 `for_yield_model` 과 `yield_results.json` 의 `condition_components_used`
+  에는 성분마다 출처가 적혀 있다(`source_by_component`). 예측 조건과 학습 기본값을 섞어 쓴 경우
+  **조건 전부를 모델이 골랐다고 적지 않는다.** 어느 성분이 기본값인지 밝힌다.
+- `synthex_summary.json` 의 `status` 가 `partial` 이면 경로가 나오지 않은 것이다.
+  전략 문장은 인용해도 되지만, 그것을 SynthEx 가 설계한 '경로' 라고 적지 않는다.
+- ASKCOS 응답에는 `model_version` 이 v1 인 것과 v2 인 것이 섞일 수 있다.
+  단계마다 어느 판의 답인지 밝힌다. 두 판이 다른 답을 내면 그 사실 자체를 적는다.
 
 ## 5. 보고서
 
@@ -90,10 +102,15 @@ python skill/synthesis-report/scripts/s5_mopac.py <표적키>
 | 합성경로 | SynthEx (submission 브랜치) | https://github.com/schwallergroup/synthex |
 | 반응조건 | ASKCOS v2 context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
 | 반응조건 | Parrot | https://github.com/wangxr0526/Parrot |
+| 양자계산 | MOPAC | https://github.com/openmopac/mopac |
 | 산출율 | Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields |
 | 산출율 | DRFP | https://github.com/reymond-group/drfp |
 
 학습 데이터와 체크포인트, 적용 범위는 각 결과 파일의 `models` 항목에 적혀 있다. 그 내용을 보고서에 옮긴다.
+
+공개판을 이 환경에서 돌리기 위해 고친 곳은 `skill/synthesis-report/patches/` 에 있다.
+각 패치는 되돌릴 수 있고, 무엇을 왜 고쳤는지 파일 첫머리에 적혀 있다.
+모델의 예측 논리는 고치지 않았다. 보고서에 이 사실을 밝힌다.
 
 ## 7. 문체 수정
 

@@ -54,27 +54,6 @@
       ]
     },
     {
-      "step": "s7_synthex",
-      "status": "failed",
-      "at": "2026-12-12T14:37:43+09:00",
-      "error": "SynthEx 실행 실패 (종료코드 2). 기록: experiment/vortioxetine/synthex/synthex_run.log",
-      "provider": "solar",
-      "model": "solar-pro-4",
-      "outputs": [
-        "experiment/vortioxetine/synthex/synthex_run.log"
-      ]
-    },
-    {
-      "step": "s2_conditions",
-      "status": "ok",
-      "at": "2026-12-12T14:43:27+09:00",
-      "askcos": "ok",
-      "parrot": "failed: --skip-parrot 로 건너뜀",
-      "outputs": [
-        "experiment/vortioxetine/conditions.json"
-      ]
-    },
-    {
       "step": "s3_yield",
       "status": "ok",
       "at": "2026-12-12T14:44:58+09:00",
@@ -84,7 +63,30 @@
       "outputs": [
         "experiment/vortioxetine/yield_results.json"
       ]
+    },
+    {
+      "step": "s7_synthex",
+      "status": "partial",
+      "at": "2026-12-16T17:26:30+09:00",
+      "provider": "solar",
+      "model": "solar-pro-4",
+      "stage_failed": "routes",
+      "n_strategies": 4,
+      "outputs": [
+        "experiment/vortioxetine/synthex_summary.json",
+        "experiment/vortioxetine/synthex/synthex_run.log"
+      ]
+    },
+    {
+      "step": "s2_conditions",
+      "status": "ok",
+      "at": "2026-12-16T17:34:59+09:00",
+      "askcos": "ok",
+      "parrot": "ok",
+      "outputs": [
+        "experiment/vortioxetine/conditions.json"
+      ]
     }
   ],
-  "updated": "2026-12-12T14:44:58+09:00"
+  "updated": "2026-12-16T17:34:59+09:00"
 }
