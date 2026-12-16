@@ -30,15 +30,15 @@
     {
       "step": "s10_docx",
       "status": "ok",
-      "at": "2026-12-17T00:58:40+09:00",
+      "at": "2026-12-17T01:03:24+09:00",
       "layout": {
-        "image_width_inches": 3.2,
+        "image_width_inches": 4.5,
         "margin_cm": 2.0,
         "body_font_pt": 11.0,
-        "line_spacing": 1.05,
+        "line_spacing": 1.15,
         "note": "지면을 아끼려 정한 값이다. 보고서 본문은 바꾸지 않았다."
       },
-      "estimated_pages": 22.2,
+      "estimated_pages": 24.5,
       "page_limit": 20,
       "within_limit": false,
       "page_note": "워드가 실제로 매기는 쪽수와 다를 수 있다. 제출 전에 직접 열어 확인한다.",
@@ -47,18 +47,18 @@
       "images_embedded": 7,
       "images_missing": 0,
       "tables": 1,
-      "source_lines": 275
+      "source_lines": 272
     },
     {
       "step": "s11_pages",
       "status": "ok",
-      "at": "2026-12-17T00:58:45+09:00",
-      "pages": 20,
+      "at": "2026-12-17T01:03:31+09:00",
+      "pages": 14,
       "limit": 20,
       "outputs": [
         "report/page_count.json"
       ]
     }
   ],
-  "updated": "2026-12-17T00:58:45+09:00"
+  "updated": "2026-12-17T01:03:31+09:00"
 }

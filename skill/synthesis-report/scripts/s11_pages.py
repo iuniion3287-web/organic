@@ -11,6 +11,7 @@ s10_docx.py 가 적는 쪽수는 글자 수로 가늠한 어림이다. 제출 �
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -49,6 +50,18 @@ try {{
 """
 
 
+def pdf_page_count(pdf: Path) -> int | None:
+    """PDF 의 쪽수를 센다. 페이지 트리의 /Count 를 먼저 보고, 없으면 /Type /Page 를 센다."""
+    if not pdf.is_file():
+        return None
+    raw = pdf.read_bytes()
+    counts = [int(m) for m in re.findall(rb"/Count\s+(\d+)", raw)]
+    if counts:
+        return max(counts)
+    pages = re.findall(rb"/Type\s*/Page[^s]", raw)
+    return len(pages) or None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--docx", default="report/report.docx")
@@ -80,15 +93,22 @@ def main() -> int:
         print(f"중단: {msg}", file=sys.stderr)
         return 1
 
-    pages = words = None
+    word_pages = words = None
     for line in (proc.stdout or "").splitlines():
         if line.startswith("PAGES="):
-            pages = int(line.split("=", 1)[1].strip())
+            word_pages = int(line.split("=", 1)[1].strip())
         elif line.startswith("WORDS="):
             words = int(line.split("=", 1)[1].strip())
 
+    # 쪽수는 내보낸 PDF 를 세어 정한다.
+    # 워드의 ComputeStatistics(wdStatisticPages) 는 눈에 보이지 않게 띄운 상태에서
+    # 실제 인쇄 결과와 다른 값을 돌려준다. 20쪽이라고 했던 문서가 PDF 로는 12쪽이었다.
+    # 제출되는 것은 이 PDF 이고 사람이 워드로 열어 보는 쪽수도 이쪽에 가깝다.
+    pages = pdf_page_count(pdf)
     if pages is None:
-        print("중단: 워드가 쪽수를 돌려주지 않았다.", file=sys.stderr)
+        pages = word_pages
+    if pages is None:
+        print("중단: 쪽수를 알아내지 못했다.", file=sys.stderr)
         return 1
 
     within = pages <= args.limit
@@ -96,10 +116,16 @@ def main() -> int:
         "docx": rel(docx),
         "pdf": rel(pdf) if pdf.is_file() else None,
         "pages": pages,
+        "pages_counted_from": "PDF" if pdf.is_file() else "Word ComputeStatistics",
+        "pages_reported_by_word": word_pages,
+        "page_count_note": (
+            "워드의 ComputeStatistics 는 보이지 않게 띄운 상태에서 실제와 다른 값을 낸다. "
+            "믿을 값은 내보낸 PDF 의 쪽수다."
+        ),
         "words": words,
         "limit": args.limit,
         "within_limit": within,
-        "measured_by": "Microsoft Word ComputeStatistics(wdStatisticPages)",
+        "measured_by": "내보낸 PDF 의 페이지 객체 수",
         "note": "쪽수는 글꼴과 여백에 따라 달라진다. 다른 기기에서 연 쪽수와 다를 수 있다.",
     }
     path = write_json(REPO_ROOT / "report" / "page_count.json", result)
