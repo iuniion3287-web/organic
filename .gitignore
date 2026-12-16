@@ -21,3 +21,10 @@ __pycache__/
 
 # 작업 도구가 만드는 운영 파일. 제출물이 아니다.
 .omc/
+
+# opencode 가 실행 중에 받아 두는 플러그인
+.opencode/node_modules/
+.opencode/*.json
+
+# 윈도우 예약 이름. 셸 리디렉션이 잘못 풀리면 빈 파일로 생긴다
+nul

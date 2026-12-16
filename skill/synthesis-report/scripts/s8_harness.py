@@ -147,9 +147,27 @@ def inspect_report(report_dir: Path) -> dict:
         if re.search(pattern, text, re.I):
             violations.append(label)
 
+    # 스킬이 넣으라고 한 그림이 실제로 '넣어졌는지' 본다.
+    # 경로만 글로 적어 둔 것은 넣은 것이 아니다. 이 둘을 갈라서 세야
+    # 보고서가 채점 기준('구조 정보를 이미지로 첨부')을 지켰는지 알 수 있다.
+    embedded = len(re.findall(r"!\[[^\]]*\]\(", text))
+    path_mentions = len(re.findall(r"figures/[\w.]+\.png", text))
+
+    expected = 0
+    for cap in REPO_ROOT.glob("experiment/*/figures/captions.json"):
+        try:
+            import json as _json
+            data = _json.loads(cap.read_text(encoding="utf-8"))
+            expected += len(data) if isinstance(data, list) else len(data.get("figures", data))
+        except Exception:
+            pass
+
     return {
         "produced": True,
         "files": [rel(p) for p in files],
+        "figures_expected": expected or None,
+        "figures_mentioned_as_path_only": max(path_mentions - embedded, 0),
+        "images_rule_met": embedded > 0 and (not expected or embedded >= expected),
         "characters": len(text),
         "paragraphs": len([b for b in text.split("\n\n") if b.strip()]),
         "headings": len(re.findall(r"^#{1,6} ", text, re.M)),
@@ -160,10 +178,44 @@ def inspect_report(report_dir: Path) -> dict:
     }
 
 
+def summarize(results: list[dict]) -> dict:
+    """하네스마다 회차 결과를 모아 분포로 적는다.
+
+    한 번 돌린 결과만 적으면 그 회차가 우연히 어땠는지에 따라 결론이 달라진다.
+    에이전트 하네스는 같은 입력에도 매번 같은 일을 하지 않는다.
+    """
+    by_name: dict[str, list[dict]] = {}
+    for r in results:
+        by_name.setdefault(r["harness"], []).append(r)
+
+    out: dict = {}
+    for name, runs in by_name.items():
+        produced = [r for r in runs if (r.get("report") or {}).get("produced")]
+        chars = [r["report"]["characters"] for r in produced]
+        images = [r["report"]["images_embedded"] for r in produced]
+        out[name] = {
+            "runs": len(runs),
+            "runs_producing_a_report": len(produced),
+            "runs_with_structure_images": sum(1 for i in images if i > 0),
+            "characters_min": min(chars) if chars else None,
+            "characters_max": max(chars) if chars else None,
+            "images_min": min(images) if images else None,
+            "images_max": max(images) if images else None,
+            "filenames_used": sorted({Path(f).name for r in produced for f in r["report"]["files"]}),
+            "elapsed_seconds": [r.get("elapsed_seconds") for r in runs],
+            "rule_violations_total": sorted({
+                v for r in produced for v in (r["report"].get("rule_violations") or [])
+            }),
+        }
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--harness", nargs="+", default=["opencode", "pi"])
     ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--repeat", type=int, default=1,
+                    help="하네스마다 몇 번 돌릴지. 실행마다 결과가 달라지므로 분포로 봐야 한다")
     ap.add_argument("--model", default="solar-pro4")
     args = ap.parse_args()
 
@@ -201,7 +253,8 @@ def main() -> int:
     }
 
     results = []
-    for name in args.harness:
+    for attempt in range(1, args.repeat + 1):
+      for name in args.harness:
         if name not in invocations:
             print(f"모르는 하네스: {name}", file=sys.stderr)
             continue
@@ -212,15 +265,17 @@ def main() -> int:
             print(f"  {name}: 설치되어 있지 않다")
             continue
 
-        report_dir = out / name / "report"
+        report_dir = out / name / (f"report_{attempt}" if args.repeat > 1 else "report")
         if report_dir.exists():
             shutil.rmtree(report_dir)
         report_dir.mkdir(parents=True, exist_ok=True)
 
         cmd = list(invocations[name])
         cmd[0] = exe
-        print(f"  {name} 실행 중...")
-        record = run_harness(name, cmd, REPO_ROOT, env, args.timeout, out / name / "run.log")
+        print(f"  [{attempt}회차] {name} 실행 중...")
+        record = run_harness(name, cmd, REPO_ROOT, env, args.timeout,
+                             out / name / (f"run_{attempt}.log" if args.repeat > 1 else "run.log"))
+        record["attempt"] = attempt
 
         # 하네스는 저장소의 report/ 에 쓴다. 하네스별 폴더로 옮겨 서로 덮어쓰지 않게 한다.
         shared = REPO_ROOT / "report"
@@ -230,7 +285,7 @@ def main() -> int:
 
         record["report"] = inspect_report(report_dir)
         results.append(record)
-        print(f"  {name}: {record['status']} · {record['elapsed_seconds']}초 · "
+        print(f"  [{attempt}회차] {name}: {record['status']} · {record['elapsed_seconds']}초 · "
               f"보고서 {'있음' if record['report'].get('produced') else '없음'}")
 
     payload = {
@@ -242,6 +297,8 @@ def main() -> int:
             "pi": rel(REPO_ROOT / ".agents" / "skills" / "synthesis-report" / "SKILL.md"),
         },
         "prompt": PROMPT,
+        "repeats": args.repeat,
+        "per_harness": summarize(results),
         "excluded": {
             "feynman": (
                 "공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. "

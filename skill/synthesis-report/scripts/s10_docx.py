@@ -132,7 +132,17 @@ def convert(source: Path, out: Path) -> dict:
 
     out.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out))
+
+    # 쪽수는 워드가 열 때 정해지므로 여기서는 어림만 한다.
+    # 한글 본문 한 쪽에 약 1,100자, 그림 한 장이 약 3분의 1쪽을 차지한다고 본다.
+    body_chars = sum(len(p.text) for p in doc.paragraphs)
+    estimated_pages = round(body_chars / 1100 + images_ok / 3 + tables * 0.3, 1)
+
     return {
+        "estimated_pages": estimated_pages,
+        "page_limit": 20,
+        "within_limit": estimated_pages <= 20,
+        "page_note": "워드가 실제로 매기는 쪽수와 다를 수 있다. 제출 전에 직접 열어 확인한다.",
         "source": rel(source),
         "output": rel(out),
         "images_embedded": images_ok,
@@ -151,14 +161,17 @@ def main() -> int:
     try:
         result = convert(REPO_ROOT / args.source, REPO_ROOT / args.out)
     except MissingResource as e:
-        append_manifest("report", run_record("s10_docx", status="failed", error=str(e)))
+        append_manifest("docx_conversion", run_record("s10_docx", status="failed", error=str(e)))
         print(f"중단: {e}", file=sys.stderr)
         return 1
 
-    append_manifest("report", run_record("s10_docx", status="ok", **result))
+    append_manifest("docx_conversion", run_record("s10_docx", status="ok", **result))
     missing_note = f" (못 찾은 그림 {result['images_missing']}개)" if result["images_missing"] else ""
     print(f"DOCX 생성: {result['output']} · 그림 {result['images_embedded']}개"
-          f"{missing_note} · 표 {result['tables']}개")
+          f"{missing_note} · 표 {result['tables']}개 · 약 {result['estimated_pages']}쪽(어림)")
+    if not result["within_limit"]:
+        print(f"20쪽 제한을 넘을 수 있다 (어림 {result['estimated_pages']}쪽). "
+              "줄이려면 SKILL.md 를 고쳐 다시 생성한다.", file=sys.stderr)
     if result["images_missing"]:
         print("그림을 못 찾았다면 보고서가 적은 경로가 저장소 루트 기준인지 확인한다.", file=sys.stderr)
     return 0

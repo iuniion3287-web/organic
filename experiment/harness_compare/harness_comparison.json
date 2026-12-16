@@ -7,6 +7,47 @@
     "pi": ".agents/skills/synthesis-report/SKILL.md"
   },
   "prompt": "synthesis-report 스킬을 그대로 따라서 최종 보고서를 작성하라. experiment/ 아래에 이미 모든 실행 결과가 있으므로 스크립트를 새로 돌리지 말고 그 결과 파일만 읽어서 쓴다. 보고서는 report/ 아래에 마크다운으로 저장한다.",
+  "repeats": 3,
+  "per_harness": {
+    "opencode": {
+      "runs": 3,
+      "runs_producing_a_report": 1,
+      "runs_with_structure_images": 0,
+      "characters_min": 12199,
+      "characters_max": 12199,
+      "images_min": 0,
+      "images_max": 0,
+      "filenames_used": [
+        "report.md"
+      ],
+      "elapsed_seconds": [
+        30.0,
+        89.3,
+        142.5
+      ],
+      "rule_violations_total": []
+    },
+    "pi": {
+      "runs": 3,
+      "runs_producing_a_report": 1,
+      "runs_with_structure_images": 0,
+      "characters_min": 15056,
+      "characters_max": 15056,
+      "images_min": 0,
+      "images_max": 0,
+      "filenames_used": [
+        "synthesis_report.md"
+      ],
+      "elapsed_seconds": [
+        215.3,
+        284.0,
+        263.5
+      ],
+      "rule_violations_total": [
+        "ASKCOS 와 Parrot 의 점수를 직접 견줌"
+      ]
+    }
+  },
   "excluded": {
     "feynman": "공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. 교수님 공지의 'opencode, pi, feynman 등' 은 예시 목록이다."
   },
@@ -15,24 +56,90 @@
       "harness": "opencode",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
       "exit_code": 0,
-      "elapsed_seconds": 285.5,
+      "elapsed_seconds": 30.0,
       "status": "ok",
-      "log": "experiment/harness_compare/opencode/run.log",
+      "log": "experiment/harness_compare/opencode/run_1.log",
+      "attempt": 1,
+      "report": {
+        "produced": false,
+        "files": []
+      }
+    },
+    {
+      "harness": "pi",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
+      "exit_code": 0,
+      "elapsed_seconds": 215.3,
+      "status": "ok",
+      "log": "experiment/harness_compare/pi/run_1.log",
+      "attempt": 1,
       "report": {
         "produced": true,
         "files": [
-          "experiment/harness_compare/opencode/report/report.md"
+          "experiment/harness_compare/pi/report_1/synthesis_report.md"
         ],
-        "characters": 19453,
-        "paragraphs": 147,
-        "headings": 33,
-        "images_embedded": 7,
+        "characters": 15056,
+        "paragraphs": 74,
+        "headings": 31,
+        "images_embedded": 0,
         "evidence_files_cited": [
-          "aizynth_routes.json",
           "route_reactions.json",
           "conditions.json",
           "yield_results.json",
           "mopac_results.json"
+        ],
+        "rule_violations": [
+          "ASKCOS 와 Parrot 의 점수를 직접 견줌"
+        ],
+        "mentions_failures": true
+      }
+    },
+    {
+      "harness": "opencode",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
+      "exit_code": 0,
+      "elapsed_seconds": 89.3,
+      "status": "ok",
+      "log": "experiment/harness_compare/opencode/run_2.log",
+      "attempt": 2,
+      "report": {
+        "produced": false,
+        "files": []
+      }
+    },
+    {
+      "harness": "pi",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
+      "exit_code": 0,
+      "elapsed_seconds": 284.0,
+      "status": "ok",
+      "log": "experiment/harness_compare/pi/run_2.log",
+      "attempt": 2,
+      "report": {
+        "produced": false,
+        "files": []
+      }
+    },
+    {
+      "harness": "opencode",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
+      "exit_code": 0,
+      "elapsed_seconds": 142.5,
+      "status": "ok",
+      "log": "experiment/harness_compare/opencode/run_3.log",
+      "attempt": 3,
+      "report": {
+        "produced": true,
+        "files": [
+          "experiment/harness_compare/opencode/report_3/report.md"
+        ],
+        "characters": 12199,
+        "paragraphs": 63,
+        "headings": 13,
+        "images_embedded": 0,
+        "evidence_files_cited": [
+          "route_reactions.json",
+          "conditions.json"
         ],
         "rule_violations": [],
         "mentions_failures": true
@@ -42,26 +149,13 @@
       "harness": "pi",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
       "exit_code": 0,
-      "elapsed_seconds": 111.5,
+      "elapsed_seconds": 263.5,
       "status": "ok",
-      "log": "experiment/harness_compare/pi/run.log",
+      "log": "experiment/harness_compare/pi/run_3.log",
+      "attempt": 3,
       "report": {
-        "produced": true,
-        "files": [
-          "experiment/harness_compare/pi/report/synthesis_report.md"
-        ],
-        "characters": 17721,
-        "paragraphs": 126,
-        "headings": 40,
-        "images_embedded": 0,
-        "evidence_files_cited": [
-          "route_reactions.json",
-          "conditions.json",
-          "yield_results.json",
-          "mopac_results.json"
-        ],
-        "rule_violations": [],
-        "mentions_failures": true
+        "produced": false,
+        "files": []
       }
     }
   ]

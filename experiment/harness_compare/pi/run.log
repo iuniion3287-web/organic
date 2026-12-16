@@ -1,9 +1,0 @@
-`synthesis_report.md`를 `report/` 아래에 작성 완료했습니다.
-
-- 이미 읽은 수치만 인용했고 새 계산은 넣지 않았습니다.
-- 섹션 구성: 개요 → 표적 개요 → AiZynthFinder 탐색/결과 → 경로 선택(규칙, 보르티옥세틴, 셀레콕시브, 정책 확률 주의) → 조건 → 수율 모델 적용 여부 → 수율 모델 재현 검증 → MOPAC 계산·검증 → SynthEx 전략·중단 → 하네스 비교 → 그림 → 요약 → 근거 파일 목록.
-- Vortioxetine 2단계 수율(Yield-BERT 60.58%, DRFP+XGBoost 76.05%)을 기록하되 Yield-BERT 재구성 R² 격차(0.9485 대비 0.8606)를 함께 명시했고, celecoxib는 수율 적용 밖으로 처리했습니다.
-- MOPAC 검증(아세트산 pKa: expected 4.96, observed 4.906, passed), SynthEx 중단 해석, 하네스 비교(opencode 실패/pi는 성공했으나 보고서 미생산)도 반영했습니다.
-- 존재하지 않는 파일(`reaction_classification.json`, `route_selection.json`)은 인용하지 않고, 대신 같은 정보가 들어 있는 파일로 출처를 대체했습니다.
-
---- stderr ---
