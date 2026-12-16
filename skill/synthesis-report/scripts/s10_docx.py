@@ -25,6 +25,13 @@ from common import (  # noqa: E402
 )
 
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
+
+# 서식 값. 글은 건드리지 않고 지면만 아낀다.
+# 구조식 그림은 선이 굵어 4.2인치에서도 결합과 원자 기호가 또렷하다.
+IMAGE_WIDTH_INCHES = 4.2
+MARGIN_CM = 2.0          # 워드 기본값은 2.54cm
+BODY_FONT_PT = 10.5
+LINE_SPACING = 1.15
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?[\s:|-]+\|[\s:|-]*$")
 
@@ -43,7 +50,7 @@ def add_image(doc, path_text: str, caption: str, base: Path) -> bool:
         doc.add_paragraph(f"[그림 파일을 찾지 못했다: {path_text}]")
         return False
     try:
-        doc.add_picture(str(candidate), width=Inches(5.5))
+        doc.add_picture(str(candidate), width=Inches(IMAGE_WIDTH_INCHES))
     except Exception as e:  # 손상된 그림 파일
         doc.add_paragraph(f"[그림을 넣지 못했다: {path_text} — {type(e).__name__}]")
         return False
@@ -51,6 +58,26 @@ def add_image(doc, path_text: str, caption: str, base: Path) -> bool:
         p = doc.add_paragraph(caption)
         p.style = doc.styles["Caption"] if "Caption" in [s.name for s in doc.styles] else p.style
     return True
+
+
+def apply_layout(doc) -> None:
+    """여백과 본문 글꼴, 줄간격을 정한다. 내용이 아니라 지면 쓰임새만 바꾼다."""
+    from docx.shared import Cm, Pt
+    from docx.enum.text import WD_LINE_SPACING
+
+    for section in doc.sections:
+        section.top_margin = Cm(MARGIN_CM)
+        section.bottom_margin = Cm(MARGIN_CM)
+        section.left_margin = Cm(MARGIN_CM)
+        section.right_margin = Cm(MARGIN_CM)
+
+    style = doc.styles["Normal"]
+    style.font.size = Pt(BODY_FONT_PT)
+    pf = style.paragraph_format
+    pf.line_spacing_rule = WD_LINE_SPACING.MULTIPLE
+    pf.line_spacing = LINE_SPACING
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(4)
 
 
 def convert(source: Path, out: Path) -> dict:
@@ -69,6 +96,7 @@ def convert(source: Path, out: Path) -> dict:
 
     lines = source.read_text(encoding="utf-8").splitlines()
     doc = Document()
+    apply_layout(doc)
     base = REPO_ROOT
 
     images_ok = images_missing = tables = 0
@@ -134,11 +162,21 @@ def convert(source: Path, out: Path) -> dict:
     doc.save(str(out))
 
     # 쪽수는 워드가 열 때 정해지므로 여기서는 어림만 한다.
-    # 한글 본문 한 쪽에 약 1,100자, 그림 한 장이 약 3분의 1쪽을 차지한다고 본다.
+    # 아래 상수는 s11_pages.py 가 워드로 실제로 센 값에 맞춰 보정했다.
+    # 위 서식(여백 2.0cm, 본문 10.5pt, 그림 4.2인치)에서
+    # 16,800자 + 그림 7 + 표 1 짜리 보고서가 워드에서 19쪽이었다.
+    # 정확한 쪽수는 s11_pages.py 가 워드에게 직접 묻는다. 이 값은 그 전의 가늠일 뿐이다.
     body_chars = sum(len(p.text) for p in doc.paragraphs)
-    estimated_pages = round(body_chars / 1100 + images_ok / 3 + tables * 0.3, 1)
+    estimated_pages = round(body_chars / 1000 + images_ok * 0.35 + tables * 0.3, 1)
 
     return {
+        "layout": {
+            "image_width_inches": IMAGE_WIDTH_INCHES,
+            "margin_cm": MARGIN_CM,
+            "body_font_pt": BODY_FONT_PT,
+            "line_spacing": LINE_SPACING,
+            "note": "지면을 아끼려 정한 값이다. 보고서 본문은 바꾸지 않았다.",
+        },
         "estimated_pages": estimated_pages,
         "page_limit": 20,
         "within_limit": estimated_pages <= 20,

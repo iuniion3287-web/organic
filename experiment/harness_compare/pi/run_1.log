@@ -1,3 +1,18 @@
-저장된 보고서를 방금 재확인했다. 파일 구조에 문제 없고 근거 수치도 일치한다. 보완할 부분이 있으면 바로 반영하겠다.
+보고서가 `report/report.md`로 저장되었다.  
+- 바이트: 32,845  
+- 글자수(문자 기준): 20,636  
+- 본문 한국어 분량 추정치: 약 18.1쪽(780자/쪽 기준, 그림·표 포함 시 20쪽 이내)  
+- 본문 이미지 마커: 8개, 실제 PNG 개수: 7개로 일치(captures caption의 그림 전부 포함)
+
+그림 도입 현황  
+- 1절: vortioxetine target.png, celecoxib target.png  
+- 2절: vortioxetine step1, step2, route_overview, celecoxib step1, route_overview  
+모두 `![설명](상대경로)` 꼴로 넣었고, 캡션은 `figures/captions.json`에 맞췄다.
+
+핵심 인용도 근거 파일 값만 사용했다. celecoxib은 applicable_as_yield_prediction=false로 적어 수율로 인용하지 않았고, 수율 검증·재구현 차이·MOPAC 검증 통과/SynthEx 중단·하네스 비교 규칙 위반도 그대로 남겼다.  
+ASKCOS/Parrot 점수 정의 차이에 대한 비교 금지, 조건 출처(source_by_component)와 applicability 분리, 정책 확률≠수율 문구는 필요한 위치에서 반복해서 명시했다.
+
+보고서 경로: `C:\Users\JSD\Desktop\organic_제출\report\report.md`  
+내용 확인 끝.
 
 --- stderr ---

@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -87,10 +88,108 @@ def collect_molecules(target_key: str) -> list[dict]:
     return rows
 
 
+EPISUITE_API = "https://episuite.dev/api/submit"
+
+
+def episuite_query(smiles: str, timeout: int = 180) -> dict:
+    """EPI Suite 에 SMILES 를 넣어 녹는점·끓는점·증기압을 받아 온다.
+
+    episuite.dev 는 화면만 자바스크립트로 그릴 뿐, 계산은 공개된 HTTP API 가 한다.
+    그 명세는 https://episuite.dev/api 에서 받을 수 있다(OpenAPI 3.0.3, "EPI Suite CLI API").
+    SMILES 를 직접 받으므로 CAS 번호를 사람이 옮겨 적을 일이 없다. 옮겨 적다 틀리면
+    조용히 다른 물질의 물성이 들어온다.
+
+    응답은 실측값(experimentalValues)과 추정값(estimatedValue)을 나눠서 준다.
+    EPI Suite 가 둘 중 무엇을 골랐는지는 selectedValue 와 그 valueType 에 적혀 있다.
+    우리가 다시 고르지 않고 그대로 옮긴다.
+    """
+    import json as _json
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    url = EPISUITE_API + "?" + urllib.parse.urlencode({"smiles": smiles, "modules": "mpbpvp"})
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            return _json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise MissingResource(
+            f"EPI Suite 가 이 구조를 거절했다 (HTTP {e.code}): {smiles}"
+        ) from e
+    except Exception as e:
+        raise MissingResource(
+            f"EPI Suite API 에 연결하지 못했다: {type(e).__name__}\n"
+            f"주소: {EPISUITE_API}\n"
+            "인터넷 연결을 확인한다. 막혀 있으면 https://episuite.dev 에서 직접 조회해 "
+            "조회표의 mp_C, bp_C 칸을 채운 뒤 --enrich 없이 다시 돌린다."
+        ) from e
+
+
+def _pick(block: dict) -> tuple[float | None, str]:
+    """EPI Suite 가 고른 값과 그 출처를 꺼낸다. 실측인지 추정인지 함께 돌려준다."""
+    if not isinstance(block, dict):
+        return None, ""
+    sel = block.get("selectedValue") or {}
+    value = sel.get("value")
+    if value is None:
+        return None, ""
+    vtype = (sel.get("valueType") or "").upper()
+    label = {"EXPERIMENTAL": "실측", "ESTIMATED": "추정"}.get(vtype, vtype or "불명")
+    source = sel.get("source") or ""
+    n_exp = len(block.get("experimentalValues") or [])
+    note = f"EPI Suite {label} ({source})"
+    if vtype == "ESTIMATED" and n_exp:
+        note += f" · 실측값 {n_exp}건이 함께 있었으나 EPI Suite 가 추정값을 선택했다"
+    return round(float(value), 2), note
+
+
+def pubchem_lookup(key: str) -> dict:
+    """InChIKey 로 PubChem 에 물어 이름과 CAS 후보를 받아 온다.
+
+    InChIKey 는 구조에서 계산한 값이라, 이것으로 찾으면 다른 물질이 걸릴 일이 없다.
+    이름을 지어 적으면 EPI Suite 에서 엉뚱한 물질의 물성을 가져오게 되므로
+    반드시 구조에서 출발해 찾는다.
+
+    CAS 는 '후보' 로만 적는다. PubChem 의 동의어 목록에는 염 형태나 이성질체의
+    번호가 섞여 있을 수 있어, 어느 것이 맞는지는 사람이 확인해야 한다.
+    """
+    import json as _json
+    import urllib.error
+    import urllib.request
+
+    base = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/" + key
+    result = {"name_en": "", "cas_candidates": "", "pubchem_cid": "", "lookup_error": ""}
+
+    try:
+        with urllib.request.urlopen(base + "/property/IUPACName,Title/JSON", timeout=30) as r:
+            props = _json.loads(r.read().decode("utf-8"))["PropertyTable"]["Properties"][0]
+        result["pubchem_cid"] = str(props.get("CID", ""))
+        result["name_en"] = props.get("Title") or props.get("IUPACName") or ""
+    except urllib.error.HTTPError as e:
+        result["lookup_error"] = f"PubChem 에 이 구조가 없다 (HTTP {e.code})"
+        return result
+    except Exception as e:
+        result["lookup_error"] = f"PubChem 조회 실패: {type(e).__name__}"
+        return result
+
+    try:
+        with urllib.request.urlopen(base + "/synonyms/JSON", timeout=30) as r:
+            syns = _json.loads(r.read().decode("utf-8"))["InformationList"]["Information"][0]["Synonym"]
+        cas = [s for s in syns if re.fullmatch(r"\d{2,7}-\d{2}-\d", s)]
+        result["cas_candidates"] = " | ".join(cas[:3])
+    except Exception:
+        pass
+    return result
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("target_key")
     ap.add_argument("--template", action="store_true", help="조회표를 만든다")
+    ap.add_argument("--enrich", action="store_true",
+                    help="PubChem 에서 InChIKey 로 이름과 CAS 후보를 받아 조회표에 채운다")
+    ap.add_argument("--fetch", action="store_true",
+                    help="EPI Suite API 에 SMILES 를 넣어 녹는점·끓는점을 직접 받아 채운다")
     args = ap.parse_args()
 
     out = target_dir(args.target_key)
@@ -99,6 +198,85 @@ def main() -> int:
         print(f"중단: 경로 파일이 없다: {rel(route_file)}. s1_route.py 를 먼저 돌린다.", file=sys.stderr)
         return 1
     sheet = out / "episuite_lookup.csv"
+
+    if args.fetch:
+        if not sheet.exists():
+            print(f"중단: 조회표가 없다: {rel(sheet)}. 먼저 --template 로 만든다.", file=sys.stderr)
+            return 1
+        with sheet.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        fields = list(rows[0].keys()) if rows else COLUMNS
+        for extra in ("vapor_pressure_mmHg", "lookup_error"):
+            if extra not in fields:
+                fields.append(extra)
+
+        ok = 0
+        for r in rows:
+            smiles = (r.get("smiles") or "").strip()
+            if not smiles:
+                continue
+            try:
+                data = episuite_query(smiles)
+            except MissingResource as e:
+                r["lookup_error"] = str(e).splitlines()[0]
+                print(f"  실패 {smiles}: {r['lookup_error']}", file=sys.stderr)
+                continue
+
+            mp, mp_src = _pick(data.get("meltingPoint") or {})
+            bp, bp_src = _pick(data.get("boilingPoint") or {})
+            vp, _ = _pick(data.get("vaporPressure") or {})
+            r["mp_C"] = "" if mp is None else mp
+            r["bp_C"] = "" if bp is None else bp
+            r["mp_source"] = mp_src
+            r["bp_source"] = bp_src
+            r["vapor_pressure_mmHg"] = "" if vp is None else vp
+            r["lookup_error"] = ""
+            ok += 1
+            name = (r.get("name_en") or smiles)[:40]
+            print(f"  {name:<42} 녹는점 {mp}°C ({mp_src.split(' (')[0]}) · 끓는점 {bp}°C")
+
+        with sheet.open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerows(rows)
+        print(f"\n{ok}/{len(rows)}개 물질의 물성을 EPI Suite 에서 받았다: {rel(sheet)}")
+        print("이어서 --fetch 없이 다시 돌리면 반응 온도와 견주어 상태를 정리한다.")
+        return 0
+
+    if args.enrich:
+        if not sheet.exists():
+            print(f"중단: 조회표가 없다: {rel(sheet)}. 먼저 --template 로 만든다.", file=sys.stderr)
+            return 1
+        with sheet.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        fields = list(rows[0].keys()) if rows else COLUMNS
+        for extra in ("cas_candidates", "pubchem_cid", "lookup_error"):
+            if extra not in fields:
+                fields.append(extra)
+
+        for r in rows:
+            key = (r.get("inchikey") or "").strip()
+            if not key:
+                continue
+            info = pubchem_lookup(key)
+            if info["name_en"] and not (r.get("name_en") or "").strip():
+                r["name_en"] = info["name_en"]
+            r["cas_candidates"] = info["cas_candidates"]
+            r["pubchem_cid"] = info["pubchem_cid"]
+            r["lookup_error"] = info["lookup_error"]
+            label = info["name_en"] or info["lookup_error"] or "찾지 못함"
+            print(f"  {key} -> {label}")
+            if info["cas_candidates"]:
+                print(f"      CAS 후보: {info['cas_candidates']}")
+
+        with sheet.open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerows(rows)
+        print(f"\n이름과 CAS 후보를 채웠다: {rel(sheet)}")
+        print("cas 칸은 비워 두었다. CAS 후보 중 맞는 것을 직접 확인해 옮겨 적는다.")
+        print("틀린 CAS 는 조용히 다른 물질의 물성을 가져온다.")
+        return 0
 
     if args.template:
         rows = collect_molecules(args.target_key)

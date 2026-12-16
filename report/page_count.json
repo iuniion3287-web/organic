@@ -1,0 +1,10 @@
+{
+  "docx": "report/report.docx",
+  "pdf": "report/report.pdf",
+  "pages": 19,
+  "words": 7898,
+  "limit": 20,
+  "within_limit": true,
+  "measured_by": "Microsoft Word ComputeStatistics(wdStatisticPages)",
+  "note": "쪽수는 글꼴과 여백에 따라 달라진다. 다른 기기에서 연 쪽수와 다를 수 있다."
+}

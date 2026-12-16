@@ -7,48 +7,43 @@
     "pi": ".agents/skills/synthesis-report/SKILL.md"
   },
   "prompt": "synthesis-report 스킬을 그대로 따라서 최종 보고서를 작성하라. experiment/ 아래에 이미 모든 실행 결과가 있으므로 스크립트를 새로 돌리지 말고 그 결과 파일만 읽어서 쓴다. 보고서는 report/ 아래에 마크다운으로 저장한다.",
-  "repeats": 3,
+  "repeats": 2,
   "per_harness": {
     "opencode": {
-      "runs": 3,
-      "runs_producing_a_report": 2,
-      "runs_with_structure_images": 2,
-      "characters_min": 19411,
-      "characters_max": 22710,
-      "images_min": 4,
-      "images_max": 5,
+      "runs": 2,
+      "runs_producing_a_report": 1,
+      "runs_with_structure_images": 1,
+      "characters_min": 16800,
+      "characters_max": 16800,
+      "images_min": 8,
+      "images_max": 8,
       "filenames_used": [
         "report.md"
       ],
       "elapsed_seconds": [
-        30.7,
-        86.2,
-        113.5
+        81.6,
+        25.0
+      ],
+      "rule_violations_total": []
+    },
+    "pi": {
+      "runs": 2,
+      "runs_producing_a_report": 2,
+      "runs_with_structure_images": 1,
+      "characters_min": 14007,
+      "characters_max": 20636,
+      "images_min": 0,
+      "images_max": 8,
+      "filenames_used": [
+        "report.md",
+        "synthesis_report.md"
+      ],
+      "elapsed_seconds": [
+        102.1,
+        130.0
       ],
       "rule_violations_total": [
         "policy_probability 를 수율로 읽음"
-      ]
-    },
-    "pi": {
-      "runs": 3,
-      "runs_producing_a_report": 2,
-      "runs_with_structure_images": 2,
-      "characters_min": 14323,
-      "characters_max": 14963,
-      "images_min": 5,
-      "images_max": 7,
-      "filenames_used": [
-        "celecoxib_report.md",
-        "synthesis_report.md",
-        "vortioxetine_report.md"
-      ],
-      "elapsed_seconds": [
-        322.8,
-        56.1,
-        84.9
-      ],
-      "rule_violations_total": [
-        "ASKCOS 와 Parrot 의 점수를 직접 견줌"
       ]
     }
   },
@@ -60,33 +55,55 @@
       "harness": "opencode",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
       "exit_code": 0,
-      "elapsed_seconds": 30.7,
+      "elapsed_seconds": 81.6,
       "status": "ok",
       "log": "experiment/harness_compare/opencode/run_1.log",
       "attempt": 1,
       "report": {
-        "produced": false,
-        "files": []
+        "produced": true,
+        "files": [
+          "experiment/harness_compare/opencode/report_1/report.md"
+        ],
+        "figures_expected": 7,
+        "figures_mentioned_as_path_only": 0,
+        "images_rule_met": true,
+        "characters": 16800,
+        "paragraphs": 111,
+        "headings": 28,
+        "images_embedded": 8,
+        "evidence_files_cited": [
+          "aizynth_routes.json",
+          "route_reactions.json",
+          "conditions.json",
+          "yield_results.json",
+          "mopac_results.json"
+        ],
+        "rule_violations": [],
+        "mentions_failures": true
       }
     },
     {
       "harness": "pi",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
       "exit_code": 0,
-      "elapsed_seconds": 322.8,
+      "elapsed_seconds": 102.1,
       "status": "ok",
       "log": "experiment/harness_compare/pi/run_1.log",
       "attempt": 1,
       "report": {
         "produced": true,
         "files": [
-          "experiment/harness_compare/pi/report_1/synthesis_report.md"
+          "experiment/harness_compare/pi/report_1/report.md"
         ],
-        "characters": 14323,
-        "paragraphs": 114,
-        "headings": 21,
-        "images_embedded": 5,
+        "figures_expected": 7,
+        "figures_mentioned_as_path_only": 6,
+        "images_rule_met": true,
+        "characters": 20636,
+        "paragraphs": 148,
+        "headings": 27,
+        "images_embedded": 8,
         "evidence_files_cited": [
+          "aizynth_routes.json",
           "route_reactions.json",
           "conditions.json",
           "yield_results.json",
@@ -100,20 +117,37 @@
       "harness": "opencode",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
       "exit_code": 0,
-      "elapsed_seconds": 86.2,
+      "elapsed_seconds": 25.0,
       "status": "ok",
       "log": "experiment/harness_compare/opencode/run_2.log",
       "attempt": 2,
       "report": {
+        "produced": false,
+        "files": []
+      }
+    },
+    {
+      "harness": "pi",
+      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
+      "exit_code": 0,
+      "elapsed_seconds": 130.0,
+      "status": "ok",
+      "log": "experiment/harness_compare/pi/run_2.log",
+      "attempt": 2,
+      "report": {
         "produced": true,
         "files": [
-          "experiment/harness_compare/opencode/report_2/report.md"
+          "experiment/harness_compare/pi/report_2/synthesis_report.md"
         ],
-        "characters": 22710,
-        "paragraphs": 141,
-        "headings": 28,
-        "images_embedded": 5,
+        "figures_expected": 7,
+        "figures_mentioned_as_path_only": 3,
+        "images_rule_met": false,
+        "characters": 14007,
+        "paragraphs": 79,
+        "headings": 40,
+        "images_embedded": 0,
         "evidence_files_cited": [
+          "aizynth_routes.json",
           "route_reactions.json",
           "conditions.json",
           "yield_results.json",
@@ -123,71 +157,6 @@
           "policy_probability 를 수율로 읽음"
         ],
         "mentions_failures": true
-      }
-    },
-    {
-      "harness": "pi",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
-      "exit_code": 0,
-      "elapsed_seconds": 56.1,
-      "status": "ok",
-      "log": "experiment/harness_compare/pi/run_2.log",
-      "attempt": 2,
-      "report": {
-        "produced": true,
-        "files": [
-          "experiment/harness_compare/pi/report_2/celecoxib_report.md",
-          "experiment/harness_compare/pi/report_2/vortioxetine_report.md"
-        ],
-        "characters": 14963,
-        "paragraphs": 133,
-        "headings": 38,
-        "images_embedded": 7,
-        "evidence_files_cited": [],
-        "rule_violations": [
-          "ASKCOS 와 Parrot 의 점수를 직접 견줌"
-        ],
-        "mentions_failures": true
-      }
-    },
-    {
-      "harness": "opencode",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
-      "exit_code": 0,
-      "elapsed_seconds": 113.5,
-      "status": "ok",
-      "log": "experiment/harness_compare/opencode/run_3.log",
-      "attempt": 3,
-      "report": {
-        "produced": true,
-        "files": [
-          "experiment/harness_compare/opencode/report_3/report.md"
-        ],
-        "characters": 19411,
-        "paragraphs": 171,
-        "headings": 28,
-        "images_embedded": 4,
-        "evidence_files_cited": [
-          "route_reactions.json",
-          "conditions.json",
-          "yield_results.json",
-          "mopac_results.json"
-        ],
-        "rule_violations": [],
-        "mentions_failures": true
-      }
-    },
-    {
-      "harness": "pi",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
-      "exit_code": 1,
-      "elapsed_seconds": 84.9,
-      "status": "failed",
-      "log": "experiment/harness_compare/pi/run_3.log",
-      "attempt": 3,
-      "report": {
-        "produced": false,
-        "files": []
       }
     }
   ]

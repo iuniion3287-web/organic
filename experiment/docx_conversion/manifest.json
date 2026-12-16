@@ -1,0 +1,53 @@
+{
+  "target": "docx_conversion",
+  "created": "2026-12-16T19:49:30+09:00",
+  "environment": {
+    "python": "3.11.18",
+    "executable": "C:\\Users\\JSD\\miniconda3\\envs\\organic\\python.exe",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "packages": {
+      "rdkit": "2023.9.6",
+      "aizynthfinder": null,
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.0",
+      "xgboost": "3.2.0",
+      "drfp": "0.3.7",
+      "python-docx": "1.2.0"
+    }
+  },
+  "steps": [
+    {
+      "step": "s11_pages",
+      "status": "ok",
+      "at": "2026-12-16T19:57:30+09:00",
+      "pages": 19,
+      "limit": 20,
+      "outputs": [
+        "report/page_count.json"
+      ]
+    },
+    {
+      "step": "s10_docx",
+      "status": "ok",
+      "at": "2026-12-16T19:57:51+09:00",
+      "layout": {
+        "image_width_inches": 4.2,
+        "margin_cm": 2.0,
+        "body_font_pt": 10.5,
+        "line_spacing": 1.15,
+        "note": "지면을 아끼려 정한 값이다. 보고서 본문은 바꾸지 않았다."
+      },
+      "estimated_pages": 18.3,
+      "page_limit": 20,
+      "within_limit": true,
+      "page_note": "워드가 실제로 매기는 쪽수와 다를 수 있다. 제출 전에 직접 열어 확인한다.",
+      "source": "report/report.md",
+      "output": "report/report.docx",
+      "images_embedded": 7,
+      "images_missing": 0,
+      "tables": 1,
+      "source_lines": 239
+    }
+  ],
+  "updated": "2026-12-16T19:57:51+09:00"
+}
