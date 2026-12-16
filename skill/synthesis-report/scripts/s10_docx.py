@@ -30,7 +30,7 @@ IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 # 구조식 그림은 선이 굵어 4.2인치에서도 결합과 원자 기호가 또렷하다.
 IMAGE_WIDTH_INCHES = 4.2
 MARGIN_CM = 2.0          # 워드 기본값은 2.54cm
-BODY_FONT_PT = 10.5
+BODY_FONT_PT = 11.0      # 제출 규정. 쪽수를 맞추려고 줄이지 않는다
 LINE_SPACING = 1.15
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?[\s:|-]+\|[\s:|-]*$")
@@ -164,10 +164,10 @@ def convert(source: Path, out: Path) -> dict:
     # 쪽수는 워드가 열 때 정해지므로 여기서는 어림만 한다.
     # 아래 상수는 s11_pages.py 가 워드로 실제로 센 값에 맞춰 보정했다.
     # 위 서식(여백 2.0cm, 본문 10.5pt, 그림 4.2인치)에서
-    # 16,800자 + 그림 7 + 표 1 짜리 보고서가 워드에서 19쪽이었다.
+    # 16,800자 + 그림 7 + 표 1 짜리 보고서가 본문 11pt 에서 워드 20쪽이었다.
     # 정확한 쪽수는 s11_pages.py 가 워드에게 직접 묻는다. 이 값은 그 전의 가늠일 뿐이다.
     body_chars = sum(len(p.text) for p in doc.paragraphs)
-    estimated_pages = round(body_chars / 1000 + images_ok * 0.35 + tables * 0.3, 1)
+    estimated_pages = round(body_chars / 950 + images_ok * 0.35 + tables * 0.3, 1)
 
     return {
         "layout": {

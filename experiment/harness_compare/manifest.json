@@ -19,17 +19,15 @@
     {
       "step": "s8_harness",
       "status": "ok",
-      "at": "2026-12-16T19:56:37+09:00",
+      "at": "2026-12-16T23:03:37+09:00",
       "harnesses": [
         "opencode",
-        "pi",
-        "opencode",
-        "pi"
+        "opencode"
       ],
       "outputs": [
         "experiment/harness_compare/harness_comparison.json"
       ]
     }
   ],
-  "updated": "2026-12-16T19:56:37+09:00"
+  "updated": "2026-12-16T23:03:37+09:00"
 }
