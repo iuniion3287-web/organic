@@ -1,7 +1,8 @@
 {
   "target": "celecoxib",
   "source": "EPI Suite (https://episuite.dev)",
-  "method": "웹에서 CAS 번호로 조회. 일괄 조회 수단이 없어 사람이 확인해 채웠다.",
+  "method": "episuite.dev 의 공개 HTTP API 에 SMILES 를 넣어 받았다 (명세: https://episuite.dev/api, 모듈 mpbpvp). 사람이 옮겨 적지 않았다. 실측값은 PubChem 에서 InChIKey 로 따로 조회해 함께 적었다.",
+  "value_priority": "실측값이 있으면 실측값을 쓴다. EPI Suite 의 MPBPWIN 은 구조에서 물성을 추정하는 프로그램이고, 이 과제의 물질에서 크게 빗나갔다. 피페라진은 추정 7.3도, 실측 106도로 99도 차이가 났고 그 차이가 반응 온도에서 고체인지 액체인지를 뒤집는다.",
   "rules": [
     "실험값이 있으면 추정값보다 우선한다. 어느 쪽인지 각 행의 source 열에 적혀 있다.",
     "반응 온도가 녹는점보다 낮으면 고체, 끓는점보다 높으면 기체다.",
@@ -31,6 +32,11 @@
       "pubchem_cid": "78105",
       "lookup_error": "",
       "vapor_pressure_mmHg": "0.0",
+      "mp_estimated_C": "131.93",
+      "bp_estimated_C": "351.92",
+      "mp_experimental_C": "",
+      "bp_experimental_C": "",
+      "experimental_source": "",
       "state_at_reaction_temperature": "26.7°C 에서 고체 (녹는점 131.93°C)"
     },
     {
@@ -49,6 +55,11 @@
       "pubchem_cid": "550193",
       "lookup_error": "",
       "vapor_pressure_mmHg": "0.01",
+      "mp_estimated_C": "56.47",
+      "bp_estimated_C": "268.17",
+      "mp_experimental_C": "",
+      "bp_experimental_C": "",
+      "experimental_source": "",
       "state_at_reaction_temperature": "26.7°C 에서 고체 (녹는점 56.47°C)"
     },
     {
@@ -58,16 +69,21 @@
       "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
       "inchikey": "RZEKVGVHFLEQIL-UHFFFAOYSA-N",
       "cas": "",
-      "mp_C": 212.62,
+      "mp_C": 158.0,
       "bp_C": 500.04,
-      "mp_source": "EPI Suite 추정 (module:mpbpvp)",
+      "mp_source": "PubChem CID 2662 실측값 · EPI Suite 추정값은 212.62°C 였다 (차이 54.6°C)",
       "bp_source": "EPI Suite 추정 (module:mpbpvp)",
       "note": "",
       "cas_candidates": "169590-42-5 | 184007-95-2 | 194044-54-7",
       "pubchem_cid": "2662",
       "lookup_error": "",
       "vapor_pressure_mmHg": "0.0",
-      "state_at_reaction_temperature": "26.7°C 에서 고체 (녹는점 212.62°C)"
+      "mp_estimated_C": "212.62",
+      "bp_estimated_C": "500.04",
+      "mp_experimental_C": "158.0",
+      "bp_experimental_C": "",
+      "experimental_source": "PubChem CID 2662 실측값",
+      "state_at_reaction_temperature": "26.7°C 에서 고체 (녹는점 158.0°C)"
     }
   ]
 }

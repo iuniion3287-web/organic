@@ -143,6 +143,97 @@ def _pick(block: dict) -> tuple[float | None, str]:
     return round(float(value), 2), note
 
 
+def pubchem_experimental(key: str, timeout: int = 60) -> dict:
+    """PubChem 에서 이 구조의 실측 녹는점·끓는점을 찾는다.
+
+    왜 필요한가
+      EPI Suite 의 MPBPWIN 은 구조에서 물성을 추정하는 프로그램이다. 추정은 빗나갈 수 있고,
+      실제로 이 과제의 물질에서 크게 빗나갔다. 피페라진은 추정 7.3도인데 실측은 106도다.
+      그 차이가 '반응 온도에서 고체인가 액체인가' 라는 결론을 뒤집는다.
+      그래서 실측값이 있는 물질은 실측값으로 판단하고, 추정값은 함께 적어 둔다.
+
+      EPI Suite 응답의 experimentalValues 칸은 그 서버에 실린 데이터베이스만 본다.
+      거기에 없다고 세상에 실측값이 없는 것은 아니므로 PubChem 에도 물어본다.
+
+    돌려주는 값의 단위는 섭씨다. 화씨나 켈빈으로 적힌 항목은 버린다. 단위를 섞으면
+    고체인지 액체인지가 뒤바뀐다.
+    """
+    import json as _json
+    import urllib.request
+
+    result = {"mp_experimental_C": None, "bp_experimental_C": None, "source": "", "raw": {}}
+
+    def _get(url):
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            return _json.loads(r.read().decode("utf-8"))
+
+    def _collect(node, heading, bag):
+        if isinstance(node, dict):
+            if node.get("TOCHeading") == heading:
+                for info in node.get("Information", []) or []:
+                    v = info.get("Value", {}) or {}
+                    marked = v.get("StringWithMarkup")
+                    if marked:
+                        bag.append(marked[0].get("String", ""))
+                    elif v.get("Number"):
+                        unit = v.get("Unit", "")
+                        bag.append(f"{v['Number'][0]} {unit}")
+            for sub in node.values():
+                _collect(sub, heading, bag)
+        elif isinstance(node, list):
+            for sub in node:
+                _collect(sub, heading, bag)
+
+    def _celsius(entries: list[str]) -> float | None:
+        """섭씨로 적힌 첫 값을 고른다. 범위로 적혔으면 가운데 값을 쓴다.
+
+        '157-159 °C' 의 가운데 하이픈은 범위를 뜻하지 음수가 아니다.
+        숫자만 긁어모으면 157 과 -159 로 읽혀 평균이 -1 이 된다. 범위를 먼저 찾는다.
+        """
+        range_re = re.compile(
+            r"(?<![\d.])(-?\d+(?:\.\d+)?)\s*(?:-|–|—|~|to)\s*(-?\d+(?:\.\d+)?)"
+        )
+        single_re = re.compile(r"(?<![\d.])(-?\d+(?:\.\d+)?)")
+
+        for text in entries:
+            if "°F" in text or "deg F" in text or re.search(r"\bK\b", text):
+                continue
+            if not ("°C" in text or "deg C" in text or text.strip().startswith("[")):
+                continue
+            m = range_re.search(text)
+            if m:
+                lo, hi = float(m.group(1)), float(m.group(2))
+                return round((lo + hi) / 2, 2)
+            m = single_re.search(text)
+            if m:
+                return round(float(m.group(1)), 2)
+        return None
+
+    try:
+        cid = _get(
+            f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/{key}/cids/JSON"
+        )["IdentifierList"]["CID"][0]
+    except Exception:
+        return result
+
+    for heading, field in (("Melting Point", "mp_experimental_C"), ("Boiling Point", "bp_experimental_C")):
+        try:
+            rec = _get(
+                "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/"
+                f"{cid}/JSON?heading={heading.replace(' ', '+')}"
+            )
+            bag: list[str] = []
+            _collect(rec, heading, bag)
+            result["raw"][heading] = bag[:3]
+            result[field] = _celsius(bag)
+        except Exception:
+            continue
+
+    if result["mp_experimental_C"] is not None or result["bp_experimental_C"] is not None:
+        result["source"] = f"PubChem CID {cid} 실측값"
+    return result
+
+
 def pubchem_lookup(key: str) -> dict:
     """InChIKey 로 PubChem 에 물어 이름과 CAS 후보를 받아 온다.
 
@@ -206,7 +297,9 @@ def main() -> int:
         with sheet.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
         fields = list(rows[0].keys()) if rows else COLUMNS
-        for extra in ("vapor_pressure_mmHg", "lookup_error"):
+        for extra in ("vapor_pressure_mmHg", "mp_estimated_C", "bp_estimated_C",
+                      "mp_experimental_C", "bp_experimental_C", "experimental_source",
+                      "lookup_error"):
             if extra not in fields:
                 fields.append(extra)
 
@@ -225,15 +318,34 @@ def main() -> int:
             mp, mp_src = _pick(data.get("meltingPoint") or {})
             bp, bp_src = _pick(data.get("boilingPoint") or {})
             vp, _ = _pick(data.get("vaporPressure") or {})
-            r["mp_C"] = "" if mp is None else mp
-            r["bp_C"] = "" if bp is None else bp
-            r["mp_source"] = mp_src
-            r["bp_source"] = bp_src
+
+            # EPI Suite 는 추정 프로그램이다. 실측값이 따로 있으면 그쪽이 앞선다.
+            exp = pubchem_experimental((r.get("inchikey") or "").strip()) \
+                if (r.get("inchikey") or "").strip() else {}
+            exp_mp = exp.get("mp_experimental_C")
+            exp_bp = exp.get("bp_experimental_C")
+
+            r["mp_estimated_C"] = "" if mp is None else mp
+            r["bp_estimated_C"] = "" if bp is None else bp
+            r["mp_experimental_C"] = "" if exp_mp is None else exp_mp
+            r["bp_experimental_C"] = "" if exp_bp is None else exp_bp
+            r["experimental_source"] = exp.get("source", "")
+
+            # 보고서가 읽는 칸에는 실측값을 우선해 넣고, 어느 쪽인지 출처에 적는다.
+            r["mp_C"] = exp_mp if exp_mp is not None else ("" if mp is None else mp)
+            r["bp_C"] = exp_bp if exp_bp is not None else ("" if bp is None else bp)
+            r["mp_source"] = (exp["source"] if exp_mp is not None else mp_src)
+            r["bp_source"] = (exp["source"] if exp_bp is not None else bp_src)
+            if exp_mp is not None and mp is not None:
+                r["mp_source"] += f" · EPI Suite 추정값은 {mp}°C 였다 (차이 {round(abs(exp_mp - mp), 1)}°C)"
+
             r["vapor_pressure_mmHg"] = "" if vp is None else vp
             r["lookup_error"] = ""
             ok += 1
-            name = (r.get("name_en") or smiles)[:40]
-            print(f"  {name:<42} 녹는점 {mp}°C ({mp_src.split(' (')[0]}) · 끓는점 {bp}°C")
+            name = (r.get("name_en") or smiles)[:38]
+            mark = "실측" if exp_mp is not None else "추정"
+            extra = f" (추정 {mp}°C)" if exp_mp is not None else ""
+            print(f"  {name:<40} 녹는점 {r['mp_C']}°C [{mark}]{extra} · 끓는점 {r['bp_C']}°C")
 
         with sheet.open("w", encoding="utf-8-sig", newline="") as f:
             w = csv.DictWriter(f, fieldnames=fields)
@@ -332,7 +444,16 @@ def main() -> int:
     payload = {
         "target": args.target_key,
         "source": "EPI Suite (https://episuite.dev)",
-        "method": "웹에서 CAS 번호로 조회. 일괄 조회 수단이 없어 사람이 확인해 채웠다.",
+        "method": (
+            "episuite.dev 의 공개 HTTP API 에 SMILES 를 넣어 받았다 "
+            "(명세: https://episuite.dev/api, 모듈 mpbpvp). 사람이 옮겨 적지 않았다. "
+            "실측값은 PubChem 에서 InChIKey 로 따로 조회해 함께 적었다."
+        ),
+        "value_priority": (
+            "실측값이 있으면 실측값을 쓴다. EPI Suite 의 MPBPWIN 은 구조에서 물성을 추정하는 "
+            "프로그램이고, 이 과제의 물질에서 크게 빗나갔다. 피페라진은 추정 7.3도, 실측 106도로 "
+            "99도 차이가 났고 그 차이가 반응 온도에서 고체인지 액체인지를 뒤집는다."
+        ),
         "rules": [
             "실험값이 있으면 추정값보다 우선한다. 어느 쪽인지 각 행의 source 열에 적혀 있다.",
             "반응 온도가 녹는점보다 낮으면 고체, 끓는점보다 높으면 기체다.",

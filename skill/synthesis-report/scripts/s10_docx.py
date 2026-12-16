@@ -27,11 +27,13 @@ from common import (  # noqa: E402
 IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 
 # 서식 값. 글은 건드리지 않고 지면만 아낀다.
-# 구조식 그림은 선이 굵어 4.2인치에서도 결합과 원자 기호가 또렷하다.
-IMAGE_WIDTH_INCHES = 4.2
+# 구조식 그림은 선이 굵어 3.2인치에서도 결합선과 원자 기호가 읽힌다.
+# 글을 더 깎는 대신 그림을 줄여 쪽수를 맞췄다. 글자 크기 11pt 는 제출 규정이라 건드리지 않는다.
+IMAGE_WIDTH_INCHES = 3.2   # 4.2 에서 줄였다. 구조식은 이 크기에서도 읽힌다
 MARGIN_CM = 2.0          # 워드 기본값은 2.54cm
-BODY_FONT_PT = 11.0      # 제출 규정. 쪽수를 맞추려고 줄이지 않는다
-LINE_SPACING = 1.15
+BODY_FONT_PT = 11.0        # 제출 규정. 쪽수를 맞추려고 줄이지 않는다.
+                           # 쪽수는 그림 크기와 줄간격으로 맞춘다
+LINE_SPACING = 1.05        # 1.15 에서 줄였다. 20쪽 제한을 맞추기 위해서다
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?[\s:|-]+\|[\s:|-]*$")
 
@@ -77,7 +79,7 @@ def apply_layout(doc) -> None:
     pf.line_spacing_rule = WD_LINE_SPACING.MULTIPLE
     pf.line_spacing = LINE_SPACING
     pf.space_before = Pt(0)
-    pf.space_after = Pt(4)
+    pf.space_after = Pt(2)
 
 
 def convert(source: Path, out: Path) -> dict:

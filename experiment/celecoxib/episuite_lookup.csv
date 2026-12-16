@@ -1,4 +1,4 @@
-﻿step,role,name_en,smiles,inchikey,cas,mp_C,bp_C,mp_source,bp_source,note,cas_candidates,pubchem_cid,lookup_error,vapor_pressure_mmHg
-1,reactant1,p-Hydrazinobenzenesulphonamide,NNc1ccc(S(N)(=O)=O)cc1,NBJSNAGTUCWQRO-UHFFFAOYSA-N,,131.93,351.92,EPI Suite 추정 (module:mpbpvp),EPI Suite 추정 (module:mpbpvp),,4392-54-5,78105,,0.0
-1,reactant2,"4,4,4-Trifluoro-1-(4-methylphenyl)butane-1,3-dione",Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1,WRZMHTIRFOFFPY-UHFFFAOYSA-N,,56.47,268.17,EPI Suite 추정 (module:mpbpvp),EPI Suite 추정 (module:mpbpvp),,720-94-5,550193,,0.01
-1,product,Celecoxib,Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1,RZEKVGVHFLEQIL-UHFFFAOYSA-N,,212.62,500.04,EPI Suite 추정 (module:mpbpvp),EPI Suite 추정 (module:mpbpvp),,169590-42-5 | 184007-95-2 | 194044-54-7,2662,,0.0
+﻿step,role,name_en,smiles,inchikey,cas,mp_C,bp_C,mp_source,bp_source,note,cas_candidates,pubchem_cid,lookup_error,vapor_pressure_mmHg,mp_estimated_C,bp_estimated_C,mp_experimental_C,bp_experimental_C,experimental_source
+1,reactant1,p-Hydrazinobenzenesulphonamide,NNc1ccc(S(N)(=O)=O)cc1,NBJSNAGTUCWQRO-UHFFFAOYSA-N,,131.93,351.92,EPI Suite 추정 (module:mpbpvp),EPI Suite 추정 (module:mpbpvp),,4392-54-5,78105,,0.0,131.93,351.92,,,
+1,reactant2,"4,4,4-Trifluoro-1-(4-methylphenyl)butane-1,3-dione",Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1,WRZMHTIRFOFFPY-UHFFFAOYSA-N,,56.47,268.17,EPI Suite 추정 (module:mpbpvp),EPI Suite 추정 (module:mpbpvp),,720-94-5,550193,,0.01,56.47,268.17,,,
+1,product,Celecoxib,Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1,RZEKVGVHFLEQIL-UHFFFAOYSA-N,,158.0,500.04,PubChem CID 2662 실측값 · EPI Suite 추정값은 212.62°C 였다 (차이 54.6°C),EPI Suite 추정 (module:mpbpvp),,169590-42-5 | 184007-95-2 | 194044-54-7,2662,,0.0,212.62,500.04,158.0,,PubChem CID 2662 실측값

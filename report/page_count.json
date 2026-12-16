@@ -1,8 +1,8 @@
 {
   "docx": "report/report.docx",
   "pdf": "report/report.pdf",
-  "pages": 18,
-  "words": 6917,
+  "pages": 20,
+  "words": 9125,
   "limit": 20,
   "within_limit": true,
   "measured_by": "Microsoft Word ComputeStatistics(wdStatisticPages)",

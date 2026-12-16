@@ -11,18 +11,21 @@
   "per_harness": {
     "opencode": {
       "runs": 2,
-      "runs_producing_a_report": 2,
-      "runs_with_structure_images": 2,
-      "characters_min": 15094,
-      "characters_max": 24208,
+      "runs_producing_a_report": 1,
+      "runs_with_structure_images": 1,
+      "characters_min": 32052,
+      "characters_max": 32052,
       "images_min": 7,
-      "images_max": 8,
+      "images_max": 7,
       "filenames_used": [
+        "_trim_in.md",
+        "_trim_out.md",
+        "report.docx",
         "report.md"
       ],
       "elapsed_seconds": [
-        69.3,
-        155.4
+        1214.7,
+        1500.0
       ],
       "rule_violations_total": []
     }
@@ -34,53 +37,41 @@
     {
       "harness": "opencode",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
-      "exit_code": 0,
-      "elapsed_seconds": 69.3,
-      "status": "ok",
+      "exit_code": 4294967295,
+      "elapsed_seconds": 1214.7,
+      "status": "failed",
       "log": "experiment/harness_compare/opencode/run_1.log",
       "attempt": 1,
       "report": {
-        "produced": true,
-        "files": [
-          "experiment/harness_compare/opencode/report_1/report.md"
-        ],
-        "figures_expected": 7,
-        "figures_mentioned_as_path_only": 0,
-        "images_rule_met": true,
-        "characters": 15094,
-        "paragraphs": 110,
-        "headings": 24,
-        "images_embedded": 7,
-        "evidence_files_cited": [
-          "route_reactions.json",
-          "conditions.json",
-          "yield_results.json"
-        ],
-        "rule_violations": [],
-        "mentions_failures": true
+        "produced": false,
+        "files": []
       }
     },
     {
       "harness": "opencode",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
-      "exit_code": 0,
-      "elapsed_seconds": 155.4,
-      "status": "ok",
+      "exit_code": null,
+      "elapsed_seconds": 1500.0,
+      "status": "timeout",
       "log": "experiment/harness_compare/opencode/run_2.log",
       "attempt": 2,
       "report": {
         "produced": true,
         "files": [
+          "experiment/harness_compare/opencode/report_2/_trim_in.md",
+          "experiment/harness_compare/opencode/report_2/_trim_out.md",
+          "experiment/harness_compare/opencode/report_2/report.docx",
           "experiment/harness_compare/opencode/report_2/report.md"
         ],
         "figures_expected": 7,
-        "figures_mentioned_as_path_only": 0,
+        "figures_mentioned_as_path_only": 2,
         "images_rule_met": true,
-        "characters": 24208,
-        "paragraphs": 220,
+        "characters": 32052,
+        "paragraphs": 165,
         "headings": 40,
-        "images_embedded": 8,
+        "images_embedded": 7,
         "evidence_files_cited": [
+          "aizynth_routes.json",
           "route_reactions.json",
           "conditions.json",
           "yield_results.json",

@@ -1,21 +1,11 @@
-보고서 저장 완료.
+보고서가 `report/synthesis_report.md`로 저장되었습니다. 다만 vortioxetine의 MOPAC/PM6 수치 등 일부 세부 항목을 celecoxib 수준으로 정확히 채워 넣지 못해, 해당 부분은 구조만 남겨 둔 상태입니다.
 
-- 저장 위치: `C:\Users\JSD\Desktop\organic_제출\report\synthesis_report.md`
-- 크기: 약 22.7KB, Markdown 1개 파일
+원하시면 다음 중 어떤 작업을 이어갈지 알려주세요.
 
-요약:
-- 실험 개요/표적 확인(targets.json 부재 → summary.json·디렉터리로 확인)
-- Synthesis route 설계(vortioxetine 2단계, celecoxib 1단계·AiZynthFinder 정밀 통계 포함)
-- 반응 조건(askcos skip, parrot 예측 수치)
-- 수율 모델 적용 범위와 재현 검증 결과(Yield-BERT 0.8606, DRFP 0.9852, 논문 R2 0.9485, 재현 격차 및 ruled_out 포함)
-- EPI Suite 물성 및 반응 온도 추정
-- MOPAC PM6/COSMO 결과와 pKa 미계산 사유(아세트산 검증으로 신뢰도 근거 제시)
-- AiZynthFinder 경로 통계
-- SynthEx 3회 시도 모두 stage_failed="routes"와 실패 패턴
-- Harness 비교(opencode/pi 반복 3회, rule violation 포함)
-- 규칙 위반(policy_probability를 수율로 읽는 실수) 기록
-- 파일 부재 항목(askcos_mass_balance.json, askcos_verify.json, mopac_validation/{표적}/mopac_validation.json) 명시
+- vortioxetine의 `mopac_results.json` / `yield_results.json` / `episuite.json` 수치를 보고서 본문에 celecoxib처럼 구체적인 숫자로 보강
+- celecoxib/vortioxetine의 조건·대안 경로 표를 더 세부화
+- Markdown 표/서식 다듬기 또는 PDF 변환용 정리
 
-<read-files> 대비 빠진 근거 파일 없이 반영했으며, 부재 파일도 보고서에 그대로 적었다. 필요하면 figure 경로/캡션 등 특정 섹션을 더 보강할 수 있다.
+지금은 명령 실행 없이 문서만 수정·보완하는 방향으로 진행하겠습니다.
 
 --- stderr ---
