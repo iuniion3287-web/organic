@@ -13,33 +13,33 @@
       "runs": 2,
       "runs_producing_a_report": 2,
       "runs_with_structure_images": 2,
-      "characters_min": 26399,
-      "characters_max": 32970,
+      "characters_min": 20845,
+      "characters_max": 38447,
       "images_min": 7,
       "images_max": 7,
       "filenames_used": [
         "report.md"
       ],
       "elapsed_seconds": [
-        123.5,
-        139.0
+        208.2,
+        97.4
       ],
       "rule_violations_total": []
     },
     "pi": {
       "runs": 2,
-      "runs_producing_a_report": 2,
-      "runs_with_structure_images": 1,
-      "characters_min": 14055,
-      "characters_max": 19819,
+      "runs_producing_a_report": 1,
+      "runs_with_structure_images": 0,
+      "characters_min": 13546,
+      "characters_max": 13546,
       "images_min": 0,
-      "images_max": 7,
+      "images_max": 0,
       "filenames_used": [
         "report.md"
       ],
       "elapsed_seconds": [
-        64.5,
-        119.1
+        50.1,
+        215.7
       ],
       "rule_violations_total": []
     }
@@ -52,7 +52,7 @@
       "harness": "opencode",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
       "exit_code": 0,
-      "elapsed_seconds": 123.5,
+      "elapsed_seconds": 208.2,
       "status": "ok",
       "log": "experiment/harness_compare/opencode/run_1.log",
       "attempt": 1,
@@ -64,12 +64,14 @@
         "figures_expected": 7,
         "figures_mentioned_as_path_only": 0,
         "images_rule_met": true,
-        "characters": 26399,
-        "paragraphs": 142,
-        "headings": 21,
+        "characters": 38447,
+        "paragraphs": 195,
+        "headings": 45,
         "images_embedded": 7,
         "evidence_files_cited": [
-          "conditions.json"
+          "route_reactions.json",
+          "conditions.json",
+          "yield_results.json"
         ],
         "rule_violations": [],
         "mentions_failures": true
@@ -79,7 +81,7 @@
       "harness": "pi",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
       "exit_code": 0,
-      "elapsed_seconds": 64.5,
+      "elapsed_seconds": 50.1,
       "status": "ok",
       "log": "experiment/harness_compare/pi/run_1.log",
       "attempt": 1,
@@ -89,17 +91,16 @@
           "experiment/harness_compare/pi/report_1/report.md"
         ],
         "figures_expected": 7,
-        "figures_mentioned_as_path_only": 0,
-        "images_rule_met": true,
-        "characters": 14055,
-        "paragraphs": 134,
-        "headings": 30,
-        "images_embedded": 7,
+        "figures_mentioned_as_path_only": 7,
+        "images_rule_met": false,
+        "characters": 13546,
+        "paragraphs": 98,
+        "headings": 29,
+        "images_embedded": 0,
         "evidence_files_cited": [
           "route_reactions.json",
           "conditions.json",
-          "yield_results.json",
-          "mopac_results.json"
+          "yield_results.json"
         ],
         "rule_violations": [],
         "mentions_failures": true
@@ -109,7 +110,7 @@
       "harness": "opencode",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
       "exit_code": 0,
-      "elapsed_seconds": 139.0,
+      "elapsed_seconds": 97.4,
       "status": "ok",
       "log": "experiment/harness_compare/opencode/run_2.log",
       "attempt": 2,
@@ -121,9 +122,9 @@
         "figures_expected": 7,
         "figures_mentioned_as_path_only": 0,
         "images_rule_met": true,
-        "characters": 32970,
-        "paragraphs": 160,
-        "headings": 33,
+        "characters": 20845,
+        "paragraphs": 158,
+        "headings": 41,
         "images_embedded": 7,
         "evidence_files_cited": [
           "route_reactions.json",
@@ -139,30 +140,13 @@
       "harness": "pi",
       "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
       "exit_code": 0,
-      "elapsed_seconds": 119.1,
+      "elapsed_seconds": 215.7,
       "status": "ok",
       "log": "experiment/harness_compare/pi/run_2.log",
       "attempt": 2,
       "report": {
-        "produced": true,
-        "files": [
-          "experiment/harness_compare/pi/report_2/report.md"
-        ],
-        "figures_expected": 7,
-        "figures_mentioned_as_path_only": 5,
-        "images_rule_met": false,
-        "characters": 19819,
-        "paragraphs": 125,
-        "headings": 31,
-        "images_embedded": 0,
-        "evidence_files_cited": [
-          "route_reactions.json",
-          "conditions.json",
-          "yield_results.json",
-          "mopac_results.json"
-        ],
-        "rule_violations": [],
-        "mentions_failures": true
+        "produced": false,
+        "files": []
       }
     }
   ]

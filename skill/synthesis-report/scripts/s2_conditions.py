@@ -224,6 +224,11 @@ def normalize_askcos(raw, endpoint: str) -> list[dict]:
         if not isinstance(r, dict):
             continue
         temp_k = r.get("temperature")
+        # ASKCOS 는 반응물의 양을 1.0 으로 두고 나머지를 그 비로 적는다.
+        # 그 기준을 함께 적지 않으면 15.71 이 무엇의 15.71 인지 알 수 없다.
+        reactant_amts = [a.get("amt") for a in (r.get("agents") or [])
+                         if (a.get("role") or "").upper() == "REACTANT" and a.get("amt") is not None]
+        basis = reactant_amts[0] if reactant_amts else None
         agents = []
         for a in r.get("agents") or []:
             name = a.get("smi_or_name")
@@ -247,6 +252,13 @@ def normalize_askcos(raw, endpoint: str) -> list[dict]:
                 "temperature_C": round(temp_k - KELVIN_OFFSET, 1) if isinstance(temp_k, (int, float)) else None,
                 "score": r.get("score"),
                 "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
+                "amount_basis": basis,
+                "amount_unit": (
+                    f"반응물 한 가지의 양을 {basis} 로 둔 상대값이다. 당량에 가깝게 읽는다. "
+                    "몰 농도(M)가 아니다."
+                    if basis is not None else
+                    "기준이 응답에 없다. 단위를 붙이지 말고 숫자만 적는다."
+                ),
                 "model_version": "v2",
             }
         )
@@ -550,6 +562,10 @@ def main() -> int:
             },
             "parrot": {
                 "repository": "https://github.com/wangxr0526/Parrot",
+                "output_fields": (
+                    "촉매·용매·시약의 '종류' 만 돌려준다. 양도 농도도 당량도 돌려주지 않는다. "
+                    "Parrot 조건에 몰 농도나 당량을 적으면 그것은 지어낸 수치다."
+                ),
                 "score_meaning": "빔서치 순위 점수. 수율이 아니다.",
                 "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다.",
                 "status": ("ok" if parrot_rows

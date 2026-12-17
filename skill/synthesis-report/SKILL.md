@@ -85,6 +85,11 @@ python skill/synthesis-report/scripts/s7_synthex.py <표적키> --no-completion
 - ASKCOS 의 `score` 는 시약별 점수의 곱이고, Parrot 의 `scores` 는 빔서치 순위 점수다.
   **정의가 다르므로 두 점수의 크기를 견주지 않는다.**
 - ASKCOS 온도는 켈빈으로 온다. 섭씨로 적을 때 273.15 를 뺐다고 밝힌다.
+- **시약의 양은 파일에 적힌 것만 쓴다.** ASKCOS 의 `amount` 에는 `amount_unit` 이 함께 적혀 있다.
+  그 설명대로 읽고, 거기 없는 단위를 붙이지 않는다.
+- **Parrot 은 촉매·용매·시약의 종류만 돌려준다. 양도 농도도 당량도 돌려주지 않는다.**
+  Parrot 조건에 '구리 0.05 M' 처럼 농도를 적으면 그것은 지어낸 수치다. 실제로 그렇게 적은 일이 있었다.
+  종류만 적고, 양을 묻는 자리에는 '모델이 양을 내놓지 않는다' 고 적는다.
 - Parrot 의 공개 USPTO 설정은 온도를 예측하지 않는다. 없는 온도를 지어내지 않는다.
 - 수율은 두 칸을 같이 적는다. `raw_model_output_percent` 와 `applicable_as_yield_prediction`.
   **둘째 칸이 false 면 첫째 칸을 수율로 인용하지 않는다.** 그 단계는 '적용 범위 밖'으로 적는다.

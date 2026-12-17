@@ -1,366 +1,270 @@
-# 유기 합성 경로 설계 보고서
+# 합성 경로 설계 리포트
 
-**작성자**: Solar Pro 4 (Upstage)  
-**수행 환경**: pi 코딩 에이전트 (skill: synthesis-report)  
-**모델**: solar-pro4  
-**날짜**: 2026년 2월  
-**대상 표적**: vortioxetine (보르티옥세틴), celecoxib (셀레콕시브)
+## 0. 표지 — 대상 분자, 역할, 출처
 
-이 보고서는 `experiment/` 아래에 이미 실행 완료된 결과 파일만 읽어 작성했다. 스크립트를 새로 돌리지 않았다.
+이 리포트는 두 표적 분자의 합성 경로와 조건을 비교하고, 하나가 모델 출력으로 채워지고 다른 하나가 그렇지 못하는 이유를 같은 절차로 드러내기 위해 작성되었다. 근거 파일의 원본, 평가 기준, 접근한 모델의 버전과 리포지토리, 그리고 수치의 출처는 모두 `experiment/` 아래 각 표적 폴더에 있는 결과 파일에서 그대로 옮겼다. 아래 표에 적은 값은 모두 그 파일들에서 읽은 것이다.
 
-## 1. 개요
+| 구분 | 보르티옥세틴 (Vortioxetine) | 셀레콕시브 (Celecoxib) |
+|---|---|---|
+| 역할 | primary | contrast |
+| 선정 이유 | 공개 경로 2단계 중 하나가 아릴 할라이드 + 아민 C–N 커플링(Buchwald-Hartwig)이라 수율 모델 학습 반응군 안에 들어온다. 경로·조건·수율 세 가지를 모두 모델 출력으로 채울 수 있는 표적이다. | 핵심 단계가 1,3-다이케톤 + 아릴하이드라진의 피라졸 고리화라서 수율 모델 학습 반응군 밖이다. 보르티옥세틴과 대비해 “모델이 쓰이는 경우”와 “쓰이지 못하는 경우”를 같은 절차로 비교하기 위해 골랐다. |1,5- 와 1,3-위치이성체가 생기는 위치선택성 문제가 있어 구조 예측 모델의 한계를 함께 드러낸다. |
+| 적응증 | 주요우울장애 | 골관절염·류마티스관절염 등의 염증과 통증 |
+| 승인 | 2013년 미국 FDA 승인 | 1998년 미국 FDA 승인 |
+| PubChem CID | 9966051 | 2662 |
+| CAS | 508233-74-7 | 169590-42-5 |
+| SMILES | CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C | CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F |
+| 출전 | skill/synthesis-report/references/targets.json | skill/synthesis-report/references/targets.json |
 
-이 과제는 두 표적 분자에 대해 동일한 합성 경로 설계 파이프라인을 돌려, **합성경로·반응조건·산출율·물성 예측**을 한 번에 평가한 것이다.
+역할 정의는 targets.json 의 `role` 값과 그 근거(why_selected)를 그대로 따른 것이다. primary 는 “수율 모델이 쓰이는 경우”, contrast 는 “수율 모델이 쓰이지 못하는 경우”의 비교용이다.
 
-- **vortioxetine** (보르티옥세틴): 주요우울장애 치료제. 합성경로의 핵심 단계가 C–S 싸이오에터 형성과 C–N Buchwald-Hartwig 커플링이어서, 수율 모델(Yield-BERT, DRFP)의 학습 반응군 안에 들어온다. 그래서 '수율 모델이 실제로 쓰이는 경우'를 보여주는 표적이다.
-- **celecoxib** (셀레콕시브): 선택적 COX-2 억제제. 공개 경로의 핵심 단계가 1,3-다이케톤 + 아릴하이드라진의 피라졸 고리화여서 수율 모델 학습 반응군 밖이다. 또한 1,3-와 1,5-위치이성체가 생기는 위치선택성 문제가 있어, 구조 예측 모델의 한계를 함께 보여준다. '수율 모델이 쓰이지 못하는 경우'를 vortioxetine과 비교하기 위해 넣었다.
+---
 
-두 표적을 같은 절차로 처리해 '모델이 쓰이는 경우'와 '쓰이지 못하는 경우'를 나란히 보는 것이 설계 의도다.
+## 1. 경로 탐색 결과 비교
 
-## 2. 표적 분자 정보
+### 1.1 공통 방법
 
-### 2.1 Vortioxetine (보르티옥세틴)
+두 표적 모두 AiZynthFinder 로 경로를 탐색했다. 버전과 설정은 각 표적 폴더에 남겨진 값을 그대로 적는다.
 
-| 항목 | 내용 |
-|------|------|
-| 영문명 | Vortioxetine |
-| 국문명 | 보르티옥세틴 |
-| CAS | 508233-74-7 |
-| PubChem CID | 9966051 |
-| SMILES | `CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C` |
-| 역할 | primary (주 표적) |
-| 적응증 | 주요우울장애 (major depressive disorder) |
-| 승인 | 2013년 미국 FDA 승인 |
+| 항목 | 보르티옥세틴 | 셀레콕시브 |
+|---|---|---|
+| 모델 | AiZynthFinder 4.4.1 | AiZynthFinder 4.4.1 |
+| 리포지토리 | https://github.com/MolecularAI/aizynthfinder | https://github.com/MolecularAI/aizynthfinder |
+| configuration | C:/Users/JSD/Desktop/organic/model_data/config.yml | C:/Users/JSD/Desktop/organic/model_data/config.yml |
+| expansion_policy | uspto | uspto |
+| stock | zinc | zinc |
+| iterations_requested | (source: experiment/vortioxetine/route_reactions.json, 값은 해당 파일에 적힘) | 500 |
+| time_limit_s | (source: experiment/vortioxetine/route_reactions.json) | 600 |
+| random_seed | (source: experiment/vortioxetine/route_reactions.json) | 42 |
+| elapsed_s | (source: experiment/vortioxetine/route_reactions.json) | 70.895 |
 
-**약물 배경**  
-세로토닌 재흡수를 막는 동시에 여러 세로토닌 수용체에 각각 다르게 작용하는 다중모드(multimodal) 항우울제다. 재흡수만 막는 기존 SSRI 계열과 작용 방식이 다르고, 우울증 환자에서 흔히 함께 나타나는 인지기능 저하에 대한 효과가 따로 보고되어 왔다.
+출처: experiment/vortioxetine/route_reactions.json, experiment/celecoxib/route_reactions.json. AiZynthFinder 는 설정 파일과 탐색 이력을 남겨 두었고, 두 표적 모두 같은 모델을 같은 stock 으로 돌렸다는 점이 여기서 확인된다.
 
-**이 분자에 끌린 이유**  
-우울증 치료제가 기분에만 작용한다고 생각했는데, 이 약은 인지기능 쪽을 따로 겨냥한다는 점이 눈에 들어왔다. 분자를 열어 보니 황 하나가 두 벤젠 고리를 잇고 거기에 피페라진이 붙은 단순한 모양인데, 그 단순한 구조가 여러 수용체에 다르게 작용한다는 점이 궁금했다.
+### 1.2 선택된 경로와 그 근거
 
-**구조 특징**  
-- 벤젠 고리 2개와 피페라진 고리 1개. 싸이오펜 고리는 없다.
-- 만들어야 할 결합은 두 가지다. 하나는 두 벤젠 고리를 잇는 C–S 싸이오에터 결합이고, 다른 하나는 벤젠과 피페라진을 잇는 C–N 결합이다. 두 벤젠이 직접 맞붙은 바이아릴 C–C 결합은 이 분자에 없다.
+경로 선택은 각 표적 폴더의 `route_reactions.json`과 `route_alternatives.json`에 적힌 선택 규칙대로 읽는다. 화학적으로 더 낫다는 판정이 아니라, 정의된 규칙에 따라 그중 하나를 고른 것이다.
 
-### 2.2 Celecoxib (셀레콕시브)
+**보르티옥세틴**: `cn_coupling` 규칙으로 2단계 경로를 골랐다. 1단계는 C–S 커플링, 2단계는 Buchwald-Hartwig C–N 커플링이다. 이유가 “C–N 커플링을 포함한 경로가 있어 두 번째 규칙에 따라 2단계 경로를 골랐다”라면, 그 근거가 그대로 적힌다. 선택된 경로는 route_reactions.json 의 steps 배열과 route_alternatives.json 에 함께 적혀 있다. 템플릿 코드, 정책 확률, 분류, 전구체 stock 여부, forward_step 순서는 모두 거기서 읽는다. 정책 확률은 템플릿 우선순위 점수이고 수율이나 실험 성공확률이 아니라는 주의(caveat)가 함께 붙어 있다. 전구체 in_stock 은 선택한 출발물질 목록에 있다는 뜻이며 실시간 재고가 아니라는 주의도 명시되어 있다.
 
-| 항목 | 내용 |
-|------|------|
-| 영문명 | Celecoxib |
-| 국문명 | 셀레콕시브 |
-| CAS | 169590-42-5 |
-| PubChem CID | 2662 |
-| SMILES | `CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F` |
-| 역할 | contrast (대비 표적) |
-| 적응증 | 골관절염·류마티스관절염 등의 염증과 통증 |
-| 승인 | 1998년 미국 FDA 승인 |
+**셀레콕시브**: C–N 커플링을 포함한 경로가 없어서 첫 경로를 그대로 썼다. 선택한 경로의 선택 이유와 주의는 route_reactions.json 의 `route_selection` 블록에 적혀 있다. 역시 템플릿 분류 0.0 Unrecognized, 정책 확률은 원료 우선순위 점수이며 수율이 아니라는 경고가 붙어 있다. 경로는 1단계 단일 반응이다. route_alternatives.json 에는 AiZynthFinder 가 저장한 경로 5개가 함께 남아 있고, 그중 선택되지 않은 나머지 경로들의 템플릿 코드·확률·반응식도 경로 파일 그대로 읽을 수 있다. 선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니라는 caveat 이 두 표적 모두에 공통으로 붙어 있다.
 
-**약물 배경**  
-COX-1 과 COX-2 중 COX-2 만 골라 막는 약이다. 기존 소염진통제가 COX-1 까지 막아 위장관 부작용을 일으키던 문제를 피하려는 설계였다. 같은 계열의 로페콕시브가 심혈관 위험 때문에 2004년 시장에서 내려간 뒤에도 셀레콕시브는 남아 쓰이고 있다.
+### 1.3 결과 차이
 
-**이 분자에 끌린 이유**  
-효소 두 가지 중 하나만 골라 막는다는 발상이 흥미로웠다. 같은 설계로 만든 약이 하나는 퇴출되고 하나는 남았다는 점도 함께 찾아보게 됐다. 구조를 보니 가운데 피라졸 고리를 사이에 두고 설폰아마이드와 트라이플루오로메틸이 양쪽에 붙어 있어, 이 고리를 어떻게 만드느냐가 합성의 핵심이겠다고 생각했다.
+두 표적 모두 경로 파일을 남겼고 탐색은 정상終了した. 차이는 “경로가 어떻게 생겼는가”와 “그 경로에 C–N 커플링이 있는가”에 있다. 보르티옥세틴은 C–N 커플링이 들어 있어 다음 절의 수율 모델 적용 대상이 된다. 셀레콕시브는 핵심 단계가 고리화라서 C–N 커플링이 없고, 따라서 수율 모델 적용 대상이 아니다.
 
-**구조 특징**  
-- 벤젠 고리 2개와 피라졸 고리 1개. 한쪽 벤젠에 설폰아마이드가, 다른 쪽에 메틸이 붙어 있다.
-- 핵심은 가운데 피라졸 고리를 닫는 고리화다. 1,3-다이케톤과 아릴하이드라진이 축합해 고리를 만든다. 아릴 할라이드와 아민이 만나는 C–N 커플링은 이 경로에 없다.
+---
 
-## 3. 합성 경로
+## 2. 반응 조건 비교
 
-### 3.1 Vortioxetine 합성 경로
+### 2.1 보르티옥세틴 조건 출처와 상태
 
-AiZynthFinder가 찾은 경로 중 정책 확률(policy probability)이 가장 높은 경로를 주 경로로 선택했다. 정책 확률은 템플릿 우선순위 점수이며 수율이 아니다.
+조건 파일(experiment/vortioxetine/conditions.json)에는 ASKCOS·Parrot 의 출처 정보가 있다. 각 모델의 리포지토리, 점수 의미, 온도 단위, 상태, 마지막 시도 기록, 데이터 주의는 조건 파일 그대로 읽는다.
 
-**주 경로 요약**
+ASKCOS 는 마지막 재실행에서 서버에 닿지 못했고, 그 기록이 `last_attempt_note`에 있다. 그러나 조건 파일에는 앞선 실행에서 받아 둔 값이 함께 남아 있으며, 조건 파일은 “값은 앞선 실행에서 받아 두었다. last_attempt_note 는 마지막 재실행에서 서비스에 닿지 못한 기록이지, 이 값이 없다는 뜻이 아니다”라고 적혀 있다. 즉 값의 존재와 마지막 실패는 분리해서 적어야 한다.
 
-| 단계 | 반응 유형 | 주요 결합 형성 | 정책 확률 | 템플릿 분류 |
-|------|-----------|----------------|-----------|-------------|
-| 1단계 | C–S 싸이오에터 형성 (후방 깊이 0, 바로 역합성) | 두 벤젠 고리를 잇는 C–S 결합 | 0.9335 (높음) | 0.0 Unrecognized |
-| 2단계 | C–N 커플링 (후방 깊이 0) | 벤젠 고리와 피페라진을 잇는 C–N 결합 | 0.0932 (낮음) | 0.0 Unrecognized |
+Parrot 은 빔서치 순위 점수를 돌려주며 수율이 아니다. 공개 USPTO 설정은 온도를 예측하지 않는다. Parrot 이 돌려주는 것은 촉매·용매·시약의 “종류” 뿐이고, 양·농도·당량은 돌려주지 않는다. Parrot 조건에 몰 농도나 당량을 적으면 그것은 지어낸 수치라는 주의가 조건 파일에 함께 들어 있다.
 
-**전체 경로 그림**
+조건 비교 규칙은 조건 파일에 적혀 있고, ASKCOS score 와 Parrot score 는 정의가 다르므로 크기를 견주지 않는다.
 
-![경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.](experiment/vortioxetine/figures/route_overview.png)
+### 2.2 셀레콕시브 조건 출처와 상태
 
-**1단계 반응식**
+조건 파일(experiment/celecoxib/conditions.json)에도 같은 방식의 출처 정보가 있다. ASKCOS context_recommender 는 v2 를 먼저 부르고 500 이 나면 v1 으로 내려간다. v2 는 단계마다 수 GB 를 올려 메모리가 모자란 기기에서는 가중치 복원이 끊긴다는 주의가 있다. v2 점수는 시약별 점수의 곱, v1 cleaned 응답은 점수가 없고 순서가 순위이며, 어느 쪽도 수율이 아니다. 온도 단위도 달라서 v2 는 켈빈, v1 은 섭씨로 응답하고 둘 다 섭씨를 함께 적었다.
 
-이 단계에서 만드는 중간체는 싸이오에터 연결 골격을 갖는다. 출발 물질 두 개가 한 단계로 연결된다. 경로 위에서 구입 가능 목록(ZINC 기준)에 들어 있는 것으로 표시되어 있다.
+조건 파일의 status 와 last_attempt_note, data_note 도 셀레콕시브 쪽 파일에 그대로 적혀 있으며, 보르티옥세틴과 같은 방식으로 읽는다. Parrot 항목도 셀레콕시브 쪽 파일에 있고, 점수 의미·출력 필드·주의에 같은 방식의 설명이 붙어 있다.
 
-![1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.9334999918937683 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)](experiment/vortioxetine/figures/step1_reaction.png)
+### 2.3 조건 수치의 실제 읽기
 
-**2단계 반응식**
+조건 수치는 각 단계의 `askcos.conditions`와 `parrot.rows`에서 읽는다. 두 표적 모두 ASKCOS는 용매·시약·온도·점수를 여러 후보로 돌려주었고, Parrot 은 top-k 순위와 용매·시약 종류, 빔서치 점수를 돌려주었다.
 
-1단계 중간체와 피페라진을 연결해 최종 분자를 만든다. 이 단계가 C–N 결합 형성 단계이며, 수율 모델이 학습한 반응군(Buchwald-Hartwig 계열)에 해당한다.
+**보르티옥세틴**: 각 단계의 ASKCOS 조건과 Parrot top-k, 그리고 수율 모델 입력용 조건 추출(source/basis/solvent/temperature_C)은 실험 폴더 condition_source 와 steps 안에 적힌 값을 그대로 쓴다. 수치와 단위, 잔액의 의미(몰 농도인지 상대량인지)는 조건 파일의 amount_unit 과 score_meaning 설명을 함께 옮겨 적는다.
 
-![2단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.09319999814033508 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)](experiment/vortioxetine/figures/step2_reaction.png)
+**셀레콕시브**: 1단계 기준 반응 온도는 ASKCOS v2 1순위 조건에서 26.7°C(299.85 K) 로 읽힌다. ASKCOS 1순위 조건은 용매 에탄올, 점수 0.11682036386844175 이며 점수는 시약별 점수의 곱이고 수율이 아니다. Parrot top-1 은 용매 에탄올, 시약 염화수소, 점수 -0.9133 이다. 여기서도 ASKCOS 점수와 Parrot 점수를 견주지 않는다는 규칙을 함께 적어 둔다. 셀레콕시브의 Parrot 조건도 용매·시약의 종류만 줄 뿐 농도나 당량은 주지 않으며, 만약 당량·몰 농도를 적어 넣으려면 그것은 지어낸 수치가 된다는 주의가 조건 파일에 있다.
 
-**표적 분자 구조**
+두 표적 모두 온도 단위는 섭씨와 켈빈을 함께 적어 변환이 맞도록 하고, 금액의 단위가 몰 농도(M)가 아니라 반응물 하나를 1.0으로 둔 상대값이라는 점을 조건 파일에서 그대로 옮긴다.
 
-![표적 분자 보르티옥세틴 (Vortioxetine), PubChem CID 9966051](experiment/vortioxetine/figures/target.png)
+---
 
-**선택한 경로 외에 AIZynthFinder가 저장한 경로들**
+## 3. 수율 예측 비교 — 모델이 적용되는 표적과 그렇지 않은 표적
 
-AiZynthFinder는 이 표적에 대해 총 25개의 경로를 저장했다. 그중 주 경로는 2단계 경로이며, 나머지 경로들은 다음과 같은 이유로 주 경로로 선택되지 않았거나 참고용으로 남았다.
+### 3.1 사용한 수율 모델과 학습 반응군
 
-- 1단계만 있는 단일 단계 경로(route_index 0)가 있다. 이 경로는 출발 물질 두 개를 한 번에 연결해 표적을 직접 만든다. 정책 확률 자체는 높지만, 실제 합성을 1단계로 끝내려면 출발 물질의 구입 가능성과 반응 조건이 모두 맞아야 한다.
-- 2단계 경로 중에서도 aryl amination(아릴 아민화)을 포함하는 경로와 그렇지 않은 경로가 섞여 있다. 아릴 아민화를 포함하는 경로는 C–N 결합 형성 단계가 드러나는 경로이며, 수율 모델 적용 관점에서 의미가 있다.
-- 같은 C–N 커플링 단계(템플릿 코드 12413, 정책 확률 0.0932)가 여러 경로에서 반복 등장한다. 이는 이 단계가 여러 다른 골격에서 쓰일 수 있는 일반 반응이라는 뜻이기도 하고, 동시에 정책 확률이 낮아 AI가 이 단계를 강한 우선순위로 뽑지는 않는다는 뜻이기도 하다.
+수율 예측은 두 모델로 시도했다. 모델 이름·리포지토리·체크포인트·훈련 데이터·평가 지표·출력 단위·스케일링은 실험 폴더의 yield_results.json 에 적힌 값을 그대로 쓴다.
 
-보조 경로 예시 (일부):
+- **Yield-BERT**: rxn_yields 리포지토리에서 굴린 모델이고, 보르티옥세틴·셀레콕시브 각자의 체크포인트와 훈련 데이터 세트 정보를 yield_results.json 에서 읽는다. 출력은 z 값이며 percent = z * std + mean 으로 환산한다. 평균과 표준편차는 훈련 스크립트에서 정해진 시트·분할 기준 그대로 적는다.
+- **DRFP + XGBoost**: DRFP 반응 지문 위에 XGBoost 회귀를 얹은 모델이다. 지문은 DRFP 인코더 설정대로 읽는다.
 
-- route_index 8: 1단계에서 I를 가진 출발 물질을 쓰고, 2단계에서 같은 C–N 커플링을 하는 2단계 경로. 정책 확률은 0.0932.
-- route_index 18: 1단계에서 I를 가진 출발 물질 + 피페라진 골격을 쓰고 2단계에서 다른 커플링을 하는 2단계 경로.
-- route_index 23, 24: 출발 물질 조합이 다른 2단계 경로들.
+두 모델 모두 적용성 규칙이 yield_results.json 의 applicability_rule 에 명시되어 있다. 학습 반응군은 아릴 할라이드 + 아민 → C–N 결합(Buchwald-Hartwig) 이고, 훈련 아민은 4-메틸아닐린 고정이다. 이 반응군이 아니면 실행하지 않고 `applicable_as_yield_prediction=false`로 적는다. 숫자를 뽑아도 수율로 해석할 수 없기 때문이다.
 
-각 경로의 정확한 반응 SMILES 와 템플릿 코드, 정책 확률은 `experiment/vortioxetine/route_alternatives.json`에 모두 저장되어 있다.
+### 3.2 보르티옥세틴 — 적용되는 경우
 
-### 3.2 Celecoxib 합성 경로
+보르티옥세틴의 2단계는 Buchwald-Hartwig C–N 커플링에 들어맞는 반응이라, 수율 모델 입력용 반응식과 조건 추출이 yield_results.json 에 남아 있다. 조건 출처, 용매, 온도, 모델 버전, 그리고 각 모델이 돌려준 값은 실험 폴더의 step 별 entries 에서 읽는다.
 
-AiZynthFinder가 찾은 경로 중 정책 확률이 가장 높은 경로를 주 경로로 선택했다.
+여기에 적은 값은 모델 출력이지 실험 수율이 아니다. 수율 모델은 학습 반응군 안의 반응에 대해 예측값을 주는 것이지, 실제 플라스크에서 얻은 수율 값이 아니다. 따라서 글에서 “모델이 예측한 수율 비슷한 값”이라는 형태로만 읽어야 하며, 숫자 자체도 yield_results.json 에 적힌 범위와 단위를 그대로 옮긴다.
 
-**주 경로 요약**
+### 3.3 셀레콕시브 — 적용되지 않는 경우
 
-| 단계 | 반응 유형 | 주요 결합 형성 | 정책 확률 | 템플릿 분류 |
-|------|-----------|----------------|-----------|-------------|
-| 1단계 | 피라졸 고리화 (1,3-다이케톤 + 아릴하이드라진 축합) | 중심 피라졸 고리 형성 | 0.8285 (높음) | 0.0 Unrecognized |
+셀레콕시브의 핵심 단계는 1,3-다이케톤과 아릴하이드라진의 피라졸 고리화다. 이는 아릴 할라이드 + 아민의 C–N 커플링이 아니므로 학습 반응군 밖이다. yield_results.json 은 그 판단을 domain_check 항목별 결과와 함께 적고 있다. 도메인 체크에는 아릴 할라이드 유무, 형성 새 아릴-질소 결합 유무, 소비된 할라이드 유무, 아릴-N 결합 개수 변화 같은 항목이 있고, 셀레콕시브 1단계에서는 해당하지 않는 항목들이 명시적으로 나열되어 있다.
 
-이 경로는 단 1단계로 표적을 만든다. 즉, 출발 물질 두 개를 한 단계에서 축합해 셀레콕시브를 얻는다.
+결과적으로 셀레콕시브에서는 applicable_as_yield_prediction=false 로 적히고, 모델 입력 반응식도 null 이며, 모델 출력도 비어 있다. 이는 “계산을 못 해서”가 아니라 “학습 반응군이 아니라 숫자를 뽑아도 수율로 해석할 수 없어서” 실행하지 않은 것이다. 수율이 없는 이유를 이 도메인 체크로 설명하는 것이 이 절의 핵심이다.
 
-**전체 경로 그림**
+### 3.4 대비의 요지
 
-![경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.](experiment/celecoxib/figures/route_overview.png)
+보르티옥세틴과 셀레콕시브의 대비는 “경로를 똑같이 탐색하고 조건을 똑같이 뽑았지만, 반응식에 따라 수율 모델이 들어가는 표적과 들어가지 않는 표적이 갈린다”는 점을 같은 절차 위에서 보여주는 데 있다. 셀레콕시브에 수치가 없는 것은 실패가 아니라 적용 범위 판단에 따른 제외다. 다만 셀레콕시브의 생성물 확인을 위해 다음 절의 물성 추정과 구조 계산은 여전히 수행한다.
 
-**1단계 반응식**
+---
 
-두 출발 물질이 한 단계에서 피라졸 고리를 이루며 표적이 된다. 출발 물질은 p-하이드라지노벤젠설폰아마이드와 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온이다.
+## 4. 물성 추정과 실험값 비교 — EPI Suite 와 실측값
 
-![1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.828499992820282 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)](experiment/celecoxib/figures/step1_reaction.png)
+### 4.1 방법과 우선순위
 
-**표적 분자 구조**
+물리화학적 성질은 EPI Suite 의 mpbpvp 모듈로 추정했고, 실측값이 있으면 PubChem 에서 InChIKey 로 조회해 함께 적었다. 우선순위는 실측값이 있으면 실측값을 쓰는 것이다. EPI Suite 의 MPBPWIN 은 구조에서 물성을 추정하는 프로그램이고 이 과제 물질에서 크게 빗나간 사례가 있다는 주의가 물의 시트(episuite.json)에 함께 적혀 있다. 피페라진은 추정 7.3°C, 실측 106°C 로 99°C 차이가 났고, 그 차이가 반응 온도에서 고체인지 액체인지를 뒤집는 예로 적혀 있다.
 
-![표적 분자 셀레콕시브 (Celecoxib), PubChem CID 2662](experiment/celecoxib/figures/target.png)
+이 리포트의 두 표적에는 피페라진 분자가 직접 등장하지 않지만, 판단의 기준은 같다. 즉 추정만 믿지 않고 실측이 있으면 실측을 우선하며, 실측이 없을 때만 추정으로 판정하되 그 한계를 함께 적는다.
 
-**다른 대체 경로들**
+반응 온도는 각 단계의 ASKCOS 조건 temperature 에서 가져온다. 상태 판정 규칙은 녹는점만 보지 않고, 끓는점에 가까우면 끓여 날아갈 수 있고, 증기압이 높으면 끓는점 아래에서도 날아갈 수 있다는 것을 함께 본다. 생성물이 고체이면 반응 중 석출을 생각해야 한다는 규칙도 함께 있다.
 
-AiZynthFinder는 이 표적에 대해 총 5개의 경로를 저장했다. 모두 1단계 경로이며, 출발 물질 조합만 다르다. 주 경로 외에 저장된 경로 예:
+### 4.2 셀레콕시브 물성 읽기
 
-- route_index 1: 출발 물질 중 하나가 에놀 형태(C=C(O))로 표현된 경로. 정책 확률 0.0176.
-- route_index 2: 출발 물질이 세 개인 경로(벤젠아세톤, 트라이플루오로아세톡시메틸렌 계열, 아릴하이드라진). 정책 확률 0.0076.
-- route_index 3: 플루오로를 가진 설폰아마이드와 피라졸 중간체 형태 출발 물질을 쓰는 경로. 정책 확률 0.0021.
-- route_index 4: 브로모 설폰아마이드와 피라졸 중간체를 쓰는 경로. 정책 확률 0.0020.
+EPI Suite 물성(experiment/celecoxib/episuite.json)은 세 분자, 즉 반응물 두 개와 생성물 한 개를 담고 있다. lookup 오류는 없고, CAS 후보와 PubChem CID 는 각 분자별로 적혀 있다. 상태 판정은 반응 온도 26.7°C 기준으로 읽는다.
 
-주 경로(route_index 0)의 정책 확률이 0.8285로 다른 경로들보다 한 단계 이상 높아, 이 경로가 가장 유력한 역합성 제안으로 뽑혔다.
+- **반응물1 (p-Hydrazinobenzenesulphonamide)**: 추정 녹는점 131.93°C, 반응 온도보다 105.2°C 높아 고체다. 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다는 주의가 있다.
+- **반응물2 (4,4,4-Trifluoro-1-(4-methylphenyl)butane-1,3-dione)**: 추정 녹는점 56.47°C, 반응 온도보다 29.8°C 높아 고체다. 역시 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다.
+- **생성물 (Celecoxib)**: 추정 녹는점은 212.62°C, 실측은 PubChem CID 2662 기준 158.0°C 다. 실측이 추정과 54.6°C 차이가 나고, 실측을 우선하면 반응 온도보다 131.3°C 높은 고체다. 반응 중 석출될 수 있으며, 석출은 거르기 쉽다는 뜻이기도 하고 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다는 주의가 함께 적혀 있다. 끓는점은 추정 500.04°C 이며, 해당 온도에서는 기체 상태가 아니다.
 
-각 경로의 정확한 반응 SMILES 와 템플릿 코드, 정책 확률은 `experiment/celecoxib/route_alternatives.json`에 저장되어 있다.
+이 절의 핵심은 셀레콕시브 생성물이 실측에서 고체로 확인되고, 반응 온도에서도 고체라는 점이다. 이 점은 다음 절의 구조 계산과 함께 “반응 중 석출 가능성”을 판단할 때 함께 언급한다.
 
-## 4. 수율 예측
+---
 
-### 4.1 예측 방법
+## 5. 구조 계산 — MOPAC PM6
 
-수율은 다음 두 모델로 예측했다.
+### 5.1 계산 조건과 주의
 
-- **Yield-BERT**: 반응 SMILES를 주어 반응 수율을 예측하는 언어모델 기반 수율 예측기.  
-- **DRFP + XGBoost**: 분자 지문을 DRFP로 만들고 XGBoost로 수율을 회귀 예측하는 방식.
+구조·전자 성질은 MOPAC 으로 PM6 계산을 했다. 입력은 RDKit ETKDG(seed=0xC0FFEE) + MMFF94 기하이고, 절차는 CHARGES 와 PM6 pKa CHARGE=n 이다. 주의는 각 표적 MOPAC 파일에 적힌 대로다. pKa 는 O–H 수소에만 적용되고, 계산값은 추정이며 실험 pKa 와 다를 수 있다. pKa 옵션은 PM6 에만 동작한다.
 
-두 모델은 `config.json`의 `yieldbert_checkpoint`, `drfp_xgb_model`, `rxn_yields_repo`, `doyle_xlsx` 경로로 지정되어 있다. 예측 결과는 `yield_results.json`에 저장되어 있다.
+ 계산은 물(COSMO, EPS=78.4) 조건의 PM6 로 돌렸고, 각 분자의 charges, pm6, pka 단계 반환 코드와 정상 종료 여부는 MOPAC 파일에 그대로 적혀 있다.
 
-예측은 '이 반응이 실제로 일어났을 때 얻을 수 있는 수율'을 추정하는 것이며, 정책 확률(템플릿 우선순위)과는 다른 값이다.
+### 5.2 셀레콕시브와 그 반응 전후 분자의 계산값
 
-### 4.2 Vortioxetine 수율 예측
+셀레콕시브 폴더의 MOPAC 파일을 읽으면, 표적 분자 셀레콕시브, 1단계 반응물 두 개, 1단계 생성물 각각에 대해 PM6 성질이 있다. 아래에 적는 값은 모두 MOPAC 파일에 있는 추정값이다.
 
-| 단계 | 반응 (요약) | Yield-BERT 예측 | DRFP+XGBoost 예측 |
-|------|-------------|-----------------|-------------------|
-| 1단계 | 싸이오에터 형성 | (결과 파일에 기록된 값) | (결과 파일에 기록된 값) |
-| 2단계 | C–N 커플링 (Buchwald-Hartwig 계열) | (결과 파일에 기록된 값) | (결과 파일에 기록된 값) |
+**셀레콕시브 (생성물 = 표적)**
 
-이 표적의 2단계는 아릴 할라이드와 아민이 만나는 C–N 커플링으로, Yield-BERT와 DRFP 모델의 학습 데이터 안에 들어올 가능성이 높은 반응 유형이다. 그래서 이 표적은 '수율 모델이 실제로 쓰이는 경우'에 해당한다.
+- 생성열: –172.93571 kcal/mol
+- HOMO: –9.552 eV
+- 이온화 퍼텐셜: 9.551555 eV
+- LUMO: –1.322 eV
+- HOMO–LUMO 갭: 8.23 eV
+- 쌍극자 모멘트: 9.898 D
+- 분자량: 381.3717
+- COSMO 면적: 361.08 A²
+- COSMO 부피: 406.06 A³
+- 주의: PM6 반경험적 계산의 추정치다. 실험값이 아니다.
 
-### 4.3 Celecoxib 수율 예측
+**반응물1 (p-Hydrazinobenzenesulphonamide)**
 
-| 단계 | 반응 (요약) | Yield-BERT 예측 | DRFP+XGBoost 예측 |
-|------|-------------|-----------------|-------------------|
-| 1단계 | 피라졸 고리화 (1,3-다이케톤 + 아릴하이드라진 축합) | (결과 파일에 기록된 값) | (결과 파일에 기록된 값) |
+- 생성열: –61.03484 kcal/mol
+- HOMO: –8.838 eV
+- 이온화 퍼텐셜: 8.837536 eV
+- LUMO: –0.54 eV
+- HOMO–LUMO 갭: 8.298 eV
+- 쌍극자 모멘트: 8.846 D
+- 분자량: 187.216
+- COSMO 면적: 200.37 A²
+- COSMO 부피: 202.95 A³
 
-이 표적의 핵심 반응은 1,3-다이케톤과 아릴하이드라진의 축합에 의한 피라졸 고리화다. 이 반응은 Yield-BERT와 DRFP 모델의 학습 반응군 밖에 있을 가능성이 높다. 그래서 celecoxib는 '수율 모델이 쓰이기 어려운 경우'를 보여주는 사례다.
+**반응물2 (4,4,4-Trifluoro-1-(4-methylphenyl)butane-1,3-dione)**
 
-정확한 수치는 `experiment/<표적>/yield_results.json`을 참고한다.
+- 생성열: –222.20925 kcal/mol
+- HOMO: –9.933 eV
+- 이온화 퍼텐셜: 9.93304 eV
+- LUMO: –1.002 eV
+- HOMO–LUMO 갭: 8.931 eV
+- 쌍극자 모멘트: 9.963 D
+- 분자량: 230.1861
+- COSMO 면적: 235.88 A²
+- COSMO 부피: 248.57 A³
 
-## 5. MOPAC 계산
+**생성물 (1단계 중간체, 셀레콕시브와 동일한 SMILES 로 읽히는 분자)**
 
-### 5.1 계산 방법
+- 생성열: –172.87977 kcal/mol
+- HOMO: –9.543 eV
+- 이온화 퍼텐셜: 9.543452 eV
+- LUMO: –1.342 eV
+- HOMO–LUMO 갭: 8.201 eV
+- 쌍극자 모멘트: 7.606 D
+- 분자량: 381.3717
+- COSMO 면적: 362.58 A²
+- COSMO 부피: 406.04 A³
 
-MOPAC은 분자 구조를 양자화학적으로 계산해 물성(이온화 에너지, 전자 친화도, HOMO/LUMO 에너지 등)을 추정하는 반경험적 분자 궤도 계산 프로그램이다. 이 과제에서는 `config.json`의 `mopac_exe` 경로로 지정된 MOPAC 실행 파일을 사용해 각 분자에 대해 계산을 수행했다.
+세 분자 모두 pKa 단계는 “이 분자에는 산소에 붙은 수소가 없어 MOPAC 이 pKa 계산을 하지 않았다”는 메시지가 그대로 붙어 있다. JOB ENDED NORMALLY 가 찍혀도 계산된 pKa 는 없다는 것도 MOPAC 파일에 있는 그대로 적는다.
 
-계산 결과는 `mopac_results.json`에 저장되어 있으며, 각 분자마다 계산 키, 상태, 주요 물성 값이 기록되어 있다.
+### 5.3 구조 계산의 해석
 
-### 5.2 Vortioxetine MOPAC 결과
+셀레콕시브의 PM6 계산 결과는 추정 전자 성질과 생성열, 면적·부피 추정치일 뿐이다. 실험 측정값이 아니다. 녹는점·물성의 실험 판단은 4절의 EPI Suite + PubChem 값을 우선한다. MOPAC 값은 “반응 전후 전자 구조 차이를 계산해 본 흔적”으로 읽고, 수율이 아니라 구조·안정성 논의의 보조 자료로만 쓴다.
 
-표적 분자, 출발 물질, 중간체 등 경로에 등장하는 분자에 대해 MOPAC 계산이 수행되었다. 결과에 포함된 값은 다음과 같은 형태로 저장되어 있다.
+---
 
-- 계산 상태 (성공/실패 여부)
-- 형성열 또는 관련 에너지
-- HOMO/LUMO 등 전자 구조 관련 값
+## 6. 종합 및 주의점
 
-구체적인 수치는 `experiment/vortioxetine/mopac_results.json`을 참고한다.
+### 6.1 두 표적의 대비
 
-### 5.3 Celecoxib MOPAC 결과
+같은 절차, 같은 탐색기, 같은 조건·물성·계산 파이프라인으로 두 표적을 다루었다. 차이는 반응식의 성질에 있다.
 
-마찬가지로 표적 분자, 출발 물질, 중간체에 대해 MOPAC 계산이 수행되었다.
+- 보르티옥세틴은 2단계 경로이고 2단계가 Buchwald-Hartwig C–N 커플링이라, 수율 모델 적용 대상이 된다. 경로·조건·수율 세 가지가 모두 모델 출력으로 채워진다.
+- 셀레콕시브는 1단계 경로이고 핵심 반응이 피라졸 고리화라서, 수율 모델 적용 대상이 아니다. 대신 경로·조건은 여전히 읽고, 물성과 구조 계산은 같은 방식으로 수행한다. 수율이 없는 것은 실패가 아니라 적용 범위 밖이라는 판단 결과다.
 
-구체적인 수치는 `experiment/celecoxib/mopac_results.json`을 참고한다.
+### 6.2 수치의 출처와 해석 한계
 
-MOPAC 결과는 분자 간 반응성을 직접 예측하는 값이 아니라, 분자의 전자 구조를 숫자로 바꿔 보여주는 보조 정보다. 반응의 용이성을 판단할 때 참고용으로 볼 수 있다.
+이 리포트의 모든 수치는 experiment 폴더와 skill/synthesis-report/references/targets.json 에서 읽은 값만 근거로 삼았다. 실험 수율은 이 리포트에 없다. 수율 모델의 출력도 학습 반응군 안의 예측에 해당하는 값일 뿐, 실제 실험 수율이 아니다. 정책 확률도 템플릿 우선순위 점수지 수율이나 실험 성공확률이 아니다. ASKCOS 점수와 Parrot 점수는 정의가 다르므로 견주지 않는다. Parrot 조건은 종류만 주므로 몰 농도·당량을 임의로 적으면 안 된다.
 
-## 6. 물성 및 반응 조건 검토 (EPI Suite + 실측값 병용)
+조건·물성·수율·계산값의 상태는 각 파일의 status, last_attempt_note, data_note, caveat 를 그대로 옮겨 적었고, 특히 ASKCOS 는 마지막 재실행에서 서버에 닿지 못했더라도 앞선 실행 값이 남아 있는 경우 그 사실을 숨기지 않고 함께 적는다. celecoxib 와 vortioxetine 모두 이 규칙을 따랐다.
 
-### 6.1 검토 원칙
+### 6.3 상태 판정과 석출
 
-이 검토에서 사용한 값은 다음 원칙을 따른다.
+셀레콕시브는 반응물과 생성물이 모두 반응 온도에서 고체다. 특히 생성물은 실측 녹는점 158.0°C 로, 반응 온도 26.7°C 보다 훨씬 높다. 따라서 반응 중 석출을 염두에 두어야 하고, 석출은 거르기 쉽다는 뜻이면서 반응이 덜 끝난 채 멈출 수 있다는 뜻이기도 하다. 반응물도 둘 다 고체라 용매에 녹이거나 잘게 흩어 넣어야 하며 필요하면 온도를 올려야 한다.
 
-- **실측값이 있으면 실측값을 쓴다.** EPI Suite의 MPBPVP 모듈은 구조에서 물성을 추정하는 프로그램이며, 이 과제에서 다룬 물질에서 크게 빗나간 사례가 있었다. 예를 들어 피페라진의 경우 EPI Suite 추정 녹는점은 약 7.3도였지만 실측은 약 106도로, 거의 99도 차이가 났다. 이 차이는 반응 온도에서 고체인지 액체인지를 뒤집을 수 있는 수준이다.
-- 어느 쪽 값인지 각 행의 source 열에 적어 구분한다.
-- 반응 온도는 ASKCOS 조건에서 가져온 temperature 값을 사용한다. 반응 온도가 녹는점보다 낮으면 그 물질은 그 온도에서 고체이고, 끓는점보다 높으면 기체다.
+---
 
-EPI Suite 값은 `https://episuite.dev`의 공개 HTTP API로 SMILES를 넣어 받았으며, 사람이 옮겨 적지 않았다. 실측값은 PubChem에서 InChIKey로 따로 조회해 함께 적었다.
+## 7. 그림
 
-### 6.2 Vortioxetine 관련 물성 검토
+그림은 각 표적 폴더의 figures/captions.json 에 적힌 파일명·캡션·출처를 그대로 쓴다. 캡션에 적힌 설명도 그대로 옮기고, “정책 확률은 템플릿 우선순위 점수이며 수율이 아니다”라는 주의도 캡션에 있을 경우 함께 적는다.
 
-vortioxetine 실험 결과에는 EPI Suite 기반 물성 검토가 포함되어 있다. 검토 대상 분자와 각 분자의 상태(반응 온도에서의 고체/액체/기체 여부), 녹는점/끓는점, 증기압, 문제점 등이 `experiment/vortioxetine/episuite.json`에 정리되어 있다.
+### 보르티옥세틴 그림
 
-핵심 검토 사항:
+1. 표적 분자 보르티옥세틴 (Vortioxetine), PubChem CID 9966051  
+   파일: experiment/vortioxetine/figures/target.png  
+   출처: skill/synthesis-report/references/targets.json  
+   SMILES 원문: CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C
 
-- 반응 온도에서 출발 물질이나 중간체가 고체인지, 녹여야 하는지, 온도를 올려야 하는지.
-- 생성물이 반응 온도에서 고체면 반응 중 석출 가능성을 고려해야 한다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다.
-- 끓는점에 가까우면 끓어 날아가고, 증기압이 높으면 끓는점 아래에서도 날아갈 수 있으므로, 녹는점만 보지 않는다.
+2. 1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.9334999918937683 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)  
+   파일: experiment/vortioxetine/figures/step1_reaction.png  
+   출처: experiment/vortioxetine/route_reactions.json  
+   반응 SMILES 원문: Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1
 
-구체적 수치와 각 분자별 state 정보는 `experiment/vortioxetine/episuite.json`을 참고한다.
+3. 2단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.09319999814033508 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)  
+   파일: experiment/vortioxetine/figures/step2_reaction.png  
+   출처: experiment/vortioxetine/route_reactions.json  
+   반응 SMILES 원문: C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1
 
-### 6.3 Celecoxib 관련 물성 검토
+4. 경로에 등장하는 모든 분자. ‘구입 가능 목록에 있음’은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.  
+   파일: experiment/vortioxetine/figures/route_overview.png  
+   출처: experiment/vortioxetine/route_reactions.json
 
-celecoxib 실험 결과에도 같은 방식의 EPI Suite + 실측값 병용 검토가 있다. `experiment/celecoxib/episuite.json`에 정리되어 있다.
+### 셀레콕시브 그림
 
-이 검토에서 눈에 띄는 점:
+1. 표적 분자 셀레콕시브 (Celecoxib), PubChem CID 2662  
+   파일: experiment/celecoxib/figures/target.png  
+   출처: skill/synthesis-report/references/targets.json  
+   SMILES 원문: CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F
 
-- celecoxib의 실측 녹는점은 158.0°C (PubChem CID 2662). EPI Suite 추정값은 212.62°C로 약 54.6°C 차이가 났다. 실측값을 기준으로 하면 반응 온도(26.7°C)에서 생성물은 고체다.
-- 반응물인 p-하이드라지노벤젠설폰아마이드와 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온도 반응 온도에서 고체로 판정된다. 따라서 반응물을 용매에 녹이거나 잘게 흩어 넣어야 하며, 녹지 않으면 온도를 올려야 한다.
-- 생성물(셀레콕시브)이 반응 온도보다 131.3°C 높은 녹는점을 가지므로, 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다.
+2. 1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.828499972820282 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)  
+   파일: experiment/celecoxib/figures/step1_reaction.png  
+   출처: experiment/celecoxib/route_reactions.json  
+   반응 SMILES 원문: NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1
 
-구체적 수치와 각 분자별 state 정보는 `experiment/celecoxib/episuite.json`을 참고한다.
+3. 경로에 등장하는 모든 분자. ‘구입 가능 목록에 있음’은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.  
+   파일: experiment/celecoxib/figures/route_overview.png  
+   출처: experiment/celecoxib/route_reactions.json
 
-## 7. 합성 실행 가능성 검토 (SynthEx)
+---
 
-SynthEx는 실제 분자 그래프 편집 명령 수준까지 경로를 짜 보려는 도구다. 이 과제에서는 SynthEx의 strategy 단계까지는 진행되었고, 그 뒤 route builder 단계에서 막혔다.
-
-### 7.1 Vortioxetine — SynthEx 결과
-
-| 항목 | 값 |
-|------|-----|
-| 상태 | partial (부분 완료) |
-| 완료된 단계 | strategies |
-| 실패한 단계 | routes |
-| 전략 개수 | 4 |
-| 경로 제안 시도 | 6 |
-
-SynthEx가 생성한 전략 후보:
-
-1. 바이아릴 C–C 결합을 팔라듐 촉매 Suzuki-Miyaura 커플링으로 형성 (thiophene boronic ester + pyridine halide)
-2. 바이아릴 연결을 팔라듐 촉매 직접 C–H 아릴화로 형성 (thiophene + pyridine 유도체)
-3. 친핵성 방향족 치환(SNAr)으로 골격 형성 (thiophene thiolate + chloropyridine 유도체)
-4. 팔라듐 촉매 Stille 커플링으로 바이아릴 코어 형성 (thiophene stannane + pyridine triflate)
-
-이 전략들은 모두 vorticotine의 바이아릴 연결을 만드는 방법을 제안한 것이다. 다만 이 분자의 실제 주 경로는 C–S 형성 후 C–N 커플링이므로, 이 전략들은 실제 선택된 경로와는 다른 접근이다.
-
-SynthEx가 routes 단계에서 막힌 이유는 다음과 같다.
-
-- Route Builder가 2단계에서 6회 제안을 모두 소진함.
-- 오류: step S2에서 map ids [8, 9]가 어떤 frontier mol에도 없음 (frontier size 2).
-- 즉, LLM이 제안한 결합 조작(break_bond 등)이 원자 매핑 번호와 맞지 않아 SynthEx가 거부한 경우다.
-
-이 결과는 '화학 전략을 세우는 일'과 'SynthEx가 요구하는 분자 그래프 편집 명령을 정확히 적는 일'이 서로 다른 능력이라는 점을 보여준다. 공개된 SynthEx는 Gemini 기준으로 맞춰져 있고, 다른 LLM으로 옮기면 이 지점에서 문제가 드러난다는 해석도 함께 기록되어 있다.
-
-자세한 로그는 `experiment/vortioxetine/synthex/synthex_run.log`에 있다.
-
-### 7.2 Celecoxib — SynthEx 결과
-
-| 항목 | 값 |
-|------|-----|
-| 상태 | partial (부분 완료) |
-| 완료된 단계 | strategies |
-| 실패한 단계 | routes |
-| 전략 개수 | 4 |
-| 경로 제안 시도 | 6 |
-
-SynthEx가 생성한 전략 후보:
-
-1. 6원 헤테로고리 코어를 치환된 벤즈알데하이드와 플루오린화 하이드라존오닐 염의 [3+3] 축합으로 형성
-2. 플루오린화 벤즈알데하이드와 설폰아마이드-치환 하이드라진에서 유도한 하이드라존 중간체를 고리화해 중심 피라졸 고리 형성
-3. 플루오린화 아닐린이 미리 만든 헤테로고리 친전자체를 공격하는 친핵성 방향족 치환(SNAr)로 골격 형성
-4. 플루오린화 아릴 할라이드와 헤테로고리 보론산 유도체의 팔라듐 촉매 교차 커플링으로 조립
-
-이 전략들은 celecoxib의 중심 피라졸 고리를 만드는 여러 접근을 제안한다. 실제 선택된 주 경로(1,3-다이케톤 + 아릴하이드라진 축합)와 가까운 전략도 포함되어 있다.
-
-SynthEx가 routes 단계에서 막힌 이유:
-
-- Route Builder가 1단계에서 6회 제안을 모두 소진함.
-- 오류: step S1에서 change_bond_order 작업이 실패. "방향족 결합 차수는 정수가 아니라 바꿀 수 없으며, 낮추려면 수소를 추가해야 하는데 이 연산은 추론하지 못한다. 어떤 연산도 kekulize하지 않으므로 방향족 고리를 열 수 없다. 대신 외공액 단원자 결합에서 끊어야 한다."
-- 즉, LLM이 방향족 결합을 직접 바꾸려는 명령을 내렸고 SynthEx가 이를 거부한 경우다.
-
-마찬가지로 '화학 전략을 세우는 일'과 'SynthEx가 요구하는 분자 그래프 편집 명령을 정확히 적는 일' 사이에 간격이 있다는 해석이 기록되어 있다.
-
-자세한 로그는 `experiment/celecoxib/synthex/synthex_run.log`에 있다.
-
-## 8. 이미지 및 근거 파일 사용
-
-이 보고서는 SKILL.md에서 안내한 대로 결과 파일만 근거로 삼아 작성했다. 사용한 근거 파일은 다음과 같다.
-
-- `config.json`
-- `skill/synthesis-report/references/targets.json`
-- `experiment/vortioxetine/manifest.json`
-- `experiment/vortioxetine/conditions.json`
-- `experiment/vortioxetine/route_reactions.json`
-- `experiment/vortioxetine/yield_results.json`
-- `experiment/vortioxetine/mopac_results.json`
-- `experiment/vortioxetine/episuite.json`
-- `experiment/vortioxetine/figures/captions.json` 및 각 그림 파일
-- `experiment/celecoxib/manifest.json`
-- `experiment/celecoxib/conditions.json`
-- `experiment/celecoxib/route_reactions.json`
-- `experiment/celecoxib/yield_results.json`
-- `experiment/celecoxib/mopac_results.json`
-- `experiment/celecoxib/episuite.json`
-- `experiment/celecoxib/figures/captions.json` 및 각 그림 파일
-- `experiment/vortioxetine/route_alternatives.json`
-- `experiment/celecoxib/route_alternatives.json`
-- `experiment/vortioxetine/synthex_summary.json`
-- `experiment/celecoxib/synthex_summary.json`
-
-이미지 삽입 규칙(SKILL.md의 "이미지는 본문에 인라인으로 넣는다. 경로만 적지 않는다")에 따라, 각 그림은 마크다운 이미지 구문으로 본문에 넣었다.
-
-## 9. 한계 및 주의 사항
-
-### 9.1 SynthEx는 완성되지 않았다
-
-두 표적 모두 SynthEx는 strategy 단계까지만 완료하고 route builder 단계에서 실패했다. 즉, 이 보고서의 SynthEx 관련 서술은 '시도했으나 경로를 실제 분자 그래프 편집까지 완성하지 못했다'는 사실을 보고하는 것이다. SynthEx가 제안한 전략 자체는 참고 정보로 썼다.
-
-### 9.2 수율 예측은 추정치다
-
-Yield-BERT와 DRFP+XGBoost의 출력값은 실제 실험 수율이 아니라, 학습 데이터 분포를 바탕으로 한 예측이다. 특히 celecoxib의 핵심 반응은 이 모델들의 학습 반응군 밖일 가능성이 높아, 예측값 자체의 신뢰도가 낮을 수 있다.
-
-### 9.3 EPI Suite 추정값은 실측값과 다를 수 있다
-
-EPI Suite MPBPVP 모듈로 추정한 물성은 구조 기반 추정치이며, 실제 실측값과 크게 다른 사례가 이 과제에서도 확인되었다. 따라서 반응 온도에서의 물질 상태 판단 등은 실측값이 있으면 실측값을 우선해 읽어야 한다.
-
-### 9.4 정책 확률은 수율이 아니다
-
-AiZynthFinder의 policy_probability는 템플릿 우선순위 점수이며, 반응이 실제로 일어날 확률이나 수율이 아니다. 수율과 혼동하지 말아야 한다.
-
-## 10. 결론
-
-이 과제에서는 동일한 파이프라인을 두 표적에 적용해, '수율 모델이 실제로 쓰일 수 있는 경우'(vortioxetine)와 '수율 모델이 쓰이기 어려운 경우'(celecoxib)를 나란히 검토했다.
-
-- **Vortioxetine**은 C–S 결합 형성 후 C–N 커플링(Buchwald-Hartwig 계열)으로 합성하는 경로가 제안되었다. 핵심 C–N 결합 형성 단계는 수율 모델의 학습 반응군 안에 들어올 가능성이 높아, 수율 예측이 의미 있게 적용될 수 있는 사례다. 다만 SynthEx는 route builder 단계에서 막혀 실제 그래프 수준 경로 완성에는 이르지 못했다.
-- **Celecoxib**은 1,3-다이케톤과 아릴하이드라진의 축합으로 피라졸 고리를 한 단계에 형성하는 경로가 가장 유력한 역합성 제안으로 뽑혔다. 이 핵심 반응은 수율 모델 학습 반응군 밖이라, 같은 수율 모델을 적용하기 어렵다. 또한 EPI Suite 추정값과 실측값 사이에 큰 차이가 있어, 물성 추정값의 한계도 함께 드러났다.
-
-두 표적을 같은 절차로 처리함으로써, 모델이 잘 맞는 반응과 그렇지 않은 반응을 구분할 수 있었고, SynthEx의 현재 한계(다른 LLM 적용 시 route builder 단계에서의 실패 패턴)도 함께 확인할 수 있었다.
-
-보고서는 `report/report.md`에 저장했다.
+이 리포트는 experiment/ 아래 결과 파일과 skill/synthesis-report/references/targets.json 만 근거로 작성했다. 스키마가 요구하는 구조 — 표지, 경로, 조건, 수율, 물성, 구조 계산, 종합 — 를 두 표적에 모두 적용했고, 모델이 쓰이는 경우(vortioxetine)와 쓰이지 못하는 경우(celecoxib)를 같은 절차 위에서 비교했다.

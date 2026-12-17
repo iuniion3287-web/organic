@@ -17,7 +17,8 @@
       "score_meaning": "빔서치 순위 점수. 수율이 아니다.",
       "temperature": "공개 USPTO 설정은 온도를 예측하지 않는다.",
       "status": "ok",
-      "error": null
+      "error": null,
+      "output_fields": "촉매·용매·시약의 '종류' 만 돌려준다. 양도 농도도 당량도 돌려주지 않는다. Parrot 조건에 몰 농도나 당량을 적으면 그것은 지어낸 수치다."
     }
   },
   "comparison_rule": "ASKCOS score 와 Parrot scores 는 정의가 다르다. 크기를 견주지 않는다.",
@@ -62,7 +63,9 @@
             "temperature_C": 30.7,
             "score": 0.07500634459810733,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 1.0,
+            "amount_unit": "반응물 한 가지의 양을 1.0 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -98,7 +101,9 @@
             "temperature_C": 37.7,
             "score": 0.005356281010816855,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 1.0,
+            "amount_unit": "반응물 한 가지의 양을 1.0 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -128,7 +133,9 @@
             "temperature_C": 28.1,
             "score": 0.003289164715981363,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 1.0,
+            "amount_unit": "반응물 한 가지의 양을 1.0 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -158,7 +165,9 @@
             "temperature_C": 31.2,
             "score": 0.0022693461772100437,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 1.0,
+            "amount_unit": "반응물 한 가지의 양을 1.0 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -188,7 +197,9 @@
             "temperature_C": 27.6,
             "score": 0.0009815572873852526,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 1.0,
+            "amount_unit": "반응물 한 가지의 양을 1.0 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           }
         ],
         "error": null
@@ -418,7 +429,9 @@
             "temperature_C": 53.9,
             "score": 0.07828798462630462,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 2.321843147277832,
+            "amount_unit": "반응물 한 가지의 양을 2.321843147277832 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -448,7 +461,9 @@
             "temperature_C": 65.1,
             "score": 0.05024788251585894,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 2.279000759124756,
+            "amount_unit": "반응물 한 가지의 양을 2.279000759124756 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -485,7 +500,9 @@
             "temperature_C": 47.3,
             "score": 0.037658150232346255,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 1.9879083633422852,
+            "amount_unit": "반응물 한 가지의 양을 1.9879083633422852 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -515,7 +532,9 @@
             "temperature_C": 49.5,
             "score": 0.030513291080557194,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 2.090428113937378,
+            "amount_unit": "반응물 한 가지의 양을 2.090428113937378 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           },
           {
             "agents": [
@@ -551,7 +570,9 @@
             "temperature_C": 47.6,
             "score": 0.020047383800576527,
             "score_meaning": "시약별 점수의 곱. 수율이 아니다.",
-            "model_version": "v2"
+            "model_version": "v2",
+            "amount_basis": 2.2425754070281982,
+            "amount_unit": "반응물 한 가지의 양을 2.2425754070281982 로 둔 상대값이다. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다."
           }
         ],
         "error": null

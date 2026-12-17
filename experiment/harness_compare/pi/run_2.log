@@ -1,14 +1,5 @@
-`report/report.md`를 근거 파일 수치만 사용해 vortioxetine → celecoxib 순서로 8개 섹션 모두 채워서 작성했다.
+화재 확인 후 즉시 대피하시되, 실내에 머무르지 마시고 건물 밖으로 나오십시오. 구조 대원이 도착할 때까지 현장에 들어가지 마십시오.
 
-- 크기: 399줄, 32662바이트
-- 위치: `C:\Users\JSD\Desktop\organic_제출\report\report.md`
-
-주요 판단/표기 요약:
-- 수율 모델: celecoxib 경로는 아릴 할라이드 + 아민 C–N 결합(Buchwald–Hartwig) 계열이 아니어서 `applicable_as_yield_prediction=false`로 처리했고, 사유는 4장에 그대로 적음.
-- 보르티옥세틴 2단계만 YieldBERT/DRFP 예측 적용(YieldBERT 60.58%, DRFP 76.05%) — 실험 수율이 아니라 예측값임을 명시.
-- ASKCOS 고장으로 두 표적 모두 s2_conditions ASKCOS 실패 기록이 있고, Parrot 조건만 남음. ASKCOS/Parrot 점수는 정의가 달라 크기 비교하지 않음. 온도 단위 주의(ASKCOS는 °C, Parrot 공개 USPTO 설정은 온도 예측 없음)도 명시.
-- EPI Suite로 두 표적 모두 상온에서 휘발하지 않는 고체로 추정(녹는점/끓는점·증기압 기준). MOPAC PM6은 추정치이며 pKa는 O–H 수소 없어 둘 다 계산되지 않음.
-- SynthEx는 두 표적 모두 status partial, strategies 까지만 성공하고 routes에서 실패. 공개 SynthEx가 Gemini 기준이라 다른 LLM(Solar Pro 4)으로 옮기면 RouteBuilder에서 막히는 지점이 드러난다고 기술.
-- manifest 실패와 실제 결과 값이 있을 때의 분리 원칙, 수치 근거 출처(부록 A)도 넣음.
+필요하시면, 현재 상황을 이어서 문서로 정리하겠습니다.
 
 --- stderr ---
