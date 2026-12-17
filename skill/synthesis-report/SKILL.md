@@ -212,6 +212,14 @@ PDF 로는 12쪽이었다. 그 숫자를 믿고 글을 깎으면 쓸 수 있는 
 나머지 둘은 이 보고서의 값어치 자체다.
 
 마크다운으로 쓰고 `report/report.md` 에 둔다.
+
+제출하는 것은 워드 파일 하나다. 다 쓴 뒤 아래를 돌려 변환하고, 원고와 중간 파일은
+`experiment/report_build/` 로 옮긴다. `report/` 에는 `report.docx` 만 남긴다.
+
+```
+python skill/synthesis-report/scripts/s10_docx.py
+python skill/synthesis-report/scripts/s11_pages.py
+```
 그림은 `![설명](상대경로)` 꼴로 **본문에 넣는다.** 경로는 저장소 루트 기준으로 적는다.
 `- 표적 분자: experiment/.../target.png` 처럼 경로만 글로 적어 두는 것은 그림을 넣은 것이 아니다.
 채점 기준이 '구조 정보를 이미지로 첨부' 이므로, 넣지 않으면 그 항목은 0점이다.

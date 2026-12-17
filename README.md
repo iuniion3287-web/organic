@@ -146,3 +146,10 @@ python skill/synthesis-report/scripts/s5_mopac.py --validate
 ```
 
 결과는 `experiment/yield_validation/` 과 `experiment/mopac_validation/` 에 있다.
+
+## 7. 제출물
+
+- `report/report.docx` — 최종 보고서. 제출하는 파일은 이것 하나다.
+- `experiment/report_build/` — 보고서 원고(report.md), PDF, 쪽수 기록.
+  워드 파일이 어떤 글에서 나왔는지 확인할 때 본다.
+- `experiment/harness_compare/` — 하네스별 생성 결과. 같은 스킬로 돌린 회차들이다.
