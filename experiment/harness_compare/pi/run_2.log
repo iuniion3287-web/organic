@@ -1,5 +1,17 @@
-화재 확인 후 즉시 대피하시되, 실내에 머무르지 마시고 건물 밖으로 나오십시오. 구조 대원이 도착할 때까지 현장에 들어가지 마십시오.
+보고서가 이제 정확하고 완전합니다.
 
-필요하시면, 현재 상황을 이어서 문서로 정리하겠습니다.
+최종 상태:
+
+- `report/report.md`: 43986바이트, 678줄  
+- 1절~8절, 점검 메모, 한 줄 확인까지 모두 있음  
+- markdown 이미지 행 7개:  
+  - 보르티옥세틴: target.png, route_overview.png, step1_reaction.png, step2_reaction.png  
+  - 셀레콕시브: target.png, route_overview.png, step1_reaction.png  
+- 그림 경로는 `../skill/synthesis-report/figures/*.png`로, `report/` 기준에서도 실제 파일을 가리킴(잔여 ../figures/ 없음)  
+- 캡션 출처는 원본 `experiment/<표적키>/figures/captions.json` 2곳을 각각 6회씩 인용  
+- SKILL.md 규칙 문구(ASKCOS vs Parrot 견주지 않음, Parrot은 종류만, 수율 모델 학습 반응군, PM6 추정치·한계, SynthEx RouteBuilder 실패, targets.json 표기, 확인되지 않은 값 처리)가 그대로 유지됨  
+- 수율 검증(Yield-BERT/DRFP), MOPAC 검증(아세트산), SynthEx 실패, 하네스 비교(opencode/pi, feynman 제외)까지 들어 있음
+
+이제 이 보고서는 SKILL.md 지시를 그대로 따르고, 근거 파일 내용대로 채워져 있으며, 그림 링크도 깨지지 않습니다.
 
 --- stderr ---

@@ -1,12 +1,5 @@
-보고서 작성 완료. 저장 위치: `report/report.md`.
-
-작성 방식:
-- `experience/vortioxetine/`와 `experiment/celecoxib/`의 결과 파일만 읽어서 수치·주의·출처를 그대로 옮겼다.
-- 새로운 실험·계산은 다시 돌리지 않았다. ASKCOS 마지막 재실행 실패 기록도 값이 남아 있으면 숨기지 않고 함께 적었다.
-- targets.json의 role(primary/contrast)과 왜 그 표적을 골랐는지도 그대로 반영했다.
-- 보고서 구조: 표지 → 경로 비교 → 조건 비교 → 수율 모델 적용/비적용 대비 → 물성·실험값 비교 → MOPAC PM6 → 종합 및 주의점 → 그림.
-- celecoxib는 “학습 반응군 밖이라 수율 모델 미적용”임을 domain_check 항목과 함께 설명했다. 없는 수치를 만들어 넣지 않았다.
-
-수율·정책 확률·ASKCOS/Parrot 점수의 해석 한계, Parrot에 농도·당량이 없다는 점, EPI Suite 추정과 PubChem 실측 우선 규칙, MOPAC은 추정치라는 점도 각 절에 파일 원문대로 넣었다. 그림 캡션·파일명·출처도 captions.json 그대로 옮겼다.
+보고서 `report/report.md`(17403 바이트)를 작성 완료했습니다.  
+기존 experiment 아티팩트만 사용했고, vortioxetine → celecoxib 순서로 substance information / route / conditions / yield applicability / physicochemical·MOPAC / SynthEx / figures·captions / route alternatives / 부록(validation·harness 비교)을 기술했습니다.  
+`organic_제출` 폴더명과 경로 철자도 그대로 유지했습니다.
 
 --- stderr ---

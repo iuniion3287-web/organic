@@ -7,55 +7,53 @@
     "pi": ".agents/skills/synthesis-report/SKILL.md"
   },
   "prompt": "synthesis-report 스킬을 그대로 따라서 최종 보고서를 작성하라. experiment/ 아래에 이미 모든 실행 결과가 있으므로 스크립트를 새로 돌리지 말고 그 결과 파일만 읽어서 쓴다. 보고서는 report/ 아래에 마크다운으로 저장한다.",
+  "excluded": {
+    "feynman": "공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. 교수님 공지의 'opencode, pi, feynman 등' 은 예시 목록이다."
+  },
   "repeats": 2,
   "per_harness": {
     "opencode": {
       "runs": 2,
       "runs_producing_a_report": 2,
       "runs_with_structure_images": 2,
-      "characters_min": 20845,
-      "characters_max": 38447,
+      "characters_min": 25706,
+      "characters_max": 35151,
       "images_min": 7,
       "images_max": 7,
       "filenames_used": [
         "report.md"
       ],
       "elapsed_seconds": [
-        208.2,
-        97.4
+        98.7,
+        244.4
       ],
       "rule_violations_total": []
     },
     "pi": {
       "runs": 2,
-      "runs_producing_a_report": 1,
-      "runs_with_structure_images": 0,
-      "characters_min": 13546,
-      "characters_max": 13546,
+      "runs_producing_a_report": 2,
+      "runs_with_structure_images": 1,
+      "characters_min": 11378,
+      "characters_max": 25354,
       "images_min": 0,
-      "images_max": 0,
+      "images_max": 7,
       "filenames_used": [
         "report.md"
       ],
       "elapsed_seconds": [
-        50.1,
-        215.7
+        120.5,
+        1137.2
       ],
       "rule_violations_total": []
     }
   },
-  "excluded": {
-    "feynman": "공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. 교수님 공지의 'opencode, pi, feynman 등' 은 예시 목록이다."
-  },
   "results": [
     {
       "harness": "opencode",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
-      "exit_code": 0,
-      "elapsed_seconds": 208.2,
-      "status": "ok",
-      "log": "experiment/harness_compare/opencode/run_1.log",
       "attempt": 1,
+      "status": "ok",
+      "elapsed_seconds": 98.7,
+      "log": "experiment/harness_compare/opencode/run_1.log",
       "report": {
         "produced": true,
         "files": [
@@ -64,41 +62,11 @@
         "figures_expected": 7,
         "figures_mentioned_as_path_only": 0,
         "images_rule_met": true,
-        "characters": 38447,
-        "paragraphs": 195,
-        "headings": 45,
+        "characters": 25706,
+        "paragraphs": 244,
+        "headings": 33,
         "images_embedded": 7,
         "evidence_files_cited": [
-          "route_reactions.json",
-          "conditions.json",
-          "yield_results.json"
-        ],
-        "rule_violations": [],
-        "mentions_failures": true
-      }
-    },
-    {
-      "harness": "pi",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
-      "exit_code": 0,
-      "elapsed_seconds": 50.1,
-      "status": "ok",
-      "log": "experiment/harness_compare/pi/run_1.log",
-      "attempt": 1,
-      "report": {
-        "produced": true,
-        "files": [
-          "experiment/harness_compare/pi/report_1/report.md"
-        ],
-        "figures_expected": 7,
-        "figures_mentioned_as_path_only": 7,
-        "images_rule_met": false,
-        "characters": 13546,
-        "paragraphs": 98,
-        "headings": 29,
-        "images_embedded": 0,
-        "evidence_files_cited": [
-          "route_reactions.json",
           "conditions.json",
           "yield_results.json"
         ],
@@ -108,12 +76,10 @@
     },
     {
       "harness": "opencode",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\node_modules\\opencode-ai\\node_modules\\opencode-windows-x64\\bin\\opencode.exe run -m ...",
-      "exit_code": 0,
-      "elapsed_seconds": 97.4,
-      "status": "ok",
-      "log": "experiment/harness_compare/opencode/run_2.log",
       "attempt": 2,
+      "status": "ok",
+      "elapsed_seconds": 244.4,
+      "log": "experiment/harness_compare/opencode/run_2.log",
       "report": {
         "produced": true,
         "files": [
@@ -122,10 +88,37 @@
         "figures_expected": 7,
         "figures_mentioned_as_path_only": 0,
         "images_rule_met": true,
-        "characters": 20845,
-        "paragraphs": 158,
-        "headings": 41,
+        "characters": 35151,
+        "paragraphs": 236,
+        "headings": 38,
         "images_embedded": 7,
+        "evidence_files_cited": [
+          "route_reactions.json",
+          "conditions.json",
+          "mopac_results.json"
+        ],
+        "rule_violations": [],
+        "mentions_failures": true
+      }
+    },
+    {
+      "harness": "pi",
+      "attempt": 1,
+      "status": "ok",
+      "elapsed_seconds": 120.5,
+      "log": "experiment/harness_compare/pi/run_1.log",
+      "report": {
+        "produced": true,
+        "files": [
+          "experiment/harness_compare/pi/report_1/report.md"
+        ],
+        "figures_expected": 7,
+        "figures_mentioned_as_path_only": 0,
+        "images_rule_met": false,
+        "characters": 11378,
+        "paragraphs": 88,
+        "headings": 33,
+        "images_embedded": 0,
         "evidence_files_cited": [
           "route_reactions.json",
           "conditions.json",
@@ -138,16 +131,32 @@
     },
     {
       "harness": "pi",
-      "command": "C:\\Users\\JSD\\AppData\\Roaming\\npm\\pi.cmd --print --approve ...",
-      "exit_code": 0,
-      "elapsed_seconds": 215.7,
-      "status": "ok",
-      "log": "experiment/harness_compare/pi/run_2.log",
       "attempt": 2,
+      "status": "ok",
+      "elapsed_seconds": 1137.2,
+      "log": "experiment/harness_compare/pi/run_2.log",
       "report": {
-        "produced": false,
-        "files": []
+        "produced": true,
+        "files": [
+          "experiment/harness_compare/pi/report_2/report.md"
+        ],
+        "figures_expected": 7,
+        "figures_mentioned_as_path_only": 7,
+        "images_rule_met": true,
+        "characters": 25354,
+        "paragraphs": 266,
+        "headings": 78,
+        "images_embedded": 7,
+        "evidence_files_cited": [
+          "route_reactions.json",
+          "conditions.json",
+          "yield_results.json",
+          "mopac_results.json"
+        ],
+        "rule_violations": [],
+        "mentions_failures": true
       }
     }
-  ]
+  ],
+  "rebuilt_note": "실패한 한 번의 재실행이 이 파일을 덮어써서, 남아 있는 보고서 폴더와 실행 로그로 되살렸다. 새로 돌리지 않았으므로 수치는 그때 그대로다."
 }

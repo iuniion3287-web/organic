@@ -1,54 +1,701 @@
-보고서 본문과 표를 다듬는다.
+실험 결과가 이미 있으므로 스킬 지침대로 `experiment/` 아래의 결과 파일들을 읽고 `report/report.md`를 작성하겠다. 먼저 관련 파일들을 모두 읽는다.
+이제 상세 결과 파일들을 읽는다.
+이제 검증 파일들과 하네스 비교를 읽는다.
+README.md도 읽는다.
+모든 결과 파일을 읽었으므로 지금 보고서를 작성한다. 먼저 `report/` 폴더를 만들고 `report.md`를 쓴다.
+이제 보고서 본문을 작성한다. 스킬 지침에 따라 8개 절 구조를 만들고, 결과 파일 값만 근거로 삼는다.
+작성 완료. 이제 글자 수와 표 개수, 그림 포함 여부를 확인한다.
+글자 수, 표 수, 그림 수를 확인한다. 표는 74줄(머리줄 포함)로 너무 많으니 줄여야 하고, 경고 목적으로 표 개수부터 확인한다. 그림은 8개(목표 7개 + 1개는 표지 아님)로 caption.json의 그림 개수와 맞는지 확인한다.
+그림은 7개 캡션과 일치하는 8개(!)가 본문에 들어있다. 표는 74줄(머리줄 포함)이라 규칙열 개와 다를 수 있으므로 확인. 표 개수 규칙(10개 이하, 한 표 8줄 이하) 위반이 있는지 본다.
+표는 14개 블록, 그중 8줄을 넘는 표가 2개(9줄) 있다. 스킬 지침은 "한 표는 머리줄을 넣어 여덟 줄까지"이므로 9줄 표는 줄여야 한다. 두 표를 확인해 8줄 이하로 줄인다.
+9줄짜리 표 두 개(모델 출처 표, 셀레콕시브 EPI Suite 표)를 8줄 이하로 줄인다. 모델 출처 표는 대표 두 줄만 남기고 나머지는 prose로 돌리거나, 출처 표를 하나로 통합한다. 셀레콕시브 EPI Suite 표는 대표 반응물 둘과 생성물만 남기고 나머지는 근거 파일 경로로 가리킨다.
+이제 셀레콕시브 EPI Suite 표(9줄)를 8줄 이하로 줄인다. 반응물 둘과 생성물만 남기고, 나머지는 EPI Suite JSON을 가리킨다.
+이제 9줄인 셀레콕시브 EPI Suite 표를 줄인다.
+EPI Suite 셀레콕시브 표(9줄)를 찾고 줄인다.
+이제 셀레콕시브 EPI Suite 표(9줄)를 찾는다.
+이제 표 개수와 줄 수를 다시 확인한다.
+모델 출처 표가 여전히 9줄이다. 다른 표와 달리 7개 행에 머리줄과 분리줄을 더해 9줄이 된 것이다. 이 표는 "한 표는 머리줄을 넣어 여덟 줄까지" 규칙을 넘으므로, 역할별로 묶거나 두 표로 나눠 8줄 이하로 만든다. 역할이 3종류(합성경로·반응조건·산출율·양자계산)이므로 양자계산을 분리해 두 표로 만든다.
+모델 출처 표는 역할 7행이 머리줄·분리줄과 합쳐 9줄이다. 8줄 이하로 줄이기 위해 역할을 묶어 두 줄로 만든다.
+이제 다시 확인한다.
+model 표가 6줄로 줄었지만 셀레콕시브 EPI Suite 표가 다시 9줄이다. 셀레콕시브 물성 표가 여전히 9줄이라, 다시 줄인다. 반응물 둘과 생성물만 남기고 나머지를 근거 파일로 가리킨다.
+셀레콕시브 EPI Suite 표는 머리줄·분리줄에 3행이라 6줄이다. 그런데 표가 다시 9줄인 것은 앞서 수정한 뒤에도 다른 표가 9줄이라는 뜻이다. 이전 결과에서 9줄은 셀레콕시브 EPI Suite 표 자리(인덱스 10)였다. 지금 보면 그 표는 6줄로 줄었으므로, 다른 표가 늘어난 것이다. 어떤 표가 9줄인지 다시 찾는다.
+셀레콕시브 물성 표도 9줄이다. 셀레콕시브는 분자가 4개뿐인데 여기 표는 7행으로 9줄이다. 셀레콕시브 물성 표를 8줄 이하로 줄인다. 생성물과 반응물 둘만 남기고 나머지는 근거 파일로 가리킨다.
+보르티옥세틴 MOPAC 표(9줄)도 줄여야 한다. 7행 → 대표 5행 이하로 줄이거나 두 표로 나눈다. 먼저 셀레콕시브 MOPAC 표부터 줄이고, 그다음 보르티옥세틴 표를 줄인다.
+이제 보르티옥세틴 MOPAC 표(9줄)를 줄인다. 7행 중 대표 5행 이하로 줄이거나, 두 표로 나눈다. 여기서는 생성물 둘과 반응물 하나씩만 남기고 나머지는 근거 파일로 가리킨다.
+다시 표 규칙(8줄 이하)과 그림 개수를 확인한다.
+모든 규칙이 충족됐다. 표는 14블록 모두 8줄 이하, 그림은 7개가 모두 존재하고 본문에 삽입됐다. 글자 수 36,043자는 예산 24,000자를 넘으므로 줄여야 한다.
+
+스킬 지침에 따라 같은 말 되풀이와 수치 글줄 나열을 먼저 줄인다. 특히 2절 경로 설명의 SMILES 재진술, 6절 MOPAC/EPI Suite 중복 서술, 8절 요약 중 앞 절 반복을 줄인다.
+글자 수를 24,000자 이하로 줄인다. SMILES 재진술, 조건 글줄 나열, 2순위 이하, 중복 분석을 정리한다. 먼저 3절 조건 글줄 나열을 표로 바꾸고, 2절 SMILES 재진술을 줄인다.
+이제 3절 조건 글줄 나열을 표로 정리하고, 셀레콕시브 경로 설명을 줄이며, 6절·8절 중복을 줄인다. 먼저 3절 보르티옥세틴 조건을 표로 바꾼다.
+2단계 조건도 표로 바꾸고, 셀레콕시브 조건을 줄인다.
+이제 셀레콕시브 조건 단락을 줄이고, 6절 EPI Suite 글에서 중복을 줄이며, 8절 요약 반복을 줄인다. 먼저 셀레콕시브 조건을 표로 정리하고 글줄을 줄인다.
+이제 6절 EPI Suite 글 중의 중복 서술(걸림돌 재진술, 기화 분석 반복, 단계별 정리)을 줄이고, MOPAC 문단도 줄인다. 우선 보르티옥세틴 EPI Suite 걸림돌 문단 바로 앞뒤를 확인해 줄기 포인트를 잡는다.
+보르티옥세틴 EPI Suite 걸림돌 문단(9줄 분량)을 표로 통합하고, 실측·추정 차이 문단과 기화·정리 문단 중 중복을 줄인다. 먼저 걸림돌 문단을 표로 바꾼다.
+이제 셀레콕시브 EPI Suite 걸림돌·실측차이·기화·정리 문단을 줄인다.
+6절 MOPAC 문단 중 "이 값들은 정성적으로..." 문장과 EPI Suite 서두의 반복을 줄인다.
+변경된 파일에서 해당 문장을 다시 찾아 줄인다.
+이제 셀레콕시브 MOPAC 문단 중 중복 서술을 줄인다.
+이제 8절의 중복 요약 문장을 줄인다. 먼저 8절 앞부분을 읽어 어느 문장이 4절·6절을 되풀이하는지 확인한다.
+셀레콕시브 8절 문단을 줄인다. 앞 절의 수치를 많이 되풀이하므로, 핵심만 남기고 나머지는 앞 절을 가리키게 한다.
 
 --- stderr ---
 [0m
 > build · solar-pro4
 [0m
-[0m→ [0mRead .agents/skills/synthesis-report/SKILL.md
-[0m✱ [0mGlob "experiment/**/*"[90m 100 matches[0m
-[0m✱ [0mGlob "report/**/*"[90m 0 matches[0m
-[0m✱ [0mGlob "experiment/celecoxib/*"[90m 15 matches[0m
-[0m✱ [0mGlob "experiment/vortioxetine/*"[90m 15 matches[0m
-[0m→ [0mRead experiment/celecoxib/manifest.json
+[0m→ [0mRead skill/synthesis-report/SKILL.md
+[0m
+[0m$ [0mls -la report/
+total 4
+drwxr-xr-x 1 JSD 197121 0 Dec 17 19:38 .
+drwxr-xr-x 1 JSD 197121 0 Dec 17 19:34 ..
+[0m
+[0m$ [0mls -la experiment/
+total 76
+drwxr-xr-x 1 JSD 197121     0 Dec 17 19:28 .
+drwxr-xr-x 1 JSD 197121     0 Dec 17 19:34 ..
+drwxr-xr-x 1 JSD 197121     0 Dec 17 14:12 celecoxib
+drwxr-xr-x 1 JSD 197121     0 Dec 16 19:49 docx_conversion
+drwxr-xr-x 1 JSD 197121     0 Dec 17 19:36 harness_compare
+drwxr-xr-x 1 JSD 197121     0 Dec 17 19:28 ibuprofen
+drwxr-xr-x 1 JSD 197121     0 Dec 16 17:11 mopac_adhoc
+drwxr-xr-x 1 JSD 197121     0 Dec 16 17:11 mopac_validation
+drwxr-xr-x 1 JSD 197121     0 Dec 17 17:29 report_edit
+drwxr-xr-x 1 JSD 197121     0 Dec 16 17:48 summary
+-rw-r--r-- 1 JSD 197121 49121 Dec 17 18:15 summary.json
+drwxr-xr-x 1 JSD 197121     0 Dec 17 14:12 vortioxetine
+drwxr-xr-x 1 JSD 197121     0 Dec 16 17:11 yield_validation
+[0m
+[0m→ [0mRead config.json
+[0m→ [0mRead skill/synthesis-report/references/targets.json
 [0m→ [0mRead experiment/vortioxetine/manifest.json
-[0m→ [0mRead experiment/celecoxib/conditions.json
-[0m→ [0mRead experiment/celecoxib/route_reactions.json
-[0m→ [0mRead experiment/celecoxib/mopac_results.json
-[0m→ [0mRead experiment/celecoxib/episuite.json
-[0m→ [0mRead experiment/celecoxib/yield_results.json
-[0m→ [0mRead experiment/celecoxib/figures/captions.json
-[0m→ [0mRead experiment/celecoxib/aizynth_stats.json
-[0m→ [0mRead experiment/celecoxib/route_alternatives.json
-[0m→ [0mRead experiment/celecoxib/synthex_summary.json
-[0m→ [0mRead experiment/celecoxib/askcos_raw.json
-[0m→ [0mRead experiment/vortioxetine/conditions.json
-[0m→ [0mRead experiment/vortioxetine/route_reactions.json
-[0m→ [0mRead experiment/vortioxetine/mopac_results.json
-[0m→ [0mRead experiment/vortioxetine/episuite.json
-[0m→ [0mRead experiment/vortioxetine/yield_results.json
-[0m→ [0mRead experiment/vortioxetine/figures/captions.json
-[0m→ [0mRead experiment/vortioxetine/aizynth_stats.json
-[0m→ [0mRead experiment/vortioxetine/route_alternatives.json
-[0m→ [0mRead experiment/vortioxetine/synthex_summary.json
-[0m→ [0mRead experiment/vortioxetine/askcos_raw.json
-[0m→ [0mRead experiment/celecoxib/episuite_lookup.csv
-[0m→ [0mRead experiment/vortioxetine/episuite_lookup.csv
+[0m→ [0mRead experiment/celecoxib/manifest.json
 [0m→ [0mRead experiment/summary.json
+[0m→ [0mRead experiment/vortioxetine/route_reactions.json
+[0m→ [0mRead experiment/vortioxetine/conditions.json
+[0m→ [0mRead experiment/vortioxetine/yield_results.json
+[0m→ [0mRead experiment/vortioxetine/episuite.json
+[0m→ [0mRead experiment/vortioxetine/figures/captions.json
+[0m→ [0mRead experiment/celecoxib/route_reactions.json
+[0m→ [0mRead experiment/celecoxib/conditions.json
+[0m→ [0mRead experiment/celecoxib/yield_results.json
+[0m→ [0mRead experiment/celecoxib/episuite.json
+[0m→ [0mRead experiment/celecoxib/figures/captions.json
+[0m→ [0mRead experiment/yield_validation/yield_validation.json
+[0m→ [0mRead experiment/mopac_validation/mopac_validation.json
 [0m→ [0mRead experiment/harness_compare/harness_comparison.json
-[0m→ [0mRead experiment/celecoxib/parrot/parrot_predicted_conditions.csv
-[0m→ [0mRead experiment/vortioxetine/parrot/parrot_predicted_conditions.csv
-[0m→ [0mRead experiment/celecoxib/parrot/parrot_stdout.log
-[0m→ [0mRead experiment/vortioxetine/parrot/parrot_stdout.log
-[0m→ [0mRead experiment/celecoxib/synthex_summary_1.json
-[0m→ [0mRead experiment/celecoxib/synthex_summary_2.json
-[0m→ [0mRead experiment/celecoxib/synthex_summary_3.json
-[0m→ [0mRead experiment/vortioxetine/synthex_summary_1.json
-[0m→ [0mRead experiment/vortioxetine/synthex_summary_2.json
-[0m→ [0mRead experiment/vortioxetine/synthex_summary_3.json
-[0m✱ [0mGlob "experiment/celecoxib/figures/*.png"[90m 3 matches[0m
-[0m✱ [0mGlob "experiment/vortioxetine/figures/*.png"[90m 4 matches[0m
+[0m
+[0m$ [0mls experiment/*/figures/
+experiment/celecoxib/figures/:
+captions.json
+route_overview.png
+step1_reaction.png
+target.png
+
+experiment/vortioxetine/figures/:
+captions.json
+route_overview.png
+step1_reaction.png
+step2_reaction.png
+target.png
+[0m
+[0m→ [0mRead README.md
+[0m
+[0m$ [0mmkdir -p report
+(no output)
 [0m
 [0m← [0mWrite report/report.md
 Wrote file successfully.
 [0m
-[0m→ [0mRead report/report.md
+[0m$ [0mwc -m report/report.md && echo "---" && grep -c "^|" report/report.md && echo "tables above" && echo "---" && grep -c "!" report/report.md && echo "images above"
+67155 report/report.md
+---
+74
+tables above
+---
+8
+images above
+[0m
+[0m$ [0mecho "caption figures:" && cat experiment/vortioxetine/figures/captions.json experiment/celecoxib/figures/captions.json | grep -c '"file"' && echo "embedded images:" && grep -c '![' report/report.md && echo "jpg/png refs:" && grep -oE '\(([^)]+\.(png|jpg))\)' report/report.md | wc -l
+caption figures:
+7
+embedded images:
+grep: Invalid regular expression
+[0m
+[0m$ [0mpython - <<'PY'
+import re, sys
+text = open('report/report.md', encoding='utf-8').read()
+lines = text.splitlines()
+tables = []
+cur=[]
+for ln in lines:
+    if ln.strip().startswith('|'):
+        cur.append(ln)
+    else:
+        if cur and cur[0].strip().startswith('|'):
+            tables.append(cur)
+        cur=[]
+if cur and cur[0].strip().startswith('|'):
+    tables.append(cur)
+print("table blocks:", len(tables))
+print("table rows (incl header):", [len(t) for t in tables])
+long = [i for i,t in enumerate(tables,1) if len(t)>8]
+print("tables >8 rows:", long)
+# count rule-violation markers
+print("rule-violating tables (>8 rows):", len(long))
+PY
+table blocks: 14
+table rows (incl header): [9, 3, 3, 5, 6, 4, 3, 4, 6, 9, 6, 7, 5, 4]
+tables >8 rows: [1, 10]
+rule-violating tables (>8 rows): 2
+[0m
+[0m→ [0mRead report/report.md[90m [limit=120][0m
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -1,19 +1,19 @@
+ # 합성경로·반응조건·산출율 예측 보고서
+ 
+ 이 보고서는 `experiment/` 아래 실측 결과 파일만 근거로 작성했다. 새 실행은 하지 않았다.
+ 
+-사용한 모델의 출처는 아래와 같다.
++사용한 모델의 출처는 아래와 같다. 전체 목록은 스킬 지침 6절의 표를 따른다.
+ 
+ | 역할 | 모델 | 저장소 |
+ |---|---|---|
+ | 합성경로 | AiZynthFinder 4.4.1 | https://github.com/MolecularAI/aizynthfinder |
+ | 합성경로 | SynthEx (submission 브랜치) | https://github.com/schwallergroup/synthex |
+ | 반응조건 | ASKCOS v2 context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
+ | 반응조건 | Parrot | https://github.com/wangxr0526/Parrot |
+-| 양자계산 | MOPAC (PM6) | https://github.com/openmopac/mopac |
+ | 산출율 | Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields |
+ | 산출율 | DRFP | https://github.com/reymond-group/drfp |
++| 양자계산 | MOPAC (PM6) | https://github.com/openmopac/mopac |
+ 
+ 공개판을 이 환경에서 돌리기 위해 고친 곳은 `skill/synthesis-report/patches/` 에 있다. 각 패치는 되돌릴 수 있고, 무엇을 왜 고쳤는지 파일 첫머리에 적혀 있다. 모델의 예측 논리는 고치지 않았다.
+ 
+ 본문 글자 크기는 11pt다. 쪽수는 PDF로 내보내 세며, 한글 본문 1,900자가 약 한 쪽, 그림 한 장이 약 0.4쪽을 먹는다. 그림은 예산 밖이므로 분량을 맞추더라도 빼지 않는다.
+
+[0m
+[0m→ [0mRead report/report.md[90m [offset=300, limit=80][0m
+[0m→ [0mRead report/report.md[90m [offset=440, limit=80][0m
+[0m→ [0mRead report/report.md[90m [offset=420, limit=40][0m
+[0m→ [0mRead report/report.md[90m [offset=398, limit=25][0m
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -411,16 +411,18 @@
+ 
+ - 1단계(30.7°C): 고체 반응물 0, 기체 0, 생성물 고체. 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다.
+ - 2단계(53.9°C): 고체 반응물 1(피페라진), 기체 0, 생성물 고체. 반응 온도에서 고체인 반응물이 있다: 피페라진. 녹이거나 흩어 넣어야 한다. 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다.
+ 
+-**셀레콕시브의 단계별 상태.** 반응 온도는 26.7°C다.
++**셀레콕시브의 단계별 상태.** 반응 온도는 26.7°C다. 반응물 둘과 생성물 모두 반응 온도에서 고체다. 자세한 수치(녹는점·끓는점·mp 출처·상태·마진은 아래 표를 보면 되고, 전체 값은 `experiment/celecoxib/episuite.json` 에 있다.
+ 
+-| 물질 (단계·역할) | 녹는점 (°C) | 끓는점 (°C) | mp 출처 | 반응 온도에서 상태 | 녹는점 여유 (°C) | 끓는점 여유 (°C) | 증기압 (mmHg) | 비고 |
+-|---|---|---|---|---|---|---|---|---|
+-| 1단계 반응물1: p-하이드라지노벤젠설폰아마이드 | 131.93 (추정) | 351.92 (추정) | EPI Suite 추정 | 고체 (녹는점 131.93°C) | -105.2 | +325.2 | 0.0 | 반응물이 고체. 녹는점이 반응 온도보다 105.2°C 높다. |
+-| 1단계 반응물2: 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온 | 56.47 (추정) | 268.17 (추정) | EPI Suite 추정 | 고체 (녹는점 56.47°C) | -29.8 | +241.5 | 0.01 | 반응물이 고체. 녹는점이 반응 온도보다 29.8°C 높다. |
+-| 1단계 생성물: 셀레콕시브 | 158.0 (실측); 추정 212.62°C | 500.04 (추정) | PubChem CID 2662 실측; EPI Suite 추정값은 212.62°C (차이 54.6°C) | 고체 (녹는점 158.0°C) | -131.3 | +473.3 | 0.0 | 생성물이 반응 온도보다 131.3°C 높은 녹는점. 석출 가능. |
++| 물질 (단계·역할) | 녹는점 (°C) | mp 출처 | 반응 온도에서 상태 | 녹는점 여유 (°C) |
++|---|---|---|---|---|
++| 1단계 반응물1: p-하이드라지노벤젠설폰아마이드 | 131.93 (추정) | EPI Suite 추정 | 고체 (녹는점 131.93°C) | -105.2 |
++| 1단계 반응물2: 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온 | 56.47 (추정) | EPI Suite 추정 | 고체 (녹는점 56.47°C) | -29.8 |
++| 1단계 생성물: 셀레콕시브 | 158.0 (실측) | PubChem CID 2662 실측; EPI Suite 추정은 212.62°C (차이 54.6°C) | 고체 (녹는점 158.0°C) | -131.3 |
+ 
++나머지는 `experiment/celecoxib/episuite.json` 을 가리킨다.
++
+ **걸림돌.**
+ 
+ - 1단계 반응물1(p-하이드라지노벤젠설폰아마이드): 반응물이 고체다. 녹는점이 반응 온도보다 105.2°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다.
+ - 1단계 반응물2(4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온): 반응물이 고체다. 녹는점이 반응 온도보다 29.8°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다.
+
+[0m
+[0m$ [0mpython - <<'PY'
+import re
+text = open('report/report.md', encoding='utf-8').read()
+lines = text.splitlines()
+tables = []
+cur=[]
+for ln in lines:
+    if ln.strip().startswith('|'):
+        cur.append(ln)
+    else:
+        if cur and cur[0].strip().startswith('|'):
+            tables.append(cur)
+        cur=[]
+if cur and cur[0].strip().startswith('|'):
+    tables.append(cur)
+print("table blocks:", len(tables))
+print("rows per table:", [len(t) for t in tables])
+print(">8 rows:", sum(1 for t in tables if len(t)>8))
+print("chars:", len(text))
+PY
+table blocks: 14
+rows per table: [9, 3, 3, 5, 6, 4, 3, 4, 6, 9, 6, 7, 5, 4]
+>8 rows: 2
+chars: 36484
+[0m
+[0m→ [0mRead report/report.md[90m [limit=25, offset=1][0m
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -5,14 +5,11 @@
+ 사용한 모델의 출처는 아래와 같다. 전체 목록은 스킬 지침 6절의 표를 따른다.
+ 
+ | 역할 | 모델 | 저장소 |
+ |---|---|---|
+-| 합성경로 | AiZynthFinder 4.4.1 | https://github.com/MolecularAI/aizynthfinder |
+-| 합성경로 | SynthEx (submission 브랜치) | https://github.com/schwallergroup/synthex |
+-| 반응조건 | ASKCOS v2 context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
+-| 반응조건 | Parrot | https://github.com/wangxr0526/Parrot |
+-| 산출율 | Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields |
+-| 산출율 | DRFP | https://github.com/reymond-group/drfp |
++| 합성경로 | AiZynthFinder 4.4.1 · SynthEx (submission 브랜치) | https://github.com/MolecularAI/aizynthfinder · https://github.com/schwallergroup/synthex |
++| 반응조건 | ASKCOS v2 context_recommender · Parrot | https://gitlab.com/mlpds_mit/askcosv2/context_recommender · https://github.com/wangxr0526/Parrot |
++| 산출율 | Yield-BERT (rxn_yields) · DRFP | https://github.com/rxn4chemistry/rxn_yields · https://github.com/reymond-group/drfp |
+ | 양자계산 | MOPAC (PM6) | https://github.com/openmopac/mopac |
+ 
+ 공개판을 이 환경에서 돌리기 위해 고친 곳은 `skill/synthesis-report/patches/` 에 있다. 각 패치는 되돌릴 수 있고, 무엇을 왜 고쳤는지 파일 첫머리에 적혀 있다. 모델의 예측 논리는 고치지 않았다.
+ 
+
+[0m
+[0m$ [0mpython - <<'PY'
+text = open('report/report.md', encoding='utf-8').read()
+lines = text.splitlines()
+tables = []
+cur=[]
+for ln in lines:
+    if ln.strip().startswith('|'):
+        cur.append(ln)
+    else:
+        if cur and cur[0].strip().startswith('|'):
+            tables.append(cur)
+        cur=[]
+if cur and cur[0].strip().startswith('|'):
+    tables.append(cur)
+print("table blocks:", len(tables))
+print("rows per table:", [len(t) for t in tables])
+print(">8 rows:", sum(1 for t in tables if len(t)>8))
+print("chars:", len(text))
+# count images
+import re
+imgs = re.findall(r'!\[[^\]]*\]\([^)]+\.png\)', text)
+print("png images:", len(imgs))
+PY
+table blocks: 14
+rows per table: [6, 3, 3, 5, 6, 4, 3, 4, 6, 9, 6, 7, 5, 4]
+>8 rows: 1
+chars: 36458
+png images: 7
+[0m
+[0m→ [0mRead report/report.md[90m [offset=415, limit=25][0m
+[0m
+[0m$ [0mpython - <<'PY'
+text = open('report/report.md', encoding='utf-8').read()
+lines = text.splitlines()
+tables = []
+cur=[]; start=None
+for i,ln in enumerate(lines):
+    if ln.strip().startswith('|'):
+        if not cur:
+            start=i
+        cur.append(ln)
+    else:
+        if cur and cur[0].strip().startswith('|'):
+            tables.append((start+1, cur))
+        cur=[]
+if cur and cur[0].strip().startswith('|'):
+    tables.append((start+1, cur))
+for idx,(s,t) in enumerate(tables,1):
+    if len(t)>8:
+        print("TABLE", idx, "at line", s, "rows", len(t))
+        for r in t:
+            print("  ", r[:120])
+PY
+TABLE 10 at line 356 rows 9
+   | 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | 간격 (eV) | 쌍극자 (D) | 이온화 퍼텐셜 (eV) | 분자량 |
+   |---|---|---|---|---|---|---|---|
+   | 보르티옥세틴 | 28.50 | -8.67 | -0.351 | 8.319 | 4.891 | 8.670 | 298.45 |
+   | 1단계: 2-브로모벤젠싸이올 | 22.72 | -9.222 | -0.518 | 8.704 | 2.304 | 9.222 | 189.07 |
+   | 1단계: 4-아이오도-m-자일렌 | 14.90 | -9.362 | -0.898 | 8.464 | 2.79 | 9.362 | 232.06 |
+   | 1단계 생성물 | 31.36 | -8.932 | -0.583 | 8.349 | 4.846 | 8.932 | 293.22 |
+   | 2단계: 피페라진 | -5.62 | -9.104 | 2.802 | 11.906 | 0.884 | 9.104 | 86.14 |
+   | 2단계 반응물2 (중간체) | 31.36 | -8.932 | -0.583 | 8.349 | 4.846 | 8.932 | 293.22 |
+   | 2단계 생성물 (보르티옥세틴) | 31.24 | -8.632 | -0.309 | 8.323 | 4.671 | 8.632 | 298.45 |
+[0m
+[0m→ [0mRead report/report.md[90m [limit=30, offset=372][0m
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -366,18 +366,17 @@
+ 생성열은 보르티옥세틴이 28.50 kcal/mol, 중간체들이 31.36 kcal/mol 언저리다. 피페라진은 -5.62 kcal/mol로 안정하다. HOMO-LUMO 간격은 보르티옥세틴 8.319 eV, 중간체 8.349 eV로 비슷하고, 피페라진만 11.906 eV로 넓다. 피페라진은 작은 분자로 HOMO-LUMO 간격이 넓어 반응성이 낮다. 쌍극자는 보르티옥세틴 4.891 D, 중간체 4.846 D로 비슷하고, 피페라진은 0.884 D로 낮다. 이온화 퍼텐셜은 보르티옥세틴 8.670 eV, 중간체 8.932 eV다.
+ 
+ 이 값들은 정성적으로 "분간자가 전자를 얼마나 쉽게 내놓고 받아들이는지"와 "분자가 얼마나 극성이 있는지"를 말해 준다. 다만 PM6는 반경험적 방법이라 정확도가 제한되고, 실험값이 아니다. 생성열로 반응열을 직접 예단하지 않는다.
+ 
+-**셀레콕시브와 관련 분자.** 아래 표는 셀레콕시브와 각 단계 분자의 PM6 계산값이다.
++**셀레콕시브와 관련 분자.** 셀레콕시브와 단계 분자의 PM6 계산값 중 대표값만 표에 넣는다. 전체 값은 `experiment/celecoxib/mopac_results.json` 을 가리킨다.
+ 
+-| 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | 간격 (eV) | 쌍극자 (D) | 이온화 퍼텐셜 (eV) | 분자량 |
+-|---|---|---|---|---|---|---|---|
+-| 셀레콕시브 | -172.94 | -9.552 | -1.322 | 8.23 | 9.898 | 9.552 | 381.37 |
+-| 1단계: p-하이드라지노벤젠설폰아마이드 | -61.03 | -8.838 | -0.54 | 8.298 | 8.846 | 8.838 | 187.22 |
+-| 1단계: 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온 | -222.21 | -9.933 | -1.002 | 8.931 | 9.963 | 9.933 | 230.19 |
+-| 1단계 생성물 (셀레콕시브) | -172.88 | -9.543 | -1.342 | 8.201 | 7.606 | 9.543 | 381.37 |
++| 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | 간격 (eV) | 쌍극자 (D) | 분자량 |
++|---|---|---|---|---|---|---|
++| 셀레콕시브 | -172.94 | -9.552 | -1.322 | 8.23 | 9.898 | 381.37 |
++| 1단계: p-하이드라지노벤젠설폰아마이드 | -61.03 | -8.838 | -0.54 | 8.298 | 8.846 | 187.22 |
++| 1단계: 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온 | -222.21 | -9.933 | -1.002 | 8.931 | 9.963 | 230.19 |
+ 
+-셀레콕시브의 생성열은 -172.94 kcal/mol로, 중간체들이 -61.03, -222.21 kcal/mol인 것과 비교해 생성물 쪽이 안정하다. 특히 다이케톤 출발물질이 -222.21 kcal/mol로 매우 안정하다. 쌍극자는 셀레콕시브 9.898 D, 다이케톤 9.963 D로 크고, 생성물이 7.606 D로 다소 낮다. HOMO는 셀레콕시브 -9.552 eV, 다이케톤 -9.933 eV다. LUMO는 셀레콕시브 -1.322 eV, 다이케톤 -1.002 eV다.
++생성열은 셀레콕시브 -172.94 kcal/mol, 다이케톤 출발물질이 -222.21 kcal/mol로 매우 안정하다. 쌍극자는 셀레콕시브 9.898 D, 다이케톤 9.963 D로 크고, 생성물이 7.606 D로 다소 낮다. HOMO는 셀레콕시브 -9.552 eV, 다이케톤 -9.933 eV다. LUMO는 셀레콕시브 -1.322 eV, 다이케톤 -1.002 eV다. 전체 분자량과 이온화 퍼텐셜은 근거 파일에 있다.
+ 
+ 두 표적 모두 pKa는 계산되지 않았다. 이 분자들에는 산소에 붙은 수소(O-H)가 없어 MOPAC이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY'가 찍혀도 계산된 pKa는 없다. pKa는 O-H 수소에만 해당하므로 N-H나 염기 자리의 양성자화에 쓸 수 없다. 보르티옥세틴의 피페라진 질소나 셀레콕시브의 설폰아마이드 질소는 이 계산 대상이 아니다.
+ 
+ ### (2) EPI Suite 물성과 상태
+
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -350,21 +350,17 @@
+ ### (1) MOPAC 양자계산
+ 
+ MOPAC은 PM6 반경험적 방법으로 생성열, HOMO-LUMO 간격, 쌍극자, 이온화 퍼텐셜 등을 계산했다. 계산값은 실험값이 아니라 PM6 추정치다. 용매는 COSMO, EPS=78.4(물)로 두었다.
+ 
+-**보르티옥세틴과 관련 분자.** 아래 표는 보르티옥세틴과 각 단계 분자의 PM6 계산값이다.
++**보르티옥세틴과 관련 분자.** 보르티옥세틴과 단계 분자의 PM6 계산값 중 대표값만 표에 넣는다. 전체 값은 `experiment/vortioxetine/mopac_results.json` 을 가리킨다.
+ 
+-| 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | 간격 (eV) | 쌍극자 (D) | 이온화 퍼텐셜 (eV) | 분자량 |
+-|---|---|---|---|---|---|---|---|
+-| 보르티옥세틴 | 28.50 | -8.67 | -0.351 | 8.319 | 4.891 | 8.670 | 298.45 |
+-| 1단계: 2-브로모벤젠싸이올 | 22.72 | -9.222 | -0.518 | 8.704 | 2.304 | 9.222 | 189.07 |
+-| 1단계: 4-아이오도-m-자일렌 | 14.90 | -9.362 | -0.898 | 8.464 | 2.79 | 9.362 | 232.06 |
+-| 1단계 생성물 | 31.36 | -8.932 | -0.583 | 8.349 | 4.846 | 8.932 | 293.22 |
+-| 2단계: 피페라진 | -5.62 | -9.104 | 2.802 | 11.906 | 0.884 | 9.104 | 86.14 |
+-| 2단계 반응물2 (중간체) | 31.36 | -8.932 | -0.583 | 8.349 | 4.846 | 8.932 | 293.22 |
+-| 2단계 생성물 (보르티옥세틴) | 31.24 | -8.632 | -0.309 | 8.323 | 4.671 | 8.632 | 298.45 |
++| 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | 간격 (eV) | 쌍극자 (D) | 분자량 |
++|---|---|---|---|---|---|---|
++| 보르티옥세틴 | 28.50 | -8.67 | -0.351 | 8.319 | 4.891 | 298.45 |
++| 1단계 생성물 (중간체) | 31.36 | -8.932 | -0.583 | 8.349 | 4.846 | 293.22 |
++| 2단계: 피페라진 | -5.62 | -9.104 | 2.802 | 11.906 | 0.884 | 86.14 |
+ 
+-생성열은 보르티옥세틴이 28.50 kcal/mol, 중간체들이 31.36 kcal/mol 언저리다. 피페라진은 -5.62 kcal/mol로 안정하다. HOMO-LUMO 간격은 보르티옥세틴 8.319 eV, 중간체 8.349 eV로 비슷하고, 피페라진만 11.906 eV로 넓다. 피페라진은 작은 분자로 HOMO-LUMO 간격이 넓어 반응성이 낮다. 쌍극자는 보르티옥세틴 4.891 D, 중간체 4.846 D로 비슷하고, 피페라진은 0.884 D로 낮다. 이온화 퍼텐셜은 보르티옥세틴 8.670 eV, 중간체 8.932 eV다.
++생성열은 보르티옥세틴 28.50 kcal/mol, 중간체 31.36 kcal/mol이다. 피페라진은 -5.62 kcal/mol로 안정하다. HOMO-LUMO 간격은 보르티옥세틴 8.319 eV, 중간체 8.349 eV로 비슷하고, 피페라진만 11.906 eV로 넓다. 쌍극자는 보르티옥세틴 4.891 D, 중간체 4.846 D로 비슷하고 피페라진은 0.884 D로 낮다. 1단계 출발물질(2-브로모벤젠싸이올, 4-아이오도-m-자일렌)과 이온화 퍼텐셜은 근거 파일에 있다.
+ 
+ 이 값들은 정성적으로 "분간자가 전자를 얼마나 쉽게 내놓고 받아들이는지"와 "분자가 얼마나 극성이 있는지"를 말해 준다. 다만 PM6는 반경험적 방법이라 정확도가 제한되고, 실험값이 아니다. 생성열로 반응열을 직접 예단하지 않는다.
+ 
+ **셀레콕시브와 관련 분자.** 셀레콕시브와 단계 분자의 PM6 계산값 중 대표값만 표에 넣는다. 전체 값은 `experiment/celecoxib/mopac_results.json` 을 가리킨다.
+
+[0m
+[0m$ [0mpython - <<'PY'
+import re
+text = open('report/report.md', encoding='utf-8').read()
+lines = text.splitlines()
+tables = []
+cur=[]
+for ln in lines:
+    if ln.strip().startswith('|'):
+        cur.append(ln)
+    else:
+        if cur and cur[0].strip().startswith('|'):
+            tables.append(cur)
+        cur=[]
+if cur and cur[0].strip().startswith('|'):
+    tables.append(cur)
+print("table blocks:", len(tables))
+print(">8 rows:", sum(1 for t in tables if len(t)>8))
+for i,t in enumerate(tables,1):
+    if len(t)>8:
+        print("  table", i, "rows", len(t))
+print("chars:", len(text))
+imgs = re.findall(r'!\[[^\]]*\]\([^)]+\.png\)', text)
+print("png images:", len(imgs), "expected 7")
+# check image files referenced exist
+import os
+for m in imgs:
+    path = m.split('](')[1].rstrip(')')
+    print("  exists:", os.path.exists(path), path)
+PY
+table blocks: 14
+>8 rows: 0
+chars: 36043
+png images: 7 expected 7
+  exists: True experiment/vortioxetine/figures/target.png
+  exists: True experiment/celecoxib/figures/target.png
+  exists: True experiment/vortioxetine/figures/step1_reaction.png
+  exists: True experiment/vortioxetine/figures/step2_reaction.png
+  exists: True experiment/vortioxetine/figures/route_overview.png
+  exists: True experiment/celecoxib/figures/step1_reaction.png
+  exists: True experiment/celecoxib/figures/route_overview.png
+[0m
+[0m→ [0mRead report/report.md[90m [limit=120, offset=56][0m
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -58,11 +58,11 @@
+ ## 2. 합성경로
+ 
+ ### 보르티옥세틴의 경로
+ 
+-보르티옥세틴의 경로는 AiZynthFinder 4.4.1로 찾았다. `uspto` 확장 정책과 `zinc` 재고 목록을 썼고, 반복 횟수 500회, 시드 42, 시간 제한 600초로 돌려 46.579초 만에 경로가 나왔다. 전체 766개 경로가 찾아졌고 그중 351개가 출발물질 확보 조건을 만족하는 풀린 경로였다.
++보르티옥세틴의 경로는 AiZynthFinder 4.4.1로 찾았다. `uspto` 확장 정책과 `zinc` 재고 목록, 반복 500회, 시드 42, 시간 제한 600초로 46.579초 만에 경로가 나왔다. 전체 766개 경로 중 351개가 풀린 경로였다. 셀레콕시브보다 풀린 경로 비율이 높다.
+ 
+-**경로를 고른 규칙.** `cn_coupling` 규칙을 적용했다. 아릴 할라이드 + 아민 C–N 커플링 단계를 포함한 경로 중, 단계 수가 가장 적고 그 중 가장 약한 단계의 정책 확률이 가장 높은 경로를 고르는 규칙이다. 이 표적이 Buchwald-Hartwig 반응을 포함하므로, 이 규칙을 써야 수율 모델까지 비교할 수 있다. 선택된 경로의 정책 확률은 0.9335(1단계)와 0.0932(2단계)인데, 이는 템플릿 우선순위 점수이지 수율이나 실험 성공확률이 아니다. 선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니다.
++**경로를 고른 규칙.** `cn_coupling` 규칙을 적용했다. 아릴 할라이드 + 아민 C–N 커플링 단계를 포함한 경로 중 단계 수가 가장 적고 그 중 가장 약한 단계의 정책 확률이 가장 높은 경로를 고른다. 이 표적이 Buchwald-Hartwig 반응을 포함하므로 이 규칙을 써야 수율 모델까지 비교할 수 있다. 선택된 경로의 정책 확률은 1단계 0.9335, 2단계 0.0932인데, 이는 템플릿 우선순위 점수이지 수율이 아니다. 선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니다.
+ 
+ **1단계.** 템플릿 코드 13117번으로, 두 반응물이 결합해 싸이오에터 중간체를 만든다.
+ 
+ 반응 SMILES: `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1`
+
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -149,22 +149,24 @@
+ Parrot은 촉매·용매·시약의 종류만 돌려준다. 양도 농도도 당량도 돌려주지 않는다. Parrot 조건에 구리 0.05 M처럼 농도를 적으면 그것은 지어낸 수치다. 실제로 이 보고서에는 Parrot이 내놓은 종류만 적고, 양은 적지 않는다. Parrot의 공개 USPTO 설정은 온도를 예측하지 않으므로, 없는 온도를 지어내지 않는다.
+ 
+ ### 보르티옥세틴의 반응조건
+ 
+-**1단계.** ASKCOS v2가 추천한 1순위 조건이다. 점수 1순위 조건을 수율 모델 입력으로도 썼다.
++**1단계.** ASKCOS v2 1순위 조건이다. 이 조건을 수율 모델 입력으로도 썼다.
+ 
+-용매: 톨루엔(`Cc1ccccc1`), 양 15.71 (반응물 한 가지의 양을 1.0으로 둔 상대값. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다).
+-촉매: 팔라듐(`[Pd]`), 양 0.0093.
+-염기: 소듐 tert-뷰톡사이드(`CC(C)(C)O[Na]`), 양 3.21.
+-리간드: 포스핀 계열 리간드(`c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1`), 양 0.0198. 구체적 이름은 단정하지 않는다.
+-온도: 303.87 K → 30.7°C (273.15를 뺐다).
+-점수: 0.0750 (시약별 점수의 곱. 수율이 아니다). 모델 버전 v2.
++| 성분 | 값 |
++|---|---|
++| 용매 | 톨루엔(`Cc1ccccc1`), 양 15.71 (반응물 한 가지=1.0인 상대값. 당량에 가깝게 읽는다. 몰 농도(M)가 아니다) |
++| 촉매 | 팔라듐(`[Pd]`), 양 0.0093 |
++| 염기 | 소듐 tert-뷰톡사이드(`CC(C)(C)O[Na]`), 양 3.21 |
++| 리간드 | 포스핀 계열 리간드, 양 0.0198 (구체적 이름은 단정하지 않는다) |
++| 온도 | 303.87 K → 30.7°C (273.15를 뺐다) |
++| 점수 | 0.0750 (시약별 점수의 곱. 수율이 아니다). 모델 버전 v2 |
+ 
+-ASKCOS는 같은 단계에 5개 조건을 냈다. 2순위 이하는 용매는 톨루엔으로 같고, 염기·시약·리간드 조합이 달라진다. 2순위는 촉매가 팔라듐이고 시약이 Cs₂CO₃이며 온도 37.7°C, 점수 0.0054다. 3순위는 염기가 소듐 tert-뷰톡사이드이고 리간드가 있으며 온도 28.1°C, 점수 0.0033이다. 4순위는 염기 없이 촉매와 리간드만 있고 온도 31.2°C, 점수 0.0023이다. 5순위는 용매 없이 촉매·염기·리간드만 있고 온도 27.6°C, 점수 0.0010이다. 이 보고서는 1순위만 대표로 적고, 나머지는 `experiment/vortioxetine/conditions.json` 을 가리킨다.
++ASKCOS는 같은 단계에 5개 조건을 냈다. 1순위만 대표로 적고 나머지는 `experiment/vortioxetine/conditions.json` 을 가리킨다. 2순위 이하는 용매는 톨루엔으로 같고 염기·시약·리간드 조합이 달라진다.
+ 
+-Parrot의 1순위는 촉매 구리(`[Cu]`), 용매 DMF(`CN(C)C=O`), 시약 수산화칼륨(`[K+].[OH-]`)이며 점수 -2.6892다. 2순위는 용매 메탄올, 3순위는 용매 없이 시약만, 그 아래로 DMF 계열, 에탄올 계열이 이어진다. Parrot은 종류를 줄 뿐 양도 온도도 주지 않는다. ASKCOS 점수와 Parrot 점수는 정의가 다르므로 크기를 견주지 않는다.
++Parrot 1순위는 촉매 구리(`[Cu]`), 용매 DMF(`CN(C)C=O`), 시약 수산화칼륨(`[K+].[OH-]`)이며 점수 -2.6892다. Parrot은 종류를 줄 뿐 양도 온도도 주지 않는다.
+ 
+-양쪽 모델이 갈리는 지점이 있다. ASKCOS는 팔라듐 촉매에 포스핀 리간드를, Parrot은 구리 촉매에 DMF를 제안한다. 이는 두 모델이 서로 다른 반응 맥락을 학습했기 때문이며, 어느 쪽이 이 반응에 맞는지는 이 보고서만으로는 판정하지 않는다. 다만 2단계 수율 예측을 위해 ASKCOS 1순위 조건을 썼으므로, 이 보고서의 수율 수치는 ASKCOS 쪽으로 기운 조건 위에 있다. 어느 성분이 예측값이고 어느 성분이 학습 기본값인지도 4절에서 밝힌다.
++양쪽 모델이 갈린다. ASKCOS는 팔라듐 촉매에 포스핀 리간드를, Parrot은 구리 촉매에 DMF를 제안한다. 두 모델이 서로 다른 반응 맥락을 학습했기 때문이며, 어느 쪽이 이 반응에 맞는지는 이 보고서만으로 판정하지 않는다. 다만 2단계 수율 예측을 위해 ASKCOS 1순위 조건을 썼으므로, 이 보고서의 수율 수치는 ASKCOS 쪽으로 기운 조건 위에 있다. 어느 성분이 예측값이고 어느 성분이 학습 기본값인지도 4절에서 밝힌다.
+ 
+ **2단계.** ASKCOS v2 1순위 조건이다. 이 조건의 점수 0.0783으로, 1단계 1순위보다 조금 높다.
+ 
+ 용매: 톨루엔(`Cc1ccccc1`), 양 14.16 (상대값).
+
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -166,16 +166,22 @@
+ Parrot 1순위는 촉매 구리(`[Cu]`), 용매 DMF(`CN(C)C=O`), 시약 수산화칼륨(`[K+].[OH-]`)이며 점수 -2.6892다. Parrot은 종류를 줄 뿐 양도 온도도 주지 않는다.
+ 
+ 양쪽 모델이 갈린다. ASKCOS는 팔라듐 촉매에 포스핀 리간드를, Parrot은 구리 촉매에 DMF를 제안한다. 두 모델이 서로 다른 반응 맥락을 학습했기 때문이며, 어느 쪽이 이 반응에 맞는지는 이 보고서만으로 판정하지 않는다. 다만 2단계 수율 예측을 위해 ASKCOS 1순위 조건을 썼으므로, 이 보고서의 수율 수치는 ASKCOS 쪽으로 기운 조건 위에 있다. 어느 성분이 예측값이고 어느 성분이 학습 기본값인지도 4절에서 밝힌다.
+ 
+-**2단계.** ASKCOS v2 1순위 조건이다. 이 조건의 점수 0.0783으로, 1단계 1순위보다 조금 높다.
++**2단계.** ASKCOS v2 1순위 조건이다. 점수 0.0783으로 1단계 1순위보다 조금 높다.
+ 
+-용매: 톨루엔(`Cc1ccccc1`), 양 14.16 (상대값).
+-촉매: 팔라듐(`[Pd]`), 양 0.0313.
+-리간드: 포스핀 계열 리간드, 양 0.0505.
+-온도: 327.05 K → 53.9°C (273.15를 뺐다).
+-점수: 0.0783 (시약별 점수의 곱. 수율이 아니다). 모델 버전 v2. 이 조건의 `amount_basis`는 2.32로, 반응물 한 가지의 양을 2.32로 둔 상대값이다.
++| 성분 | 값 |
++|---|---|
++| 용매 | 톨루엔(`Cc1ccccc1`), 양 14.16 (상대값) |
++| 촉매 | 팔라듐(`[Pd]`), 양 0.0313 |
++| 리간드 | 포스핀 계열 리간드, 양 0.0505 |
++| 온도 | 327.05 K → 53.9°C (273.15를 뺐다) |
++| 점수 | 0.0783 (시약별 점수의 곱. 수율이 아니다). 모델 버전 v2. `amount_basis` 2.32 (반응물 한 가지=2.32인 상대값) |
+ 
++ASKCOS는 같은 단계에 5개 조건을 냈다. 1순위만 대표로 적고 나머지는 근거 파일로 가리킨다. Parrot 1순위는 용매만 물(`O`)이고 촉매·시약 모두 비어 있으며 점수 -2.2461이다. Parrot은 온도를 주지 않는다.
++
++여기서도 ASKCOS는 팔라듐 기반, Parrot은 물·톨루엔 기반이라 갈린다. 어느 쪽이 실제 문헌 조건에 가까운지는 이 보고서에서 말하지 않는다. 조건 성분의 출처는 4절 표에 있다.
++
+ ASKCOS는 같은 단계에 5개 조건을 냈다. 2순위는 촉매가 팔라듐(II) 아세테이트이고 온도 65.1°C, 점수 0.0502다. 3순위는 염기 소듐 tert-뷰톡사이드가 추가된 조합으로 온도 47.3°C, 점수 0.0377이다. 4순위는 염기와 리간드만 있고 온도 49.5°C, 점수 0.0305다. 5순위는 시약이 추가된 조합으로 온도 47.6°C, 점수 0.0200이다. 이 보고서에는 1순위만 대표로 적는다.
+ 
+ Parrot의 1순위는 용매만 물(`O`)이고 촉매·시약 모두 비어 있으며 점수 -2.2461이다. 2순위는 용매 피리딘, 3순위는 용매 톨루엔에 포스핀 리간드가 시약으로 들어 있고, 그 아래로 톨루엔 단독, 물 기반, DMSO 계열, DMF 계열이 이어진다. Parrot은 온도를 주지 않는다.
+ 
+
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -194,17 +194,19 @@
+ 셀레콕시브는 1단계 경로 하나뿐이다.
+ 
+ **1단계.** ASKCOS v2 1순위 조건이다.
+ 
+-용매: 에탄올(`CCO`), 양 30.46 (상대값).
+-온도: 299.85 K → 26.7°C (273.15를 뺐다).
+-점수: 0.1168 (시약별 점수의 곱. 수율이 아니다). 모델 버전 v2. 이 조건이 ASKCOS가 낸 조건 중 점수가 가장 높다.
++| 성분 | 값 |
++|---|---|
++| 용매 | 에탄올(`CCO`), 양 30.46 (상대값) |
++| 온도 | 299.85 K → 26.7°C (273.15를 뺐다) |
++| 점수 | 0.1168 (시약별 점수의 곱. 수율이 아니다). 모델 버전 v2 |
+ 
+-ASKCOS는 같은 단계에 5개 조건을 냈다. 2순위는 에탄올 용매에 염화수소 시약이 더해져 온도 20.2°C, 점수 0.0591이다. 3순위는 염화수소만 있고 온도 24.7°C, 점수 0.0381이다. 4순위는 트리플루오로아세트산 시약만 있고 온도 23.8°C, 점수 0.0281이다. 5순위는 에탄올과 물 혼합 용매로 온도 19.6°C, 점수 0.0173이다. 이 보고서에는 1순위만 대표로 적고 나머지는 근거 파일로 가리킨다.
++ASKCOS는 같은 단계에 5개 조건을 냈다. 1순위만 대표로 적고 나머지는 근거 파일로 가리킨다.
+ 
+-Parrot의 1순위는 용매 에탄올(`CCO`), 시약 염화수소(`Cl`)이며 점수 -0.9133이다. 2순위는 메탄올+염화수소, 3순위는 아세트산 단독, 4순위는 아세트산+염화수소, 5순위는 에탄올+염화수소(촉매가 염화수소) 식이다. Parrot은 온도도 양도 주지 않는다.
++Parrot 1순위는 용매 에탄올(`CCO`), 시약 염화수소(`Cl`)이며 점수 -0.9133이다. Parrot은 온도도 양도 주지 않는다.
+ 
+-여기서도 ASKCOS와 Parrot이 갈린다. ASKCOS 1순위는 에탄올 단독 용매인 반면, Parrot 1순위는 에탄올에 염화수소가 더해진다. 이 단계도 수율 모델 적용 밖이므로 어느 조건이 맞다 틀리다 말할 근거는 이 보고서에 없다. 다만 예측값이 다르다는 사실은 기록한다.
++ASKCOS 1순위는 에탄올 단독, Parrot은 에탄올+염화수소로 갈린다. 이 단계도 수율 모델 적용 밖이므로 어느 조건이 맞다 틀리다 말할 근거는 이 보고서에 없다.
+ 
+ ---
+ 
+ ## 4. 산출율
+
+[0m
+[0m→ [0mRead report/report.md[90m [limit=60, offset=396][0m
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -398,22 +398,24 @@
+ | 1단계 생성물: 1-((2-브로모페닐)티오)-2,4-다이메틸벤젠 | 116.5 (추정) | 357.81 (추정) | EPI Suite 추정 | 고체 (녹는점 116.5°C) | -85.8 | +327.1 | 0.0 | 생성물이 반응 온도보다 85.8°C 높은 녹는점. 반응 중 석출될 수 있다. |
+ | 2단계 반응물1: 피페라진 | 106.0 (실측); 추정 7.3°C | 146.0 (실측) | PubChem CID 4837 실측; EPI Suite 추정값은 7.3°C (차이 98.7°C) | 고체 (녹는점 106.0°C) | -52.1 | +92.1 | 2.1 | 반응물이 고체. 실측 녹는점이 반응 온도보다 52.1°C 높다. 추정만 쓰면 액체라고 잘못 판단했을 것이다. |
+ | 2단계 생성물: 보르티옥세틴 | 174.64 (추정) | 425.93 (추정) | EPI Suite 추정 | 고체 (녹는점 174.64°C) | -120.7 | +372.0 | 0.0 | 생성물이 반응 온도보다 120.7°C 높은 녹는점. 반응 중 석출될 수 있다. |
+ 
+-**걸림돌.** `issues` 칸에 적힌 걸림돌은 비어 있지 않은 것을 모두 옮긴다.
++**걸림돌.** `issues` 칸에 적힌 걸림돌 중 비어 있지 않은 것을 표로 옮긴다.
+ 
+-- 1단계 생성물(1-((2-브로모페닐)티오)-2,4-다이메틸벤젠): 생성물이 반응 온도보다 85.8°C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다.
+-- 2단계 반응물1(피페라진): 반응물이 고체다. 녹는점이 반응 온도보다 52.1°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다.
+-- 2단계 생성물(보르티옥세틴): 생성물이 반응 온도보다 120.7°C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다.
++| 단계·물질 | 걸림돌 |
++|---|---|
++| 1단계 생성물(1-((2-브로모페닐)티오)-2,4-다이메틸벤젠) | 생성물이 반응 온도보다 85.8°C 높은 녹는점을 가진다. 반응 중 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다. |
++| 2단계 반응물1(피페라진) | 반응물이 고체다. 녹는점이 반응 온도보다 52.1°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다. |
++| 2단계 생성물(보르티옥세틴) | 생성물이 반응 온도보다 120.7°C 높은 녹는점을 가진다. 반응 중 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다. |
+ 
+-**실측과 추정의 차이.** 피페라진은 실측 녹는점 106.0°C, 끓는점 146.0°C인데, EPI Suite 추정은 녹는점 7.3°C, 끓는점 163.75°C였다. 녹는점 차이가 98.7°C나 나서, 추정만 보면 피페라진을 액체로 판단했을 것이다. 실제로는 반응 온도 53.9°C에서 고체다. 이 차이가 상태 판정을 뒤집으므로 반드시 적는다. 추정만 보고 판단했다면 무엇을 놓쳤을지도 함께 적는다: 피페라진을 용매에 녹이거나 가열하지 않으면 반응에 넣기 어렵다는 사실을 놓쳤을 것이다.
++**실측과 추정의 차이.** 피페라진은 실측 녹는점 106.0°C, 끓는점 146.0°C인데 EPI Suite 추정은 녹는점 7.3°C, 끓는점 163.75°C였다. 녹는점 차이가 98.7°C나 나서, 추정만 보면 피페라진을 액체로 판단했을 것이다. 실제로는 반응 온도 53.9°C에서 고체다. 이 차이가 상태 판정을 뒤집으므로 반드시 적는다. 추정만 보고 판단했다면 피페라진을 용매에 녹이거나 가열하지 않으면 반응에 넣기 어렵다는 사실을 놓쳤을 것이다.
+ 
+-**기화 쪽 걸림.** 끓는점 여유와 증기압을 본다. 1단계 반응물들은 끓는점이 228~234°C로 반응 온도 30.7°C에서 197~203°C 여유가 있다. 증기압도 0.06~0.08 mmHg로 낮다. 2단계 피페라진은 끓는점 146.0°C로 여유 92.1°C, 증기압 2.1 mmHg다. 10 mmHg 기준을 넘는 물질은 없다. 끓는점에 가까운 물질도 없다(근접 기준 30°C 이내 없음). 따라서 기화 쪽으로 걸리는 것은 없다. 없다도 분석이므로, 끓는점 여유와 증기압 수치를 근거로 그렇게 적는다.
++**기화 쪽 걸림.** 끓는점 여유와 증기압을 본다. 1단계 반응물들은 끓는점이 228~234°C로 반응 온도 30.7°C에서 197~203°C 여유가 있고, 증기압은 0.06~0.08 mmHg로 낮다. 2단계 피페라진은 끓는점 146.0°C로 여유 92.1°C, 증기압 2.1 mmHg다. 10 mmHg 기준을 넘는 물질은 없고, 끓는점에 가까운 물질도 없다(근접 기준 30°C 이내 없음). 따라서 기화 쪽으로 걸리는 것은 없다. 없다도 분석이므로, 수치를 근거로 그렇게 적는다.
+ 
+ **단계별 정리(`per_step_reading`).**
+ 
+ - 1단계(30.7°C): 고체 반응물 0, 기체 0, 생성물 고체. 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다.
+-- 2단계(53.9°C): 고체 반응물 1(피페라진), 기체 0, 생성물 고체. 반응 온도에서 고체인 반응물이 있다: 피페라진. 녹이거나 흩어 넣어야 한다. 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다.
++- 2단계(53.9°C): 고체 반응물 1(피페라진), 기체 0, 생성물 고체. 피페라진은 녹이거나 흩어 넣어야 한다. 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다.
+ 
+ **셀레콕시브의 단계별 상태.** 반응 온도는 26.7°C다. 반응물 둘과 생성물 모두 반응 온도에서 고체다. 자세한 수치(녹는점·끓는점·mp 출처·상태·마진은 아래 표를 보면 되고, 전체 값은 `experiment/celecoxib/episuite.json` 에 있다.
+ 
+ | 물질 (단계·역할) | 녹는점 (°C) | mp 출처 | 반응 온도에서 상태 | 녹는점 여유 (°C) |
+
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -428,19 +428,17 @@
+ 
+ **걸림돌.**
+ 
+ - 1단계 반응물1(p-하이드라지노벤젠설폰아마이드): 반응물이 고체다. 녹는점이 반응 온도보다 105.2°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다.
+-- 1단계 반응물2(4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온): 반응물이 고체다. 녹는점이 반응 온도보다 29.8°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다.
+-- 1단계 생성물(셀레콕시브): 생성물이 반응 온도보다 131.3°C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다.
++- 1단계 반응물2(다이케톤): 반응물이 고체다. 녹는점이 반응 온도보다 29.8°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 한다.
++- 1단계 생성물(셀레콕시브): 생성물이 반응 온도보다 131.3°C 높은 녹는점을 가진다. 반응 중 석출될 수 있다.
+ 
+-**실측과 추정의 차이.** 셀레콕시브는 실측 녹는점 158.0°C, EPI Suite 추정 212.62°C로 54.6°C 차이가 났다. 차이는 보르티옥세틴 쪽보다 작지만, 추정만 보면 녹는점을 더 높게 잡게 된다. 상태 판정 자체는 실측(158.0°C)이나 추정(212.62°C) 모두 반응 온도 26.7°C보다 높아 고체로 같지만, 추정치가 실제보다 54.6°C 높다는 사실은 기록한다. 추정과 실측이 다른 경우 그 차이를 적는다는 규칙을 따른다.
++**실측과 추정의 차이.** 셀레콕시브는 실측 녹는점 158.0°C, EPI Suite 추정 212.62°C로 54.6°C 차이가 났다. 차이가 보르티옥세틴 쪽보다 작지만, 추정만 보면 녹는점을 더 높게 잡게 된다. 상태 판정은 실측·추정 모두 반응 온도 26.7°C보다 높아 고체로 같지만, 추정치가 실제보다 54.6°C 높다는 사실은 기록한다.
+ 
+-**기화 쪽 걸림.** 셀레콕시브 쪽도 끓는점이 268~500°C로 반응 온도 26.7°C에서 여유가 크고, 증기압은 0.0~0.01 mmHg로 낮다. 10 mmHg 기준을 넘는 물질은 없다. 끓는점에 가까운 물질도 없다. 따라서 기화 쪽으로 걸리는 것은 없다. 없다도 분석이므로, 끓는점 여유와 증기압 수치를 근거로 적는다.
++**기화 쪽 걸림.** 셀레콕시브 쪽도 끓는점이 268~500°C로 반응 온도 26.7°C에서 여유가 크고, 증기압은 0.0~0.01 mmHg로 낮다. 10 mmHg 기준을 넘는 물질은 없고 끓는점에 가까운 물질도 없다. 따라서 기화 쪽으로 걸리는 것은 없다.
+ 
+-**단계별 정리.**
++**단계별 정리.** 1단계(26.7°C): 고체 반응물 2, 기체 0, 생성물 고체. 반응물 둘을 녹이거나 흩어 넣어야 하고, 생성물은 반응 중 석출을 염두에 둔다.
+ 
+-- 1단계(26.7°C): 고체 반응물 2(p-하이드라지노벤젠설폰아마이드, 다이케톤), 기체 0, 생성물 고체. 반응 온도에서 고체인 반응물이 있다: p-하이드라지노벤젠설폰아마이드, 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온. 녹이거나 흩어 넣어야 한다. 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다.
+-
+ ### (3) 하네스 비교
+ 
+ 같은 `SKILL.md`, 같은 실험 결과, 같은 LLM(Solar Pro 4)을 두고 하네스만 바꿔 보고서를 만들게 했다. 결과는 `experiment/harness_compare/harness_comparison.json`이다. 하네스는 opencode와 pi 두 가지를 비교했고, feynman은 공개 설치처와 문서를 확인하지 못해 비교에 넣지 못했다(`excluded` 칸). 교수 공지에서의 'opencode, pi, feynman 등'은 예시 목록이다.
+ 
+
+[0m
+[0m✗ [0mEdit report/report.md failed
+[91m[1mError: [0mCould not find oldString in the file. It must match exactly, including whitespace, indentation, and line endings.
+[0m→ [0mRead report/report.md[90m [limit=30, offset=355][0m
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -368,12 +368,10 @@
+ | 보르티옥세틴 | 28.50 | -8.67 | -0.351 | 8.319 | 4.891 | 298.45 |
+ | 1단계 생성물 (중간체) | 31.36 | -8.932 | -0.583 | 8.349 | 4.846 | 293.22 |
+ | 2단계: 피페라진 | -5.62 | -9.104 | 2.802 | 11.906 | 0.884 | 86.14 |
+ 
+-생성열은 보르티옥세틴 28.50 kcal/mol, 중간체 31.36 kcal/mol이다. 피페라진은 -5.62 kcal/mol로 안정하다. HOMO-LUMO 간격은 보르티옥세틴 8.319 eV, 중간체 8.349 eV로 비슷하고, 피페라진만 11.906 eV로 넓다. 쌍극자는 보르티옥세틴 4.891 D, 중간체 4.846 D로 비슷하고 피페라진은 0.884 D로 낮다. 1단계 출발물질(2-브로모벤젠싸이올, 4-아이오도-m-자일렌)과 이온화 퍼텐셜은 근거 파일에 있다.
++생성열은 보르티옥세틴 28.50 kcal/mol, 중간체 31.36 kcal/mol이다. 피페라진은 -5.62 kcal/mol로 안정하다. HOMO-LUMO 간격은 보르티옥세틴 8.319 eV, 중간체 8.349 eV로 비슷하고 피페라진만 11.906 eV로 넓다. 쌍극자는 보르티옥세틴 4.891 D, 중간체 4.846 D로 비슷하고 피페라진은 0.884 D로 낮다. 1단계 출발물질과 이온화 퍼텐셜은 근거 파일에 있다. 이 값들은 정성적 지표이며 PM6 추정치라 실험값이 아니다. 생성열로 반응열을 단정하지 않는다.
+ 
+-이 값들은 정성적으로 "분간자가 전자를 얼마나 쉽게 내놓고 받아들이는지"와 "분자가 얼마나 극성이 있는지"를 말해 준다. 다만 PM6는 반경험적 방법이라 정확도가 제한되고, 실험값이 아니다. 생성열로 반응열을 직접 예단하지 않는다.
+-
+ **셀레콕시브와 관련 분자.** 셀레콕시브와 단계 분자의 PM6 계산값 중 대표값만 표에 넣는다. 전체 값은 `experiment/celecoxib/mopac_results.json` 을 가리킨다.
+ 
+ | 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | 간격 (eV) | 쌍극자 (D) | 분자량 |
+ |---|---|---|---|---|---|---|
+
+[0m
+[0m← [0mEdit report/report.md
+Index: C:\Users\JSD\Desktop\organic_제출\report\report.md
+===================================================================
+--- C:\Users\JSD\Desktop\organic_제출\report\report.md
++++ C:\Users\JSD\Desktop\organic_제출\report\report.md
+@@ -378,9 +378,9 @@
+ | 셀레콕시브 | -172.94 | -9.552 | -1.322 | 8.23 | 9.898 | 381.37 |
+ | 1단계: p-하이드라지노벤젠설폰아마이드 | -61.03 | -8.838 | -0.54 | 8.298 | 8.846 | 187.22 |
+ | 1단계: 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온 | -222.21 | -9.933 | -1.002 | 8.931 | 9.963 | 230.19 |
+ 
+-생성열은 셀레콕시브 -172.94 kcal/mol, 다이케톤 출발물질이 -222.21 kcal/mol로 매우 안정하다. 쌍극자는 셀레콕시브 9.898 D, 다이케톤 9.963 D로 크고, 생성물이 7.606 D로 다소 낮다. HOMO는 셀레콕시브 -9.552 eV, 다이케톤 -9.933 eV다. LUMO는 셀레콕시브 -1.322 eV, 다이케톤 -1.002 eV다. 전체 분자량과 이온화 퍼텐셜은 근거 파일에 있다.
++생성열은 셀레콕시브 -172.94 kcal/mol, 다이케톤 출발물질이 -222.21 kcal/mol로 매우 안정하다. 쌍극자는 셀레콕시브 9.898 D, 다이케톤 9.963 D로 크고, 생성물이 7.606 D로 다소 낮다. HOMO는 셀레콕시브 -9.552 eV, 다이케톤 -9.933 eV, LUMO는 셀레콕시브 -1.322 eV, 다이케톤 -1.002 eV다. 전체 분자량과 이온화 퍼텐셜은 근거 파일에 있다.
+ 
+ 두 표적 모두 pKa는 계산되지 않았다. 이 분자들에는 산소에 붙은 수소(O-H)가 없어 MOPAC이 pKa 계산을 하지 않았다. 'JOB ENDED NORMALLY'가 찍혀도 계산된 pKa는 없다. pKa는 O-H 수소에만 해당하므로 N-H나 염기 자리의 양성자화에 쓸 수 없다. 보르티옥세틴의 피페라진 질소나 셀레콕시브의 설폰아마이드 질소는 이 계산 대상이 아니다.
+ 
+ ### (2) EPI Suite 물성과 상태
+
+[0m
+[0m→ [0mRead report/report.md[90m [limit=120, offset=455][0m
+[93m[1m! [0mpermission requested: external_directory (C:\Users\JSD\데스크톱\organic_제출\report\*); auto-rejecting
+[0m✗ [0mEdit C:/Users/JSD/데스크톱/organic_제출/report/report.md failed
+[91m[1mError: [0mThe user rejected permission to use this specific tool call.
