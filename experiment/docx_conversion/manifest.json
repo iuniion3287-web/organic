@@ -30,7 +30,7 @@
     {
       "step": "s10_docx",
       "status": "ok",
-      "at": "2026-12-18T01:48:06+09:00",
+      "at": "2026-12-18T02:02:16+09:00",
       "layout": {
         "image_width_inches": 3.6,
         "margin_cm": 2.0,
@@ -52,13 +52,13 @@
     {
       "step": "s11_pages",
       "status": "ok",
-      "at": "2026-12-18T01:48:14+09:00",
+      "at": "2026-12-18T02:02:23+09:00",
       "pages": 18,
       "limit": 20,
       "outputs": [
-        "report/page_count.json"
+        "experiment/report_build/page_count.json"
       ]
     }
   ],
-  "updated": "2026-12-18T01:48:14+09:00"
+  "updated": "2026-12-18T02:02:23+09:00"
 }

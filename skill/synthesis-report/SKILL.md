@@ -265,8 +265,12 @@ PDF 로는 12쪽이었다. 그 숫자를 믿고 글을 깎으면 쓸 수 있는 
 
 마크다운으로 쓰고 `report/report.md` 에 둔다.
 
-제출하는 것은 워드 파일 하나다. 다 쓴 뒤 아래를 돌려 변환하고, 원고와 중간 파일은
-`experiment/report_build/` 로 옮긴다. `report/` 에는 `report.docx` 만 남긴다.
+**제출하는 것은 PDF 하나다.** 다 쓴 뒤 아래를 돌리면 워드를 거쳐 PDF 가 나온다.
+워드 파일은 PDF 를 만들기 위한 중간 산출물이다.
+`report/` 에는 `report.pdf` 만 남기고, 원고와 워드 파일은 `experiment/report_build/` 로 옮긴다.
+
+쪽수는 PDF 를 세어 정한다. 워드로 열면 글꼴과 프린터 설정에 따라 두세 쪽이 더 나오므로,
+제출하는 PDF 의 쪽수가 기준이다.
 
 ```
 python skill/synthesis-report/scripts/s10_docx.py

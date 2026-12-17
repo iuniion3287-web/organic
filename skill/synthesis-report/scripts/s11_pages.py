@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -128,16 +129,31 @@ def main() -> int:
         "measured_by": "내보낸 PDF 의 페이지 객체 수",
         "note": "쪽수는 글꼴과 여백에 따라 달라진다. 다른 기기에서 연 쪽수와 다를 수 있다.",
     }
-    path = write_json(REPO_ROOT / "report" / "page_count.json", result)
+    path = write_json(REPO_ROOT / "experiment" / "report_build" / "page_count.json", result)
     append_manifest("docx_conversion", run_record(
         "s11_pages", status="ok" if within else "failed",
         pages=pages, limit=args.limit, outputs=[rel(path)],
     ))
 
+    # 제출물은 PDF 하나다. 워드 파일과 원고는 보관 폴더로 옮긴다.
+    build = REPO_ROOT / "experiment" / "report_build"
+    build.mkdir(parents=True, exist_ok=True)
+    moved = []
+    for name in ("report.docx", "report.md", "page_count.json"):
+        src = REPO_ROOT / "report" / name
+        if src.is_file() and src.name != pdf.name:
+            shutil.copy2(src, build / name)
+            src.unlink()
+            moved.append(name)
+    result["moved_to_build"] = moved
+    result["submission_file"] = rel(pdf)
+
     mark = "제한 안" if within else "제한 초과"
     print(f"실제 쪽수: {pages}쪽 / 제한 {args.limit}쪽 — {mark}")
     if pdf.is_file():
-        print(f"PDF 생성: {rel(pdf)}")
+        print(f"PDF 생성: {rel(pdf)}  ← 제출물")
+    if result.get("moved_to_build"):
+        print(f"보관 폴더로 옮김: {', '.join(result['moved_to_build'])} → experiment/report_build/")
     if not within:
         print(f"{pages - args.limit}쪽 넘는다. SKILL.md 의 절별 예산을 줄이고 다시 생성한다.",
               file=sys.stderr)
