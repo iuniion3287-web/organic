@@ -1,0 +1,27 @@
+{
+  "target": "docx_conversion",
+  "created": "2026-12-18T03:44:30+09:00",
+  "environment": {
+    "python": "3.13.12",
+    "executable": "C:\\Users\\JSD\\miniconda3\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "rdkit": "2026.3.2",
+      "aizynthfinder": null,
+      "torch": null,
+      "transformers": null,
+      "xgboost": "3.2.0",
+      "drfp": null,
+      "python-docx": "1.2.0"
+    }
+  },
+  "steps": [
+    {
+      "step": "s10_docx",
+      "status": "failed",
+      "at": "2026-12-18T03:46:33+09:00",
+      "error": "보고서 원고가 없다: report/report.md\n하네스가 스킬을 따라 report/report.md 를 먼저 만들어야 한다."
+    }
+  ],
+  "updated": "2026-12-18T03:46:33+09:00"
+}
