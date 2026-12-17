@@ -2,5 +2,27 @@
   "$schema": "https://opencode.ai/config.json",
   "skills": {
     "paths": ["./skill"]
+  },
+  "provider": {
+    "upstage": {
+      "models": {
+        "solar-pro4": {
+          "limit": { "context": 524288, "output": 131072 },
+          "options": {
+            "reasoningEffort": "high",
+            "temperature": 0.2,
+            "frequency_penalty": 0
+          }
+        },
+        "solar-mini-4-5": {
+          "limit": { "context": 524288, "output": 131072 },
+          "options": {
+            "reasoningEffort": "high",
+            "temperature": 0.2,
+            "frequency_penalty": 0
+          }
+        }
+      }
+    }
   }
 }
