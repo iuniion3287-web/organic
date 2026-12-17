@@ -85,6 +85,46 @@ def apply_layout(doc) -> None:
     pf.space_after = Pt(4)
 
 
+# 절마다 이만큼은 써야 한다. 지침의 예산표와 같은 값이다.
+# 짧게 쓰고 끝내는 일이 되풀이돼서, 글로 적는 대신 여기서 검사한다.
+SECTION_MIN = {
+    "1": 1800, "2": 2500, "3": 2000, "4": 2100, "5": 1300,
+    "6": 3300, "7": 1000, "8": 2300, "9": 2400,
+}
+FIGURE_MIN = 7
+
+
+def check_substance(text, source):
+    """보고서가 너무 짧거나 그림이 모자라면 멈춘다."""
+    import re as _re
+    parts = _re.split(r"^(##\s*(\d)\.[^\n]*)$", text, flags=_re.M)
+    sizes = {}
+    for i in range(1, len(parts), 3):
+        sizes[parts[i + 1]] = len(parts[i + 2].strip())
+
+    short = [(n, sizes.get(n, 0), lo) for n, lo in sorted(SECTION_MIN.items())
+             if sizes.get(n, 0) < lo]
+    figures = text.count("![")
+    total = sum(sizes.values())
+
+    problems = []
+    if short:
+        problems.append("분량이 모자란 절:")
+        for n, got, lo in short:
+            problems.append(f"    {n}절: {got:,}자 (최소 {lo:,}자, {lo - got:,}자 모자람)")
+    if figures < FIGURE_MIN:
+        problems.append(f"  그림이 {figures}장이다. {FIGURE_MIN}장을 모두 넣어야 한다.")
+
+    if problems:
+        raise MissingResource(
+            f"{rel(source)} 는 아직 낼 수 있는 상태가 아니다. 본문 합계 {total:,}자.\n"
+            + "\n".join("  " + x for x in problems)
+            + "\n\n  빈 말로 늘리지 말고 데이터에 있는데 아직 안 쓴 것을 찾아 쓴다."
+            "\n  모델끼리 갈린 자리, 실패한 회차, 조건을 바꿨을 때 결과가 움직인 폭,"
+            "\n  수치가 무슨 뜻인지 덧붙이는 한 줄이다. 지침의 '분량이 모자랄 때' 를 본다."
+        )
+
+
 def convert(source: Path, out: Path) -> dict:
     try:
         from docx import Document
@@ -125,6 +165,8 @@ def convert(source: Path, out: Path) -> dict:
             f"{rel(source)} 에 '## 1. 표적 물질 선정' 이 없다. 보고서 형식이 아니다.\n"
             "지침 5절의 아홉 줄을 절 제목으로 써서 다시 쓴다."
         )
+
+    check_substance(text, source)
 
     lines = text.splitlines()
     doc = Document()
