@@ -1,363 +1,468 @@
-# 합성 보고서
+# 보고: 보르티옥세틴과 셀레콕시브의 머신러닝 기반 합성 예측
 
 ## 1. 표적 물질 선정
 
-### 1-1. 보르티옥세틴 (Vortioxetine)
+### 보르티옥세틴 (Vortioxetine)
 
+보르티옥세틴은 주요우울장애 치료제로 2013년 미국 FDA 승인을 받은 다중모드(multimodal) 항우울제다. 세로토닌 재흡수를 막는 동시에 여러 세로토닌 수용체에 각각 다르게 작용한다. 재흡수만 막는 기존 SSRI 계열과 작용 방식이 다르고, 우울증 환자에서 흔히 함께 나타나는 인지기능 저하에 대한 효과가 따로 보고되어 왔다(`targets.json`, `indication`·`background`).
+
+우울증 치료제가 기분에만 작용한다고 생각했는데, 이 약은 인지기능 쪽을 따로 겨냥한다는 점이 눈에 들어왔다. 분자를 열어 보니 황 하나가 두 벤젠 고리를 잇고 거기에 피페라진이 붙은 단순한 모양인데, 그 단순한 구조가 여러 수용체에 다르게 작용한다는 점이 궁금했다(`targets.json`, `what_drew_interest`).
+
+그래서 이 표적을 골랐다. 공개된 공정 경로가 2단계이고 그 중 한 단계가 아릴할라이드+아민 C–N 커플링, 즉 Buchwald-Hartwig 반응이다. 이 반응은 수율 모델(Yield-BERT / DRFP)의 학습 반응군 안에 들어오므로, 경로·조건·수율 세 가지를 모두 모델 출력으로 채울 수 있는 표적이다(`targets.json`, `why_selected`). 고리 개수는 벤젠 2개와 피페라진 1개이고, 싸이오펜 고리는 없다(`targets.json`, `rings`). 만들어야 할 결합은 두 가지다. 하나는 두 벤젠 고리를 잇는 C–S 싸이오에터 결합이고, 다른 하나는 벤젠과 피페라진을 잇는 C–N 결합이다. 두 벤젠이 직접 맞붙은 바이아릴 C–C 결합은 이 분자에 없다(`targets.json`, `key_bonds`).
+
+<figure>
 ![표적 분자 보르티옥세틴 (Vortioxetine), PubChem CID 9966051](experiment/vortioxetine/figures/target.png)
+<figcaption>표적 분자 보르티옥세틴 (Vortioxetine), PubChem CID 9966051 — source: skill/synthesis-report/references/targets.json, drawn from SMILES CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C</figcaption>
+</figure>
 
-보르티옥세틴은 주요우울장애 치료에 쓰이는 중추신경계 조절 약물이다. 세로토닌 재흡수 억제와 수용체 조절을 함께 다루는 다중 작용 프로파일 때문에, 단일 기전 약물과 달리 여러 결합 양식을 한 분자에 어떻게 쌓는지 보여주는 사례로 관심을 끌었다. 이 과제에서는 그 결합 양식을 만드는 결합 단계의 종류(C–S, C–N)와 단계 수를 함께 볼 수 있다는 점에서 선정했다.
+### 셀레콕시브 (Celecoxib)
 
-표적 분자는 SMILES `CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C` 로 표현된다. 벤젠 고리와 티오펜 고리가 황 하나로 이어진 싸이오에터 연결, 그리고 그 바이아릴 조각과 피페라진을 잇는 C–N 결합이 골격을 규정한다. PubChem에서는 CID 9966051로 정렬되어 있다.
+셀레콕시브는 골관절염·류마티스관절염 등의 염증과 통증에 쓰는 선택적 COX-2 억제제로, 1998년 미국 FDA 승인을 받았다(`targets.json`, `indication`·`approval`). COX-1과 COX-2 중 COX-2만 골라 막는 약이다. 기존 소염진통제가 COX-1까지 막아 위장관 부작용을 일으키던 문제를 피하려는 설계였다. 같은 계열의 로페콕시브가 심혈관 위험 때문에 2004년 시장에서 내려간 뒤에도 셀레콕시브는 남아 쓰이고 있다(`targets.json`, `background`).
 
-이 표적이 이 과제에서 보여 주는 핵심은 두 가지다. 첫째, 하나의 표적 안에서 서로 다른 결합 양식(C–S와 C–N)이 한 경로에 함께 나타날 수 있다. 둘째, 그 중 한 단계(C–N 커플링)만 수율 모델의 학습 반응군에 닿아서, 같은 도구로도 단계마다 수율 예측 가능 여부가 갈린다는 점을 확인할 수 있다.
+효소 두 가지 중 하나만 골라 막는다는 발상이 흥미로웠다. 같은 설계로 만든 약이 하나는 퇴출되고 하나는 남았다는 점도 함께 찾아보게 됐다. 구조를 보니 가운데 피라졸 고리를 사이에 두고 설폰아마이드와 트라이플루오로메틸이 양쪽에 붙어 있어, 이 고리를 어떻게 만드느냐가 합성의 핵심이겠다고 생각했다(`targets.json`, `what_drew_interest`).
 
-### 1-2. 셀레콕시브 (Celecoxib)
+보르티옥세틴과 대비하려는 용도로 선택했다. 공개 경로의 핵심 단계가 1,3-디케톤과 아릴하이드라진의 피라졸 고리화인데, 이는 수율 모델의 학습 반응군 밖이다. 같은 절차로 돌렸을 때 보르티옥세틴은 수율 예측까지 갔고 셀레콕시브는 적용 범위 밖이 되는 차이를 가려 보려는 표적이다(`targets.json`, `why_selected`). 고리 개수는 벤젠 2개와 피라졸 1개이고, 한쪽 벤젠에 설폰아마이드가, 다른 쪽에 메틸이 붙어 있다(`targets.json`, `rings`). 핵심은 가운데 피라졸 고리를 닫는 고리화다. 1,3-다이케톤과 아릴하이드라진이 축합해 고리를 만든다. 아릴 할라이드와 아민이 만나는 C–N 커플링은 이 경로에 없다(`targets.json`, `key_bonds`).
 
+<figure>
 ![표적 분자 셀레콕시브 (Celecoxib), PubChem CID 2662](experiment/celecoxib/figures/target.png)
+<figcaption>표적 분자 셀레콕시브 (Celecoxib), PubChem CID 2662 — source: skill/synthesis-report/references/targets.json, drawn from SMILES CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F</figcaption>
+</figure>
 
-셀레콕시브는 사이클로옥시게나제-2(COX-2)를 선택적으로 억제하는 비스테로이드성 소염진통제이다. COX-2 선택성이 사람을 끌어들인 출발점이었고, 설폰아마이드와 피라졸 고리가 함께 있는 구조가 그 선택성과 붙어 있다는 점이 이 물질을 찾아보게 만든 이유다.
+두 표적을 함께 고른 이유는 같다. 같은 도구 모음으로 돌렸을 때 한쪽은 수율 모델 적용 범위 안에 들고 다른 쪽은 밖에 드는 대비를 한 보고서 안에서 보여 주려는 것이다. 보르티옥세틴은 경로·조건·수율을 모두 모델 출력으로 채울 수 있는 경우이고, 셀레콕시브는 경로는 찾았지만 수율 모델은 쓰지 못하는 경우다.
 
-표적 분자는 SMILES `CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F` 로 표현된다. 벤젠 고리 둘과 피라졸 고리 하나로 이루어져 있으며, 피라졸에 설폰아마이드와 2,2-다이플루오로에틸기가 붙어 있다. PubChem에서는 CID 2662로 정렬되어 있다.
+### 합성경로
 
-이 표적이 이 과제에서 보여 주는 핵심은, 학습 반응군과 맞지 않는 결합만 가진 형태도 경로 탐색은 된지만, 수율 예측에서는 적용 범위 밖으로 남는다는 점이다. 즉 경로 탐색과 수율 예측을 같은 도구로 연달아 돌렸을 때 어디까지 갈 수 있고 어디서 막히는지를 보여 주는 사례로 선정했다.
+#### 보르티옥세틴
 
-### 1-3. 두 표적의 비교
+AiZynthFinder(버전 4.4.1, https://github.com/MolecularAI/aizynthfinder)가 탐색한 경로는 766개가 발견되었고 그 중 351개가 해결되었다. 탐색 시간은 46.48초다(`experiment/vortioxetine/route_reactions.json`, `search`). 이 가운데 규칙 `cn_coupling`으로 선택한 경로가 보고서에 싣는 경로다. 아릴 할라이드+아민 C–N 커플링 단계를 포함하는 경로 중, 단계 수가 가장 적고 그 중 가장 약한 단계의 정책 확률이 가장 높은 경로를 골랐다. 그 이유는 수율 모델(Yield-BERT, DRFP)의 학습 반응군이 바로 그 반응이라, 이 경로를 골라야 수율까지 비교할 수 있기 때문이다(`experiment/vortioxetine/route_reactions.json`, `route_selection`). 선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니다. 이 경로로 AiZynthFinder가 찾은 단계별 반응은 다음과 같다.
 
-두 표적은 같은 도구로 처리했지만 성질이 다르다. 보르티옥세틴은 C–S 결합과 C–N 결합이 섞인 2단계 경로로 정리되었고, 셀레콕시브는 단일 단계의 1단계 경로로 정리되었다. 더 중요한 차이는 수율 모델의 학습 반응군(아릴 할라이드 + 아민 → C–N 결합)에 닿는지 여부인데, 이 차이는 뒤에서 다시 다룬다.
+1단계는 2-브로모벤젠싸이올(`Sc1ccccc1Br`)과 4-아이오도-m-자일렌(`Cc1ccc(I)c(C)c1`)이 반응해 1-((2-브로모페닐)싸이오)-2,4-다이메틸벤젠(`Cc1ccc(Sc2ccccc2Br)c(C)c1`)을 만드는 반응이다(`experiment/vortioxetine/route_reactions.json`, `steps[0]`).
 
-## 2. 합성경로
-
-### 2-1. 보르티옥세틴
-
-경로 선택 규칙은 `cn_coupling` 이었다. 이 규칙은 아릴 할라이드 + 아민 C–N 커플링 단계를 포함하는 경로 중 단계 수가 가장 적고, 그중 가장 약한 단계의 정책 확률이 가장 높은 경로를 고르도록 되어 있다. 이 규칙을 쓴 이유는, 그 반응군이 수율 모델(Yield-BERT, DRFP)의 학습 반응군이라 경로를 이렇게 골라야 수율까지 비교할 수 있기 때문이다.
-
-선택된 경로는 2단계이다.
-
-1단계: `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1`
-
-반응물과 생성물만 보면 2-브로모벤젠싸이올과 4-아이오도-m-자일렌이 만나, 방향족 고리 사이에 황이 끼는 C–S 결합이 만들어지는 반응이다. 생성되는 중간체는 1-((2-브로모페닐)티오)-2,4-다이메틸벤젠이다. 이 단계의 템플릿 코드는 13117, 정책 확률은 0.9334999918937683이며, 템플릿 분류는 0.0 Unrecognized이다.
-
-2단계: `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
-
-중간체와 피페라진을 결합해, 벤젠 고리와 피페라진 사이에 C–N 결합을 만드는 단계이다. 생성물은 보르티옥세틴 자체이다. 이 단계의 템플릿 코드는 12413, 정책 확률은 0.09319999814033508이며, 템플릿 분류는 0.0 Unrecognized이다.
-
-정책 확률은 템플릿 우선순위 점수이며 수율이 아니다. 1단계가 낮고 2단계가 낮다고 해서 어느 쪽이 더 잘 된다고 읽으면 안 된다. 이 표의 숫자는 탐색기가 그 템플릿을 얼마나 우선적으로 고르느냐를 나타낼 뿐이다.
-
-이 경로는 전구물질의 재고 상태도 함께 정리되어 있다. 1단계 반응물 두 개는 모두 `in_stock`(구입 가능 목록 있음)으로 되어 있고, 2단계 반응물 중 피페라진은 `in_stock`이지만 중간체는 `in_stock`이 아니다. `in_stock`은 ZINC 목록에 있다는 뜻이며 실시간 재고가 아니고, 실험을 보장하지도 않는다.
-
+<figure>
 ![1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.9334999918937683 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)](experiment/vortioxetine/figures/step1_reaction.png)
+<figcaption>1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.9334999918937683 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다) — source: experiment/vortioxetine/route_reactions.json, forward_step 1</figcaption>
+</figure>
 
+2단계는 피페라진(`C1CNCCN1`)과 위 1단계 생성물이 반응해 보르티옥세틴(`Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`)을 만드는 반응이다(`experiment/vortioxetine/route_reactions.json`, `steps[1]`).
+
+<figure>
 ![2단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.09319999814033508 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)](experiment/vortioxetine/figures/step2_reaction.png)
+<figcaption>2단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.09319999814033508 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다) — source: experiment/vortioxetine/route_reactions.json, forward_step 2</figcaption>
+</figure>
 
-이 경로에는 후보 경로가 더 있었다. 총 25개 경로가 저장되었고, 그 중 이 규칙이 고른 경로가 8번 인덱스의 경로였다. 다른 경로를 모두 본문에 올릴 필요는 없고, 근거 파일은 `experiment/vortioxetine/route_alternatives.json` 이다.
+두 단계의 반응식은 아래와 같다(`experiment/vortioxetine/route_reactions.json`, `steps`).
 
+1단계: `Sc1ccccc1Br + Cc1ccc(I)c(C)c1 → Cc1ccc(Sc2ccccc2Br)c(C)c1`
+2단계: `C1CNCCN1 + Cc1ccc(Sc2ccccc2Br)c(C)c1 → Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
+
+정책 확률(policy_probability)은 템플릿 우선순위 점수다. 수율이나 실험 성공확률이 아니다. 1단계가 0.9335, 2단계가 0.0932다(`experiment/vortioxetine/route_reactions.json`, `steps[*].policy_probability`). 이 값은 AiZynthFinder가 그 반응을 고를 때 쓴 템플릿의 우선순위일 뿐, 합성이 잘 될 확률을 뜻하지 않는다.
+
+경로에 등장하는 분자들을 한눈에 보면 아래와 같다.
+
+<figure>
 ![경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.](experiment/vortioxetine/figures/route_overview.png)
+<figcaption>경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다. — source: experiment/vortioxetine/route_reactions.json</figcaption>
+</figure>
 
-### 2-2. 셀레콕시브
+`in_stock`으로 표시된 것은 선택한 출발물질 목록에 있다는 뜻이며, ZINC 목록 기준이지 실시간 재고가 아니다. 1단계의 두 출발물질은 모두 `in_stock`(true, true)이고, 2단계의 피페라진은 `in_stock`(true), 1단계 생성물은 `in_stock`(false)로 표시되어 있다(`experiment/vortioxetine/route_reactions.json`, `steps[*].precursors_in_stock`). 이 값들은 탐색에 쓴 목록에 있다는 뜻일 뿐, 지금 주문이 가능한지는 따로 확인하지 않았다.
 
-경로 선택 규칙은 보르티옥세틴과 같은 `cn_coupling` 이다. 다만 셀레콕시브에서는 C–N 커플링을 포함한 경로가 나오지 않았다. 그래서 규칙에 따라 첫 경로를 그대로 선택했다. 이 표적은 수율 모델 적용 범위 밖이기도 하다.
+후보 경로는 모두 `experiment/vortioxetine/route_alternatives.json`에 들어 있다. 이 보고서는 그 가운데 위 규칙으로 하나만 골라 적었다. 나머지 후보를 하나씩 적자면 분량이 커지므로, 대표값만 여기에 적고 나머지는 그 파일로 가리킨다. 이 경로의 선택 근거는 위에서 밝힌 규칙 하나며, 다른 후보 경로가 화학적으로 나빠서 버린 것은 아니다.
 
-선택된 경로는 1단계이다.
+#### 셀레콕시브
 
-`NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`
+AiZynthFinder가 탐색한 경로는 447개가 발견되었고 그 중 66개가 해결되었다. 탐색 시간은 70.81초다(`experiment/celecoxib/route_reactions.json`, `search`). 셀레콕시브에서는 C–N 커플링을 포함한 경로가 없어, 첫 경로를 그대로 선택했다(`experiment/celecoxib/route_reactions.json`, `route_selection`). 이 표적은 수율 모델 적용 밖이므로, 경로를 고르는 기준이 보르티옥세틴과 다르다.
 
-반응물은 p-하이드라지노벤젠설폰아마이드와 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온이며, 이것이 한 단계에서 셀레콕시브가 된다. 이 단계의 템플릿 코드는 13778, 정책 확률은 0.828499972820282이며, 템플릿 분류는 0.0 Unrecognized이다.
+선택된 경로는 한 단계다. 4-하이드라지노벤젠설폰아마이드(`NNc1ccc(S(N)(=O)=O)cc1`)와 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온(`Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1`)이 반응해 셀레콕시브(`Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`)를 만든다(`experiment/celecoxib/route_reactions.json`, `steps[0]`).
 
-이 경로는 전구물질 두 개 모두 `in_stock`(구입 가능 목록 있음)으로 되어 있다. 역시 이 값은 ZINC 목록에 대한 것이며 실시간 재고나 실험 성공을 뜻하지 않는다.
-
+<figure>
 ![1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.828499972820282 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다)](experiment/celecoxib/figures/step1_reaction.png)
+<figcaption>1단계 반응식. 템플릿 분류 0.0 Unrecognized, 정책 확률 0.828499972820282 (정책 확률은 템플릿 우선순위 점수이며 수율이 아니다) — source: experiment/celecoxib/route_reactions.json, forward_step 1</figcaption>
+</figure>
 
-이 경로에는 후보 경로가 총 5개 저장되었으며, 규칙상 다른 선택지는 없었다. 근거는 `experiment/celecoxib/route_alternatives.json` 이다.
+반응식은 아래와 같다(`experiment/celecoxib/route_reactions.json`, `steps`).
 
+1단계: `NNc1ccc(S(N)(=O)=O)cc1 + Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1 → Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`
+
+정책 확률은 0.8285다(`experiment/celecoxib/route_reactions.json`, `steps[0].policy_probability`). 이것도 템플릿 우선순위 점수이며 수율이 아니다. 두 출발물질은 모두 `in_stock`(true, true)이다(`experiment/celecoxib/route_reactions.json`, `steps[0].precursors_in_stock`).
+
+경로에 등장하는 분자들을 한눈에 보면 아래와 같다.
+
+<figure>
 ![경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다.](experiment/celecoxib/figures/route_overview.png)
+<figcaption>경로에 등장하는 모든 분자. '구입 가능 목록에 있음'은 ZINC 재고 목록 기준이며 실시간 재고가 아니다. — source: experiment/celecoxib/route_reactions.json</figcaption>
+</figure>
 
-## 3. 반응조건
+이 표적에서는 후보 경로가 5개 저장되었다(`experiment/celecoxib/route_reactions.json`, `route_selection`). 모두 C–N 커플링을 포함하지 않는 경로라, 수율 모델과 연결되지 않는다. 후보 경로 전체는 `experiment/celecoxib/route_alternatives.json`에 있다.
 
-### 3-1. 보르티옥세틴
+### 반응조건
 
-조건 예측은 ASKCOS와 Parrot 두 모델을 썼다. 두 모델은 점수를 내는 방식이 다르므로, 두 점수의 크기를 서로 견주지 않는다. ASKCOS v2는 시약별 점수의 곱, Parrot은 빔서치 순위 점수다. 둘 다 수율이 아니다. ASKCOS는 온도를 켈빈으로 내며, 보고서에서는 섭씨로 적기 위해 273.15를 뺐다고 밝힌다. 온도 단위 표기가 v1(섭씨)과 v2(켈빈)에서 다를 수 있으므로, 단계마다 어느 판의 답인지 함께 적는다.
+#### 보르티옥세틴
 
-#### 1단계
+반응조건은 ASKCOS v2 context_recommender(https://gitlab.com/mlpds_mit/askcosv2/context_recommender)와 Parrot(https://github.com/wangxr0526/Parrot) 두 모델에서 받았다. 다만 마지막 재실행에서 ASKCOS 서비스에 닿지 못했다. manifest에는 "실패: ASKCOS 조건 추천 서비스에 연결할 수 없다"로 적혀 있다(`experiment/vortioxetine/manifest.json`, `steps[s2_conditions]`). 그러나 `conditions.json`의 값은 앞선 실행에서 받아 둔 것이다. 마지막 재실행에서 서비스에 닿지 못했을 뿐, 값이 없는 것은 아니다(`experiment/vortioxetine/summary.json`, `conditions` 주석). 그래서 보고서에는 그 값을 그대로 적는다. 다만 그 값이 마지막 실행에서 살아 나온 것은 아니라는 점은 밝혀 둔다.
 
-반응식: `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1`
+ASKCOS의 score는 시약별 점수의 곱이고, Parrot의 scores는 빔서치 순위 점수다. 정의가 다르므로 두 점수의 크기를 견주지 않는다(`experiment/vortioxetine/conditions.json`, `comparison_rule`). ASKCOS v2는 온도를 켈빈으로 응답하므로, 섭씨로 적을 때 273.15를 뺐다. Parrot의 공개 USPTO 설정은 온도를 예측하지 않는다. 없는 온도를 지어내지 않는다(`experiment/vortioxetine/conditions.json`, `models.parrot.temperature`).
 
-ASKCOS v2가 낸 1순위 조건은 다음과 같다.
+**1단계 — 보르티옥세틴 1단계 (C–S 싸이오에터 형성)**
 
-- 용매: 톨루엔
-- 촉매: 팔라듐
-- 염기: 소듐 tert-뷰톡사이드
-- 리간드: 포스핀 계열 리간드(구체적 이름은 단정하지 않는다)
-- 온도: 303.87454279661176 K → 30.7°C
-- 점수: 0.07500634459810733 (시약별 점수의 곱, 수율이 아님)
+ASKCOS v2가 제시한 조건 중 1순위는 아래와 같다(`experiment/vortioxetine/conditions.json`, `steps[0].askcos.conditions[0]`).
 
-이 조건에서 양(`amount`)은 반응물 한 가지를 1.0으로 둔 상대값이다. 몰 농도(M)가 아니므로, 여기서는 SMILES와 `name_ko`로 종류만 적는다. Parrot은 양을 내어주지 않고 종류가 무엇인지까지만 돌려준다. 따라서 Parrot 조건에 몰 농도나 당량을 적으면 그것은 지어낸 수치다.
+- 용매: 톨루엔(`Cc1ccccc1`), 상대량 15.71 (반응물 한 가지를 1.0으로 둔 상대값. 몰 농도(M)가 아니다)
+- 촉매: 팔라듐(`[Pd]`), 상대량 0.00926
+- 염기: 소듐 tert-뷰톡사이드(`CC(C)(C)O[Na]`), 상대량 3.21
+- 리간드: 포스핀 계열(`c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1`), 상대량 0.0198 (구체적 이름은 단정하지 않는다)
+- 온도: 303.87 K → 30.7 °C
 
-Parrot의 1순위 추천은 촉매 구리, 용매 DMF, 염기 수산화칼륨이었고 점수는 -2.6892다. 두 추천의 정의와 크기가 다르므로 어느 쪽이 더 낫다고 순위를 매기지 않는다. 또 Parrot의 공개 USPTO 설정은 온도를 예측하지 않으므로, Parrot 쪽에 온도를 적지 않는다.
+ASKCOS v2의 score는 0.0750이다. 이 값은 시약별 점수의 곱이며 수율이 아니다.
 
-#### 2단계
+ASKCOS가 낸 5개 조건 후보의 1순위와 나머지 조건을 요약한다. 1순위 조건이 에탄올이 아니라 톨루엔을 용매로 잡았고, 나머지 후보들도 용매는 모두 톨루엔이다. 염기는 소듐 tert-뷰톡사이드가 여러 조건에 등장하며, 촉매는 팔라듐이 기본이다. 온도는 27.6~37.7 °C 범위다. 조건 전부를 표에 넣으면 8줄을 넘기므로, 1순위 조건만 표에 넣고 나머지는 `experiment/vortioxetine/conditions.json`을 가리킨다.
 
-반응식: `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
+| 단계 | 성분 | 역할 | 종류 | 상대량 | 온도 |
+|---|---|---|---|---|---|
+| 1 | 톨루엔 | 용매 | `Cc1ccccc1` | 15.71 | 30.7 °C |
+| 1 | 팔라듐 | 촉매 | `[Pd]` | 0.00926 |  |
+| 1 | 소듐 tert-뷰톡사이드 | 염기 | `CC(C)(C)O[Na]` | 3.21 |  |
+| 1 | 포스핀 계열 리간드 | 리간드 | `c1ccc(P...)cc1` (구체적 이름 단정하지 않음) | 0.0198 |  |
 
-ASKCOS v2가 낸 1순위 조건은 다음과 같다.
+ASKCOS의 amount는 `amount_unit`과 함께 적혀 있다. 여기에 적힌 단위는 "반응물 한 가지의 양을 1.0으로 둔 상대값"이며, 당량에 가깝게 읽는다. 몰 농도(M)가 아니다. 여기에 없는 단위를 붙이지 않는다(`experiment/vortioxetine/summary.json`, `steps[0].askcos.agents[*].amount`, `conditions.json` 해당 항목).
 
-- 용매: 톨루엔
-- 촉매: 팔라듐
-- 리간드: 포스핀 계열 리간드(구체적 이름은 단정하지 않는다)
-- 온도: 327.0543359041214 K → 53.9°C
-- 점수: 0.07828798462630462 (시약별 점수의 곱, 수율이 아님)
+Parrot이 1단계에 대해 내놓은 상위 조건은 아래와 같다(`experiment/vortioxetine/conditions.json`, `steps[0].parrot.rows` 상위).
 
-Parrot의 1순위 추천은 용매 물이었고 점수는 -2.2461이었다. 이 단계에서 Parrot 1순위에는 촉매가 비어 있으며, 온도도 나오지 않는다.
+- catalyst1: 구리(`[Cu]`)
+- solvent1: DMF(`CN(C)C=O`)
+- reagent1: 수산화칼륨(`[K+].[OH-]`)
 
-두 단계 모두에서 ASKCOS와 Parrot의 답이 갈린다. 갈리는 것 자체를 숨기지 않고, 그것이 정의의 차이에서 온다는 점을 함께 적는다. 모델의 조건이 문헌과 맞는지는 8절에서 다시 다룬다.
+Parrot은 촉매·용매·시약의 종류만 돌려준다. 양도 농도도 당량도 돌려주지 않는다. 여기에 "구리 0.05 M"처럼 농도를 적으면 그것은 지어낸 수치다. 위 표의 값들은 모두 Parrot이 돌려준 종류뿐이다. Parrot의 상위 점수(scores)는 -2.6892이고, 이 값은 빔서치 순위 점수이며 ASKCOS 점수와 견주지 않는다.
 
-### 3-2. 셀레콕시브
+ASKCOS와 Parrot은 같은 단계에 대해 서로 다른 조건을 말한다. ASKCOS는 팔라듐/톨루엔 계열이고, Parrot은 구리/DMF 계열이다. 두 모델이 갈리는 단계라는 사실을 여기에 적는다. 어느 쪽이 문헌에 맞는지는 8절에서 다시 다룬다.
 
-#### 1단계
+**2단계 — 보르티옥세틴 2단계 (Buchwald-Hartwig C–N 커플링)**
 
-반응식: `NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`
+ASKCOS v2 1순위 조건은 아래와 같다(`experiment/vortioxetine/conditions.json`, `steps[1].askcos.conditions[0]`).
 
-ASKCOS v2가 낸 1순위 조건은 다음과 같다.
+- 용매: 톨루엔(`Cc1ccccc1`), 상대량 14.16
+- 촉매: 팔라듐(`[Pd]`), 상대량 0.0313
+- 리간드: 포스핀 계열(`c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1`), 상대량 0.0505
+- 온도: 327.05 K → 53.9 °C
 
-- 용매: 에탄올
-- 온도: 299.8502681851387 K → 26.7°C
-- 점수: 0.11682036386844175 (시약별 점수의 곱, 수율이 아님)
+ASKCOS v2의 score는 0.0783이다.
 
-이 조건은 시약 성분이 적은 편이며, 1단계에서 반응물 두 개가 모두 고체 상태라는 점(뒤의 6절)과 함께 봐야 한다. Parrot은 1순위로 용매 에탄올과 시약 염화수소를 제안했고 점수는 -0.9133이었다. 역시 정의 차이로 두 값을 서로 비교하지 않는다.
+ASKCOS가 낸 5개 조건 후보의 요약이다. 모두 톨루엔을 용매로 쓰고, 촉매는 팔라듐, 리간드는 같은 포스핀 계열이다. 염기·소듐 tert-뷰톡사이드를 넣은 조건도 있고 넣지 않은 조건도 있다. 온도는 47.3~65.1 °C 범위다. 1순위 조건만 표에 넣고 나머지는 파일로 가리킨다.
 
-## 4. 산출율
+| 단계 | 성분 | 역할 | 종류 | 상대량 | 온도 |
+|---|---|---|---|---|---|
+| 2 | 톨루엔 | 용매 | `Cc1ccccc1` | 14.16 | 53.9 °C |
+| 2 | 팔라듐 | 촉매 | `[Pd]` | 0.0313 |  |
+| 2 | 포스핀 계열 리간드 | 리간드 | `c1ccc(P...)cc1` (구체적 이름 단정하지 않음) | 0.0505 |  |
 
-### 4-1. 보르티옥세틴
+Parrot이 2단계에 대해 내놓은 상위 조건은 아래와 같다(`experiment/vortioxetine/conditions.json`, `steps[1].parrot.rows` 상위).
 
-수율 예측은 두 모델(Yield-BERT, DRFP XGBoost)로 시도하되, 학습 반응군 밖의 단계는 숫자를 뽑지 않는다. 학습 반응군은 아릴 할라이드 + 아민 → C–N 결합(Buchwald-Hartwig)이며, 이때 아민은 4-메틸아닐린으로 고정되어 있다.
+- catalyst1: 없음
+- solvent1: 물(`O`)
+- reagent1: 없음
 
-#### 단계별 적용 여부
+이 상위 조건은 사실상 성분을 거의 내놓지 않았다. Parrot의 상위 점수(scores)는 -2.2461이다. 2단계에서 Parrot이 제시한 것 중에는 톨루엔을 용매로, 포스핀 계열 리간드를 시약으로 꼽은 순위도 있다. 다만 이 보고서는 Parrot이 돌려준 종류만 적는다. 양도 농도도 적지 않는다.
 
-| 단계 | 반응식(요약) | 적용 여부 | 이유 |
-|---|---|---|---|
-| 1 | 2-브로모벤젠싸이올 + 4-아이오도-m-자일렌 → C–S 결합 | 적용 범위 밖 | N-H 아민이 없고, 아릴-N 결합이 새로 생기지 않음 |
-| 2 | 중간체 + 피페라진 → C–N 결합 | 적용됨(예측 있음) | C–N 커플링이 맞고, 아릴 할라이드가 소비되며 새 아릴-N 결합이 생김 |
+#### 셀레콕시브
 
-1단계는 학습 반응군이 아니다. 아릴 할라이드는 있지만 아민 자리에 N-H가 없고, 아릴-N 결합도 새로 생기지 않았다. 그래서 숫자를 뽑지 않았고 `applicable_as_yield_prediction`은 false이다.
+셀레콕시브의 조건은 같은 두 모델에서 받았다. 마지막 재실행의 ASKCOS 연결 실패와 그 값이 앞선 실행에서 받아 둔 것이라는 사정도 보르티옥세틴과 같다.
 
-2단계는 학습 반응군에 닿는다. 다만 학습 집합의 아민(4-메틸아닐린, 일차 아릴아민)과 종류가 달라 외삽에 가깝다. 그래서 수치가 있어도 신뢰도가 낮다.
+**1단계 — 셀레콕시브 1단계 (피라졸 고리화)**
 
-#### 2단계 예측값
+ASKCOS v2 1순위 조건은 아래와 같다(`experiment/celecoxib/conditions.json`, `steps[0].askcos.conditions[0]`).
 
-조건은 s2_conditions에서 가져왔다. 성분별로 출처를 보면, 팔라듐 촉매와 리간드는 ASKCOS 1순위에서, 염기와 첨가제는 학습 기본값을 섞어 썼다. 즉 조건 전부를 모델이 고른 것은 아니다.
+- 용매: 에탄올(`CCO`), 상대량 30.46
+- 온도: 299.85 K → 26.7 °C
 
-- Yield-BERT: 60.58%
-- DRFP XGBoost: 76.05%
+ASKCOS v2의 score는 0.1168이다.
 
-conditions.json의 per_step_reading을 함께 보면, 2단계 반응 온도 53.9°C에서 반응물 하나는 고체이므로 용매에 녹이거나 잘게 흩어 넣어야 한다. 이 온도는 ASKCOS 조건(53.9°C)에서 가져왔다.
+ASKCOS가 낸 5개 조건 후보의 요약이다. 용매는 에탄올이 기본이고, 일부는 염화수소(`Cl`)를 시약으로 함께 제시했다. 온도 범위는 19.6~24.7 °C다. 1순위 조건만 표에 넣고 나머지는 파일로 가리킨다.
+
+| 단계 | 성분 | 역할 | 종류 | 상대량 | 온도 |
+|---|---|---|---|---|---|
+| 1 | 에탄올 | 용매 | `CCO` | 30.46 | 26.7 °C |
+
+Parrot이 1단계에 대해 내놓은 상위 조건은 아래와 같다(`experiment/celecoxib/conditions.json`, `steps[0].parrot.rows` 상위).
+
+- catalyst1: 없음
+- solvent1: 에탄올(`CCO`)
+- reagent1: 염화수소(`Cl`)
+
+Parrot의 scores는 -0.9133이다. 이 값도 빔서치 순위 점수이며 ASKCOS 점수와 견주지 않는다.
+
+두 모델이 갈리는 지점이 있는지 보자. 셀레콕시브 1단계 용매는 두 모델 모두 에탄올로 겹친다. 다만 ASoking가 제시한 조건 중에는 염화수소를 시약으로 넣은 것과 넣지 않은 것이 섞여 있고, Parrot도 염화수소를 시약으로 꼽았다. 양이 없다는 점은 같다.
+
+### 산출율
+
+#### 모델 적용 범위
+
+수율 예측은 Yield-BERT(https://github.com/rxn4chemistry/rxn_yields)와 DRFP(https://github.com/reymond-group/drfp) 두 모델로 했다. 두 모델의 학습 반응군은 아릴 할라이드 + 아민 → C–N 결합(Buchwald-Hartwig)이다. 학습이 고정된 아민은 4-메틸아닐린이다(`experiment/vortioxetine/yield_results.json`, `applicability_rule`). 그 반응군이 아니면 실행하지 않고 `applicable_as_yield_prediction=false`로 적는다. 숫자를 뽑아도 수율로 해석할 수 없기 때문이다.
+
+#### 보르티옥세틴 — 단계별 적용 여부와 값
+
+보르티옥세틴 1단계는 두 모델의 학습 반응군이 아니다. 그래서 `applicable_as_yield_prediction=false`다. 근거를 `domain_check`에서 보면, 반응물에 N–H 아민이 없고(`has_nh_amine: false`), 아릴-N 결합이 새로 생기지 않았으며(`forms_new_aryl_nitrogen_bond: false`), 생성물에 아릴 할라이드가 그대로 남아 있다(`experiment/vortioxetine/yield_results.json`, `steps[0]`). 이 단계는 "적용 범위 밖"이므로 수율을 숫자로 적지 않는다.
+
+보르티옥세틴 2단계는 학습 반응군에 들어가므로 `applicable_as_yield_prediction=true`다. 다만 학습 집합의 아민(4-메틸아닐린, 일차 아릴아민)과 종류가 다르다. 피페라진은 이차 아민이고 지방족 고리이므로, 외삽에 해당한다. 그래서 수치의 신뢰도가 낮다는 점을 함께 적는다(`experiment/vortioxetine/yield_results.json`, `steps[1].domain_check.notes`).
+
+| 단계 | 적용 여부 | Yield-BERT (%) | DRFP (%) | 비고 |
+|---|---|---|---|---|
+| 1 (C–S 형성) | 없음 (범위 밖) | — | — | N–H 아민 없음, 아릴-N 결합 새로 생기지 않음 |
+| 2 (C–N 커플링) | 적용 | 60.58 | 76.05 | 훈련 아민과 종류 다름(외삽) |
+
+수율은 두 칸을 같이 적는다. `raw_model_output_percent`와 `applicable_as_yield_prediction`이다. 둘째 칸이 false면 첫째 칸을 수율로 인용하지 않는다. 1단계는 그 경우다(`experiment/vortioxetine/yield_results.json`, `steps[0]`).
+
+2단계의 조건 성분 출처는 아래와 같다(`experiment/vortioxetine/yield_results.json`, `steps[1].condition_components_used` + `source_by_component`).
+
+| 성분 | 출처 |
+|---|---|
+| 팔라듐 촉매 | ASKCOS 1순위(askcos_top1) |
+| 리간드 | ASKCOS 1순위(askcos_top1) |
+| 염기 | 학습 기본값(training_defaults) |
+| 첨가제 | 학습 기본값(training_defaults) |
+
+조건 전부를 모델이 골랐다고 적지 않는다. 촉매와 리간드는 ASKCOS가 제시한 값이고, 염기와 첨가제는 학습 기본값이다. 출처가 섞여 있다.
 
 #### 조건 민감도
 
-같은 반응을 조건 성분만 바꿔 같은 모델에 넣은 결과다.
+`condition_sensitivity`는 같은 반응식을 예측 조건과 학습 기본 조건으로 각각 돌린 결과다(`experiment/vortioxetine/yield_results.json`, `steps[1].condition_sensitivity`). 반응식은 그대로 두고 조건 성분만 바꿔 넣은 결과이므로, 차이가 크다면 그 숫자는 반응의 성질이 아니라 넣어 준 조건의 함수라는 뜻이다.
 
-| 조건 구성 | Yield-BERT | DRFP |
+| 조건 세트 | Yield-BERT (%) | DRFP (%) |
 |---|---|---|
-| 예측 조건(ASKCOS 1순위 + 학습 기본값 혼합) | 60.58% | 76.05% |
-| 학습 기본 조건 전부 | 28.89% | 27.01% |
-| 차이 (%p) | 31.69 | 49.04 |
+| 예측 조건(ASKCOS 1순위 + 학습 기본값 일부) | 60.58 | 76.05 |
+| 학습 기본 조건 전체 | 28.89 | 27.01 |
+| 차이(%p) | 31.69 | 49.04 |
 
-차이가 크다. 이 숫자는 반응 자체의 성질이라기보다 넣어 준 조건의 함수라는 뜻이다. 즉 여기서 나온 수치를 단독 근거로 쓰기 어렵다.
+차이가 크다. Yield-BERT는 31.69%포인트, DRFP는 49.04%포인트 움직였다. 이 차이는 반응이 원래 그런 성질을 가져서라기보다, 넣어 준 조건 성분의 함수일 가능성이 크다. 그래서 2단계의 60.58%라는 숫자를 그대로 믿을 근거는 약하다. 무엇을 더 알아야 할지는 8절에서 적는다.
 
 #### 모델 검증 결과
 
-보고서 본문에서 수치를 쓸 수 있는지는 검증 결과를 봐야 안다. `experiment/yield_validation/yield_validation.json`을 읽었다.
+수율 예측값을 얼마나 믿을지는 모델 검증 수치가 있어야 판단할 수 있다(`experiment/yield_validation/yield_validation.json`). 검증은 학습이 쓰이지 않은 뒤쪽 구간(`evaluated_rows: 2767..3954`, `n_evaluated: 1188`)에서 했다. 학습 구간을 쓰지 않았으므로, 학습된 행으로 스스로를 평가한 것이 아니다.
 
-| 모델 | R² | RMSE | MAE | 평가 건수 |
+| 모델 | R² | RMSE | MAE | 평가 건수(n) |
 |---|---|---|---|---|
-| Yield-BERT | 0.8606 | 10.295 | 6.522 | 1188 |
-| DRFP XGBoost | 0.9852 | 3.356 | 2.277 | 1188 |
+| Yield-BERT (재구현) | 0.8606 | 10.295 | 6.522 | 1188 |
+| DRFP + XGBoost | 0.9852 | 3.356 | 2.277 | 1188 |
 
-평가 구간은 학습에 쓰이지 않은 뒤쪽 구간(`evaluated_rows`)이다. 학습 구간(0..2766)과 평가 구간(2767..3954)이 나뉘어 있으며, 평가를 학습에 쓰지 않은 구간으로 했다.
+두 모델의 R², RMSE, MAE를 표로 적는다. 이 수치가 있어야 앞의 예측값을 얼마나 믿을지 말할 수 있다. 빠뜨리면 숫자만 남는다.
 
-### 4-2. 셀레콕시브
+이 검증에서 중요한 것은 Yield-BERT의 재현 격차다. 체크포인트에 함께 저장된 `eval_results.txt`는 같은 평가 구간에서 R² 0.9485를 적어 두었다. 그런데 이 저장소의 재구현은 그보다 낮은 0.8606이 나왔다(`experiment/yield_validation/yield_validation.json`, `reproduction_gap`). 차이를 없애지 못했으므로 그대로 적는다.
 
-#### 단계별 적용 여부
+확인해 보고 아니라고 판단한 것들은 `ruled_out`에 있다(`experiment/yield_validation/yield_validation.json`, `reproduction_gap.ruled_out`). 요약하면 이렇다. 토크나이저는 규칙식으로 쪼갠 토큰을 다시 이으면 원문과 정확히 같고, 어휘에 없는 토큰이 0개다. 가중치 적재에서 `missing_keys`와 `unexpected_keys`가 모두 비어 있다. 패딩을 300으로 채운 경우와 채우지 않은 경우의 예측이 같다. 데이터는 rxn_yields와 drfp 저장소의 Dreher & Doyle 엑셀이 같은 파일이다. 라벨 환원은 학습 스크립트와 같은 구간의 평균·표준편차를 썼고, R²는 1차 변환에 불변이라 이 상수가 틀려도 R²는 달라지지 않는다. 활성함수는 gelu, gelu_new, gelu_pytorch_tanh가 모두 같은 값을 낸다. 분할 경계도 학습 스크립트의 `df.iloc[:split-1]` 규칙을 그대로 따랐다.
 
-| 단계 | 반응식(요약) | 적용 여부 | 이유 |
-|---|---|---|---|
-| 1 | p-하이드라지노벤젠설폰아마이드 + 다이케톤 → 셀레콕시브 | 적용 범위 밖 | 아릴 할라이드가 없고, 아릴-N 결합이 새로 생기지 않음 |
+남은 가설은 이렇다. 원래 추론 경로는 2020년 무렵의 simpletransformers + rxnfp + transformers 2.x 조합이다. 이 저장소는 버전 충돌을 피하려고 transformers 최신판으로 직접 불러오므로, 그 조합에서만 생기는 차이가 남아 있을 수 있다. 확인하지 못했다(`experiment/yield_validation/yield_validation.json`, `reproduction_gap.remaining_hypothesis`).
 
-셀레콕시브 1단계는 학습 반응군이 아니다. 반응물에 아릴 할라이드가 없고, 아릴-N 결합도 새로 생기지 않았다. 그래서 `applicable_as_yield_prediction`은 false이고, 두 모델 모두 실행하지 않았다. 숫자를 뽑아도 수율로 해석할 수 없어서 실행하지 않은 것이다.
+그래서 이 보고서는 Yield-BERT 수치를 단독 근거로 쓰지 않고 DRFP와 함께 적는다. DRFP는 같은 평가 구간에서 원 논문 수준(R² 0.9485에 가까운 값)을 재현했다(`experiment/yield_validation/yield_validation.json`, `reproduction_gap.how_it_is_used`). 실제 DRFP의 R²는 0.9852로, 오히려 원 논문 기록보다 높게 나왔다.
 
-따라서 셀레콕시브에서는 수율 예측값이 없다. 수율을 말할 수 없는 단계이다.
+### 모델의 성능과 한계
 
-#### 모델 검증 결과
+#### AiZynthFinder
 
-보르티옥세틴과 같은 검증 결과를 쓴다. 앞에서 이미 표로 적었으므로 여기서는 반복하지 않는다. 다만 셀레콕시브는 예측값이 없는 만큼, 검증이 좋아도 이 표적의 수율을 숫자를 근거로 말할 수는 없다.
+AiZynthFinder는 합성경로를 찾는 모델이다. 버전 4.4.1이고, 저장소는 https://github.com/MolecularAI/aizynthfinder다. 이 실행에서는 `uspto` 확장 정책과 `zinc` 재고를 썼다(`experiment/vortioxetine/route_reactions.json`, `model`).
 
-## 5. 모델의 성능과 한계
+보르티옥세틴에서 500회 반복, 시간 제한 600초, 시드 42로 돌렸고, 46.48초 만에 766개 경로를 찾아 351개를 해결했다(`experiment/vortioxetine/route_reactions.json`, `search`). 셀레콕시브에서는 70.81초 만에 447개 경로를 찾아 66개를 해결했다(`experiment/celecoxib/route_reactions.json`, `search`).
 
-### 5-1. AiZynthFinder
+두 경우 모두 `aizynthfinder`를 불러오는 첫 실행(s1_route)은 실패했다. manifest에는 "aizynthfinder를 불러올 수 없다. ... 원본 오류: No module named 'onnxruntime'"이라고 적혀 있다(`experiment/vortioxetine/manifest.json`, `steps[s1_route]`). 그러나 `route_reactions.json`과 `aizynth_stats.json`에는 값이 들어 있다. 이 값들은 앞선 실행에서 받아 둔 것이다(`experiment/vortioxetine/summary.json` 주석, `manifest.json` 주석의 취지). 보고서에는 그 값을 적는다. 다만 마지막 s1 실행은 온사이트 연결 문제로 실패했고, 그 사실을 숨기지 않는다.
 
-표적 둘 모두 AiZynthFinder 4.4.1로 경로를 찾았다. 설정은 `C:/Users/JSD/Desktop/organic/model_data/config.yml`을 썼고, 확장 정책은 uspto, 스톡은 zinc이다.
+이 모델은 출발물질 확보 비율과 단계 수의 함수로 state score와 top_score를 계산한다. 이 점수는 수율이 아니다. `in_stock`도 ZINC 목록 기준이지 실시간 재고가 아니다(`experiment/vortioxetine/route_reactions.json`, `caveats`). 이 보고서에서는 그 점을 거듭 밝혔다.
 
-보르티옥세틴은 요청한 500회 반복 중 46.579초 만에 탐색을 마쳤고, 766개 경로가 만들어졌으며 그중 351개 경로가 해를 가졌다. 셀레콕시브는 70.895초 만에 마쳤고, 447개 경로 중 66개 경로가 해를 가졌다.
+#### SynthEx
 
-탐색 자체에서는 대상이 해결되었다. 다만 정책 확률이나 탐색 점수가 수율과 같다는 뜻은 아니다.
+SynthEx(https://github.com/schwallergroup/synthex, submission 브랜치)는 LLM으로 합성 전략을 생성하고 경로를 조립하는 모델이다.
 
-### 5-2. SynthEx
+보르티옥세틴에서 같은 설정으로 4회 돌렸다. 전략 단계는 매번 통과했고, SynthEx의 검사를 통과한 경로가 나온 것은 2회, 그중 표적 구조와 대조해도 걸리는 것이 없는 경로는 0회다(`experiment/vortioxetine/summary.json`, `synthex`).
 
-SynthEx는 두 표적 모두 `status`가 `partial`이다. 끝까지 가지 못했다.
+SynthEx가 내놓은 경로 중 하나는 "Form the biaryl C-C bond between the thiophene and phenyl rings..."로 시작하는 Suzuki-Miyaura 경로였다. 그런데 이 경로는 고리로 "thiophene"을 언급한다. 보르티옥세틴의 SMILES(`CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C`)에는 싸이오펜 고리가 없다. 표적에 있는 것은 벤젠 2개와 피페라진 1개다. 그래서 이 경로는 "검사를 통과했으나 화학적으로 성립하지 않는 경로"로 적는다. SynthEx의 검사는 결합 조작이 그래프에서 유효한지만 볼 뿐, 화학적 타당성을 보증하지 않는다(`experiment/vortioxetine/summary.json`, `synthex.routes_caveat`).
 
-#### 보르티옥세틴
+또 다른 경로는 "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr)..."로 시작하는 7단계 경로였다. 이 경로도 "pyridine", "thiophene"을 고리로 언급하는데, 표적에는 둘 다 없다. 게다가 단계 설명 7개 중 상당수가 "Methylation of the thiophene sulfur..."로 반복되어 있다. 실제로 다르게 적힌 것은 2개뿐이고 나머지는 거의 같은 말을 되풀이한다. 이 경로도 표적에 없는 고리를 다루므로, 검사를 통과했으나 화학적으로 성립하지 않는 경로로 적는다(`experiment/vortioxetine/summary.json`, `synthex.routes_produced[1]`).
 
-- 실행 시점: 2026-12-16T17:51:01+09:00
-- 완료된 단계: `strategies`, `routes`
-- 실패한 단계: `reviewed_routes`
-- 전략 수: 4
-- 경로 제안 시도: 6
+SynthEx가 내놓은 전략은 매번 있었다. 예를 들면 "Forming the biaryl C-C bond via a palladium-catalyzed Suzuki-Miyaura cross-coupling...", "Constructing the biaryl linkage using a palladium-catalyzed direct C-H arylation...", "Synthesizing the scaffold via a nucleophilic aromatic substitution (SNAr) reaction...", "Building the biaryl core through a palladium-catalyzed Stille cross-coupling..." 등이 그것이다(`experiment/vortioxetine/summary.json`, `synthex.strategies_example`). 그러나 전략은 인용해도 되지만, 그것을 SynthEx가 설계한 '경로'라고 적지 않는다. SynthEx가 경로를 내놓았더라도, 그 경로가 말하는 작용기가 표적 SMILES에 실제로 있는지 직접 확인해야 한다(`experiment/vortioxetine/summary.json`, `synthex.routes_caveat`).
 
-전략은 매번 나왔지만, routes 단계에서 나온 경로 중 단계를 실제로 가진 것은 4개 시도 중 1개뿐이었다. 나머지 3개 제안은 거부되었다. 단계가 0개인 경로는 LLM이 더 할 일이 없다고 선언했지만 실제로는 아무 분해도 하지 않은 것이므로 경로로 세지 않는다. 즉 SynthEx가 보르티옥세틴에서 최종 경로를 남기지는 못했다.
+SynthEx의 상태(`status`)는 `partial`이다. 끝까지 가지 못한 것이다. 회차별 결과를 보면, 4회 중 2회가 `routes` 단계까지 갔고(`routes_with_steps: 1`), 모두 `reviewed_routes` 단계에서 막혔다. `proposals_rejected: 3`이라는 값이 그 단계에 기록되어 있다(`experiment/vortioxetine/summary.json`, `synthex.per_attempt`).
 
-#### 셀레콕시브
+selenium 요약: SynthEx는 전략은 매번 냈지만, 쓸 수 있는 경로가 몇 회 나왔는지, 검사를 통과한 경로가 표적에 없는 고리를 다루지는 않았는지를 적는 것이 중요하다. 이 보고서에서는 그 수치를 그대로 옮겼다. SynthEx가 "통과시킨" 경로라도 화학적으로 맞다는 뜻은 아니다.
 
-- 실행 시점: 2026-12-16T17:42:49+09:00
-- 완료된 단계: `strategies`
-- 실패한 단계: `routes`
-- 전략 수: 4
-- 경로 제안 시도: 6
+셀레콕시브에서 SynthEx는 4회 모두 `strategies` 단계에서 멈췄다. `routes` 단계로 넘어간 회차는 0회다(`experiment/celecoxib/summary.json`, `synthex`). 그래서 셀레콕시브에는 SynthEx가 내놓은 경로가 없다. 전략만 4개 예로 남아 있다. 예를 들면 "[3+3] cyclocondensation...", "pyrazole ring by cyclizing a hydrazone intermediate...", "nucleophilic aromatic substitution...", "palladium-catalyzed cross-coupling..." 등이다(`experiment/celecoxib/summary.json`, `synthex.strategies_example`). 경로가 없으므로 이 절에서는 전략만 적고, 경로를 모양을 논하지 않는다.
 
-전략 단계까지는 갔으나,routes 단계에서 RouteBuilder가 막혔다. 실패한 까닭은 break_bond 실행 오류이다. 값에 적힌 대로, break_bond(13,14)가 유효하지 않은 분자를 만들어 kekulize에 실패했고, 방향족 N 원자의 외계수소가 처리되지 않은 문제가 함께 지적되었다. 전략은 4개 생성되었지만 경로는 나오지 못했다.
+#### ASKCOS
 
-SynthEx의 전략은 인용할 수 있지만, 그 전략을 SynthEx가 설계한 완성된 '경로'라고 적지는 않는다. 전략은 방향을 제시한 것이고, 실제 분자로 이어지는 결합 조작은 별도의 편집 명령과 검사를 통과해야 한다. 공개된 SynthEx는 Gemini 기준으로 맞춰져 있고, 다른 LLM으로 옮기면 이 지점(전략은 내지만 결합 편집 명령을 정확히 못 적는 지점)이 드러난다는 점이 이 자료에서 보인다.
+ASKCOS v2 context_recommender는 반응조건을 예측한다. https://gitlab.com/mlpds_mit/askcosv2/context_recommender.
 
-### 5-3. Yield-BERT의 재현 격차
+보르티옥세틴과 셀레콕시브 모두에서 마지막 재실행 때 ASKCOS 서비스에 닿지 못했다. manifest에는 "실패: ASKCOS 조건 추천 서비스에 연결할 수 없다: http://127.0.0.1:9901/api/v2/condition/FP..."로 적혀 있다(`experiment/vortioxetine/manifest.json`, `steps[s2_conditions]`). 그러나 `conditions.json`에는 값이 있다. 앞선 실행에서 받아 둔 값이다(`experiment/vortioxetine/summary.json`, `conditions` 주석). 마지막 재실행에서 서비스에 닿지 못했을 뿐, 값이 없는 것은 아니다. 그래서 이 보고서에는 그 값을 적는다. 다만 그 값이 마지막 실행에서 살아 나온 것은 아니라는 점을 밝혀 둔다.
 
-`experiment/yield_validation/yield_validation.json`에 적힌 그대로이다. 체크포인트에 함께 저장된 `eval_results.txt`는 같은 평가 구간에서 R² 0.9485를 적어 두고 있는데, 이 저장소의 재구현은 0.8606으로 낮게 나온다. 차이를 없애지 못했으므로 그대로 적는다.
+ASKCOS는 이 환경에서 돌리기 위해 고친 곳이 있다. `skill/synthesis-report/patches/`에 있다. 각 패치는 되돌릴 수 있고, 무엇을 왜 고쳤는지 파일 첫머리에 적혀 있다. 모델의 예측 논리는 고치지 않았다(`SKILL.md`, "예측 모델 출처" 절). 이 사실도 보고서에 밝힌다.
 
-확인해 보고 제외한 항목은 다음과 같다.
+#### Parrot
 
-- 토크나이저: 규칙식으로 쪼갠 토큰을 다시 이으면 원문과 정확히 같고, 어휘에 없는 토큰이 0개다.
-- 가중치 적재: missing_keys와 unexpected_keys가 모두 비어 있다.
-- 패딩: 300으로 채운 경우와 채우지 않은 경우의 예측이 같다.
-- 데이터: rxn_yields와 drfp 저장소의 Dreher & Doyle 엑셀이 같은 파일이다.
-- 라벨 환원: 학습 스크립트와 같은 구간(iloc[:2767])의 평균·표준편차를 썼다. R²는 1차 변환에 불변이라 이 상수가 틀려도 R²가 달라지지 않는다.
-- 활성함수: gelu / gelu_new / gelu_pytorch_tanh가 모두 같은 값을 낸다.
-- 분할 경계: 학습 스크립트의 df.iloc[:split-1] 규칙을 그대로 따랐다.
+Parrot(https://github.com/wangxr0526/Parrot)은 반응조건을 예측한다. 공개 USPTO 설정은 촉매·용매·시약의 종류만 돌려준다. 양도 농도도 당량도 돌려주지 않는다(`experiment/vortioxetine/conditions.json`, `models.parrot.output_fields`). 그래서 이 보고서의 Parrot 조건에는 양이 없다. 종류를 적는 것이 전부다. 여기에 "구리 0.05 M" 등의 농도를 적으면 그것은 지어낸 수치다. 이 보고서는 그렇게 적지 않는다.
 
-남은 가설은, 원래 추론 경로가 2020년 무렵의 simpletransformers + rxnfp + transformers 2.x 조합인데, 이 저장소는 버전 충돌을 피하려고 transformers 최신판으로 직접 불러오므로 그 조합에서만 생기는 차이가 남아 있을 수 있다는 것이다. 확인하지 못했다.
+Parrot의 scores는 빔서치 순위 점수다. ASKCOS의 score는 시약별 점수의 곱이다. 정의가 다르므로 두 점수의 크기를 견주지 않는다(`experiment/vortioxetine/conditions.json`, `comparison_rule`). 이 보고서에서도 견주지 않는다.
 
-그래서 이 보고서의 수치는 Yield-BERT를 단독 근거로 쓰지 않고 DRFP와 함께 적는다. DRFP는 같은 평가 구간에서 원문 논문 수준을 재현했다.
+#### MOPAC
 
-### 5-4. MOPAC 설치 검증
+MOPAC(https://github.com/openmopac/mopac)은 양자화학 계산 프로그램인데, 여기서는 설치 검증을 했다. 아세트산으로 pKa를 재계산해 기대값과 견준 결과가 `experiment/mopac_validation/mopac_validation.json`에 있다.
 
-`experiment/mopac_validation/mopac_validation.json`을 읽었다. 아세트산(SMILES `CC(=O)O`)으로 pKa를 검증했다.
+아세트산(`CC(=O)O`)의 pKa를 계산했을 때, 원자 8번(–OH의 H)의 pKa가 4.906으로 나왔다. 기대값은 4.96, 허용오차는 0.15다. 관측값이 기대값 범위 안에 들어 `passed: true`다(`experiment/mopac_validation/mopac_validation.json`, `validation`). 기준 자료는 수업자료 week4-2의 "ACTUAL .out · pKa table"이다. 계산이 제대로 도는 것을 확인한 근거이므로, 이 수치를 적는다.
 
-- 관찰된 pKa: 원자 8에서 4.906
-- 기대 pKa: 4.96
-- 허용 오차: 0.15
-- 결과: 통과
+#### Yield-BERT 재현 격차
 
-MOPAC이 계산을 제대로 돌린다는 근거이므로 수치를 적는다. 검증 파일 원문은 `experiment/mopac_validation/` 아래에 있다.
+앞서 4절에서 적었듯, Yield-BERT의 재구현은 체크포인트 기록보다 낮은 R²를 냈다. 0.9485(체크포인트 기록) 대 0.8606(재구현)이다(`experiment/yield_validation/yield_validation.json`, `reproduction_gap`). 차이를 없애지 못했다는 사실과, `ruled_out`에 적힌 "무엇을 확인해 보고 아니었는지"를 함께 적는다. 이것이 "예측이 실패한 경우"의 한 사례다. 단, DRFP는 같은 구간에서 원 논문 수준을 재현했으므로, 수율 예측 자체는 두 모델을 함께 적어 균형을 맞춘다.
 
-## 6. 추가 분석
+#### 셀레콕시브의 한계 — 수율 모델이 쓰이지 못한 이유
 
-### 6-1. MOPAC 양자계산
+셀레콕시브 1단계 반응식은 아릴 할라이드 + 아민 C–N 커플링이 아니다. 반응물에 아릴 할라이드가 없고(`has_aryl_halide: false`), 아릴-N 결합이 새로 생기지 않았다(`forms_new_aryl_nitrogen_bond: false`). 반응물에는 아릴-N 결합이 1개 있고 생성물에는 0개다(`experiment/celecoxib/yield_results.json`, `steps[0].domain_check`). 그래서 `applicable_as_yield_prediction=false`다. 숫자를 뽑아도 수율로 해석할 수 없어 실행하지 않았다(`experiment/celecoxib/yield_results.json`, `steps[0].skip_reason`).
 
-MOPAC은 PM6 COSMO(물, EPS=78.4)로 물성과 전자구조를 추정했다. 계산값은 실험값이 아니라 추정이다. pKa는 O-H 수소에만 적용되며, 이 두 표적에는 O-H 수소가 없어 pKa 계산은 적용되지 않았다.
+이것이 보르티옥세틴과 셀레콕시브의 가장 뚜렷한 차이다. 같은 도구 모음인데, 한쪽은 수율 예측까지 갔고 다른 쪽은 적용 범위 밖이었다. 그 이유는 반응의 종류가 모델의 학습 반응군과 맞는지 여부다.
 
-#### 보르티옥세틴
+### 추가 분석
 
-| 값 | 수치 |
-|---|---|
-| 생성열 (kcal/mol) | 28.50467 |
-| HOMO (eV) | -8.67 |
-| LUMO (eV) | -0.351 |
-| HOMO-LUMO 간격 (eV) | 8.319 |
-| 이온화 퍼텐셜 (eV) | 8.670374 |
-| 쌍극자 모멘트 (D) | 4.891 |
-| 분자량 (g/mol) | 298.4452 |
+#### (1) MOPAC 양자계산
 
-이 수치는 분자가 비교적 높은 생성열을 보인다는 점, 즉 기준 상태 대비 에너지적으로 덜 안정한 쪽에 있다는 추정치로 읽는다. HOMO-LUMO 간격은 8.319 eV로, 전자적으로 비교적 넓은 간격을 갖는다고 추정된다. 쌍극자 모멘트는 4.891 D로, 분자 극성이 아주 작지는 않다. 이온화 퍼텐셜은 8.670374 eV로, 전자를 떼는 데 필요한 에너지의 추정치다.
+보르티옥세틴의 PM6 계산 결과는 아래와 같다. 모두 PM6 반경험적 계산의 추정치이며 실험값이 아니다(`experiment/vortioxetine/mopac_results.json`, `molecules[0].stages.pm6.properties._note`).
 
-#### 셀레콕시브
+| 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | HOMO-LUMO 간격 (eV) | 쌍극자 (D) | 이온화 퍼텐셜 (eV) |
+|---|---|---|---|---|---|---|
+| 보르티옥세틴 | 28.50467 | -8.67 | -0.351 | 8.319 | 4.891 | 8.670374 |
+| 1단계 반응물1 (2-브로모벤젠싸이올) | 22.72171 | -9.222 | -0.518 | 8.704 | 2.304 | 9.221887 |
+| 1단계 반응물2 (4-아이오도-m-자일렌) | 14.89509 | -9.362 | -0.898 | 8.464 | 2.79 | 9.362287 |
+| 1단계 생성물 | 31.36416 | -8.932 | -0.583 | 8.349 | 4.846 | 8.932365 |
+| 2단계 반응물1 (피페라진) | -5.62036 | -9.104 | 2.802 | 11.906 | 0.884 | 9.1042 |
+| 2단계 반응물2 (1단계 생성물) | 31.36416 | -8.932 | -0.583 | 8.349 | 4.846 | 8.932365 |
+| 2단계 생성물 (보르티옥세틴) | 31.23881 | -8.632 | -0.309 | 8.323 | 4.671 | 8.632416 |
 
-| 값 | 수치 |
-|---|---|
-| 생성열 (kcal/mol) | -172.93571 |
-| HOMO (eV) | -9.552 |
-| LUMO (eV) | -1.322 |
-| HOMO-LUMO 간격 (eV) | 8.23 |
-| 이온화 퍼텐셜 (eV) | 9.551555 |
-| 쌍극자 모멘트 (D) | 9.898 |
-| 분자량 (g/mol) | 381.3717 |
+이 값들이 무엇을 뜻하는지 풀어 쓴다. 생성열은 분자가 얼마나 안정한지를 나타내는 지표다. 보르티옥세틴 자체는 28.50 kcal/mol로 양의 값이라, 구성 원소들의 기준 상태에 비해 불안정한 편이다. 2단계 반응물인 피페라진은 -5.62 kcal/mol로 음의 값이라 상대적으로 안정하다. 반응물과 생성물의 생성열 차이만으로 반응의 열역학과 속도를 판단할 수는 없다. 이것은 PM6 추정치이기 때문이다.
 
-셀레콕시브는 생성열이 음수여서, 추정상 기준 상태 대비 더 안정한 쪽에 놓인다. HOMO-LUMO 간격은 8.23 eV로 보르티옥세틴과 비슷하게 넓다. 쌍극자 모멘트는 9.898 D로, 두 표적 중 극성이 더 큰 편이다. 이온화 퍼텐셜은 9.551555 eV이다.
+HOMO-LUMO 간격은 분자의 전자적 단단함을 가늠하게 한다. 보르티옥세틴의 간격은 8.319 eV다. 반응물들보다 간격이 좁지는 않고, 피페라진은 11.906 eV로 꽤 넓다. 간격이 넓은 분자는 전자를 주고받기 어렵다는 뜻으로 읽을 수 있다. 피페라진이 높은 반응성을 보이지는 않을 것임을 암시한다. 다만 이것도 PM6 추정이므로 절대적 지표로 쓰지 않는다.
 
-pKa는 두 물질 모두 O-H 수소가 없어 계산되지 않았다. MOPAC의 pKa 옵션은 O-H 수소에만 해당하기 때문이다. N-H나 염기 자리의 양성자화에 이 값을 쓰지 않는다.
+쌍극자는 분자의 극성을 나타낸다. 보르티옥세틴은 4.891 D로, 1단계 생성물(4.846 D)과 비슷한 수준이다. 피페라진은 0.884 D로 극성이 낮다. 이 값은 용매 선택과 용해 경향을 생각할 때 참고가 된다.
 
-### 6-2. EPI Suite 물성과 상태
+이온화 퍼텐셜은 기체 상태에서 전자 하나를 떼어내는 데 드는 에너지다. 보르티옥세틴은 8.67 eV, 피페라진은 9.10 eV다. 값이 클수록 전자를 잃기 어렵다.
 
-EPI Suite는 구조에서 물성을 추정한다. 여기서는 실측값이 있으면 실측값을 우선한다. 어느 쪽인지 각 분자 기록에 source가 적혀 있다.
+pKa는 계산되지 않았다. 보르티옥세틴에는 산소에 붙은 수소가 없어 MOPAC이 pKa 계산을 하지 않았다. "JOB ENDED NORMALLY"가 찍혀도 계산된 pKa는 없다(`experiment/vortioxetine/mopac_results.json`, `molecules[0].stages.pka.message`). 이것은 pKa 계산이 실패한 것이 아니라, 이 계산 방식이 O–H 수소에만 적용되기 때문이다. 그래서 N–H나 염기 자리의 양성자화에 이 pKa 값을 쓰지 않는다. 보르티옥세틴의 피페라진 질소는 N–H가 아니라 N 원자가 고리 안에 있는 형태라, 이 계산 방식의 적용 대상이 아니다.
 
-#### 보르티옥세틴
+셀레콕시브의 PM6 계산 결과는 아래와 같다. 모두 PM6 반경험적 계산의 추정치다(`experiment/celecoxib/mopac_results.json`, `molecules[0].stages.pm6.properties._note`).
 
-반응 온도는 ASKCOS 조건에서 가져왔다. 1단계 30.7°C, 2단계 53.9°C다.
+| 분자 | 생성열 (kcal/mol) | HOMO (eV) | LUMO (eV) | HOMO-LUMO 간격 (eV) | 쌍극자 (D) | 이온화 퍼텐셜 (eV) |
+|---|---|---|---|---|---|---|
+| 셀레콕시브 | -172.93571 | -9.552 | -1.322 | 8.23 | 9.898 | 9.551555 |
+| 1단계 반응물1 (4-하이드라지노벤젠설폰아마이드) | -61.03484 | -8.838 | -0.54 | 8.298 | 8.846 | 8.837536 |
+| 1단계 반응물2 (4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온) | -222.20925 | -9.933 | -1.002 | 8.931 | 9.963 | 9.93304 |
+| 1단계 생성물 (셀레콕시브) | -172.87977 | -9.543 | -1.342 | 8.201 | 7.606 | 9.543452 |
 
-1단계 반응물 두 개는 모두 추정 녹는점이 반응 온도보다 약간 높아 30.7°C에서 액체 또는 용해 상태로 판정되었다. 다만 이 녹는점은 추정이므로, 실측이 다르면 결론이 뒤집힌다.
+셀레콕시브는 생성열이 -172.94 kcal/mol로, 보르티옥세틴과 달리 상당히 음의 값이다. 구성 원소 기준보다 안정한 편이라는 뜻이다. 반응물2(1,3-다이온)는 -222.21 kcal/mol로 더 안정하고, 반응물1(설폰아마이드)은 -61.03 kcal/mol이다. 생성물이 반응물2보다는 덜 안정하지만, 반응물1보다는 훨씬 안정하다. 이 역시 PM6 추정치이므로 절대적 열역학 판단에는 쓰지 않는다.
 
-- 2-브로모벤젠싸이올: 녹는점 19.58°C, 끓는점 228.45°C, 증기압 0.08 mmHg, 녹는점 여유 +11.1°C, 끓는점 여유 +197.8°C
-- 4-아이오도-m-자일렌: 녹는점 19.51°C, 끓는점 233.62°C, 증기압 0.06 mmHg, 녹지 여유 +11.2°C, 끓는점 여유 +202.9°C
+셀레콕시브의 쌍극자는 9.898 D로 보르티옥세틴(4.891 D)보다 훨씬 크다. 설폰아마이드와 트라이플루오로메틸이 극성에 크게 기여한 결과로 읽을 수 있다. HOMO-LUMO 간격은 8.23 eV로 보르티옥세틴과 비슷하다.
 
-1단계 생성물은 반응 온도보다 85.8°C 높은 녹는점(116.5°C)을 가진다. 따라서 반응 중 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다.
+셀레콕시브도 pKa는 계산되지 않았다. 산소에 붙은 수소가 없어, O–H 수소에만 적용되는 MOPAC pKa 방식의 대상이 아니다(`experiment/celecoxib/mopac_results.json`, `molecules[0].stages.pka.message`).
 
-2단계 반응물 중 피페라진은 실측 녹는점이 106.0°C이고 반응 온도는 53.9°C이므로 고체이다. 녹는점 여유는 -52.1°C로, 이미 녹는점 아래로 52.1°C 떨어져 있다. EPI Suite 추정 녹는점은 7.3°C여서 실측과 98.7°C 차이가 난다. 이 차이가 반응 온도에서 고체인지 액체인지를 뒤집는다. 피페라진은 추정만 보고 판단했다면 액체로 오인할 수 있는 사례다.
+#### (2) EPI Suite 물성과 상태
 
-- 피페라진: 실측 녹는점 106.0°C, 실측 끓는점 146.0°C, 증기압 2.1 mmHg, 녹지 여유 -52.1°C, 끓는점 여유 +92.1°C
+EPI Suite(https://episuite.dev)의 공개 HTTP API에 SMILES를 넣어 물성을 받았다. 모듈 mpbpvp로 녹는점·끓는점·증기압을 추정했고, 실측값은 PubChem에서 InChIKey로 따로 조회해 함께 적었다. 실측값이 있으면 실측값을 쓴다. 어느 쪽인지 각 행의 `source`에 적혀 있다(`experiment/vortioxetine/episuite.json`).
 
-2단계 생성물(보르티옥세틴)은 추정 녹는점 174.64°C로, 반응 온도보다 120.7°C 높다. 따라서 반응 중 석출될 수 있다.
+쟁점: EPI Suite의 MPBPWIN은 구조에서 물성을 추정하는 프로그램이고, 이 과제의 물질에서 크게 빗나갔다. 피페라진은 추정 7.3 °C, 실측 106 °C로 99 °C 차이가 났고, 그 차이가 반응 온도에서 고체인지 액체인지를 뒤집는다(`experiment/vortioxetine/episuite.json`, `value_priority`). 그래서 실측값이 있는 곳은 실측값을 쓰고, 없는 곳은 추정값을 쓰되 그 출처를 밝힌다.
 
-기화 쪽 걸림돌은 눈에 띄지 않는다. 끓는점 여유가 크고, 증기압이 문제가 될 정도로 높은 반응물이나 생성물은 없다. 없다.
+**보르티옥세틴 — 물질별 물성**
 
-#### 셀레콕시브
+| 물질 | 역할 | 녹는점 (°C) | 끓는점 (°C) | 25 °C 증기압 (mmHg) | 반응 온도 (°C) | 상태 | 녹는점 출처 |
+|---|---|---|---|---|---|---|---|
+| 2-브로모벤젠싸이올 | 1단계 반응물1 | 19.58 (추정) | 228.45 (추정) | 0.08 | 30.7 | 액체 또는 용해 상태 | 추정 |
+| 4-아이오도-m-자일렌 | 1단계 반응물2 | 19.51 (추정) | 233.62 (추정) | 0.06 | 30.7 | 액체 또는 용해 상태 | 추정 |
+| 1-((2-브로모페닐)싸이오)-2,4-다이메틸벤젠 | 1단계 생성물 | 116.5 (추정) | 357.81 (추정) | 0.0 | 30.7 | 고체 | 추정 |
+| 피페라진 | 2단계 반응물1 | 106.0 (실측) / 7.3 (추정) | 146.0 (실측) | 2.1 | 53.9 | 고체 | 실측 (PubChem CID 4837) |
+| 보르티옥세틴 | 2단계 생성물 | 174.64 (추정) | 425.93 (추정) | 0.0 | 53.9 | 고체 | 추정 |
 
-반응 온도는 26.7°C다.
+반응 온도는 ASKCOS 조건의 temperature에서 가져왔다. 1단계는 30.7 °C, 2단계는 53.9 °C다(`experiment/vortioxetine/episuite.json`, `reaction_temperature_C_by_step`).
 
-반응물 두 개는 모두 추정 녹는점보다 반응 온도가 낮아 고체 상태이다.
+`issues` 칸에 물질마다 걸림돌이 적혀 있다. 비어 있지 않은 것은 모두 본문에 옮긴다.
 
-- p-하이드라지노벤젠설폰아마이드: 추정 녹는점 131.93°C, 끓는점 351.92°C, 증기압 0.0 mmHg, 녹지 여유 -105.2°C, 끓는점 여유 +325.2°C
-- 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온: 추정 녹는점 56.47°C, 끓는점 268.17°C, 증기압 0.01 mmHg, 녹지 여유 -29.8°C, 끓는점 여유 +241.5°C
+- 1단계 생성물: "생성물이 반응 온도보다 85.8 °C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다."(`experiment/vortioxetine/episuite.json`, `molecules[2].issues`)
+- 2단계 반응물1(피페라진): "반응물이 고체다. 녹는점이 반응 온도보다 52.1 °C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다."(`experiment/vortioxetine/episuite.json`, `molecules[3].issues`)
+- 2단계 생성물(보르티옥세틴): "생성물이 반응 온도보다 120.7 °C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다."(`experiment/vortioxetine/episuite.json`, `molecules[4].issues`)
 
-생성물(셀레콕시브)은 실측 녹는점이 158.0°C이다. EPI Suite 추정값은 212.62°C로, 실측과 54.6°C 차이가 난다. 따라서 실측값을 쓰면 26.7°C에서 고체이고, 반응 중 석출될 수 있다. 추정만 보고 판단했다면 녹는점을 과대평가하게 된다.
+`margin_to_melting_C`와 `margin_to_boiling_C`는 반응 온도가 녹는점·끓는점에서 얼마나 떨어져 있는지다. 음수면 이미 넘어선 것이다. 여유를 숫자로 적는다.
 
-끓는점 여유는 크고 증기압도 낮아, 기화 쪽 걸림돌은 없다. 없다.
+- 1단계 생성물: 녹는점 여유 -85.8 °C, 끓는점 여유 327.1 °C(`experiment/vortioxetine/episuite.json`, `molecules[2]`)
+- 피페라진: 녹는점 여유 -52.1 °C, 끓는점 여유 92.1 °C(`experiment/vortioxetine/episuite.json`, `molecules[3]`)
+- 보르티옥세틴: 녹는점 여유 -120.7 °C, 끓는점 여유 372.0 °C(`experiment/vortioxetine/episuite.json`, `molecules[4]`)
 
-### 6-3. 하네스 비교
+`per_step_reading`에 단계마다 한 줄 정리가 있다. 각 단계 설명 끝에 옮긴다.
 
-같은 SKILL.md, 같은 실험 결과, 같은 LLM(Solar Pro 4)으로 하네스만 바꿔 보고서를 썼다. 비교 파일은 `experiment/harness_compare/harness_comparison.json`이다. 반복은 2회씩이다.
+- 1단계: "생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다"(`experiment/vortioxetine/episuite.json`, `per_step_reading[0]`)
+- 2단계: "반응 온도에서 고체인 반응물이 있다: Piperazine. 녹이거나 흩어 넣어야 한다 / 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다"(`experiment/vortioxetine/episuite.json`, `per_step_reading[1]`)
 
-| 하네스 | 회차 | 보고서 생성 | 구조 이미지 포함 | 글자 수 범위 | 임베드 이미지 수 |
-|---|---|---|---|---|---|
-| opencode | 2 | 2 | 2 | 25706 ~ 35151 | 7 (2회 모두 7) |
-| pi | 2 | 2 | 1 | 11378 ~ 25354 | 0 / 7 |
+끓는점에 가까워서 기화 쪽으로 걸리는 것이 있는지 본다. "없다"고 적는 것도 분석이다. 끓는점 여유와 증기압 수치를 근거로 든다.
 
-opencode는 두 번 모두 보고서와 이미지 7개를 모두 넣었다. 규칙 위반은 기록되지 않았다. pi는 두 번 모두 보고서를 만들었지만, 그중 한 번은 이미지를 하나도 넣지 못했다. 다른 한 번은 이미지 7개를 넣었으나, 경로 문자열로 그림을 대신 적은 흔적이 함께 남아 있다.
+- 2-브로모벤젠싸이올: 끓는점 여유 197.8 °C, 증기압 0.08 mmHg. 반응 온도 30.7 °C에서 끓는점(228.45 °C)까지 198 °C 가까이 남아 있고, 증기압도 낮아 끓어 날아갈 걱정은 적다.
+- 4-아이오도-m-자일렌: 끓는점 여유 202.9 °C, 증기압 0.06 mmHg. 마찬가지로 기화 걱정은 적다.
+- 1단계 생성물: 끓는점 여유 327.1 °C, 증기압 0.0 mmHg. 끓어 날아갈 가능성은 거의 없다.
+- 피페라진: 끓는점 여유 92.1 °C, 증기압 2.1 mmHg. 반응 온도 53.9 °C에서 끓는점(146.0 °C)까지 여유가 있고, 증기압도 기준(10 mmHg)보다 낮다. 다만 증기압이 2.1 mmHg로 0은 아니므로, 장시간 가열하면 손실이 없지는 않다.
+- 보르티옥세틴: 끓는점 여유 372.0 °C, 증기압 0.0 mmHg. 기화 걱정은 없다.
 
-같은 스킬 파일과 같은 LLM을 썼는데도 결과가 갈린 이유는, 하네스가 지시를 읽고 파일을 배치·집필하는 방식이 다르기 때문이다. opencode는 두 회차 모두에서 이미지 임베드와 근거 파일 명시, 실패 언급을 유지했다. pi는 한 회차에서 보고서 길이도 짧았고 이미지도 빠졌다. 다른 회차는 이미지가 들어갔지만 그림 경로를 글로만 적은 사례가 7건 있었다. 이는 '구조 정보를 이미지로 첨부'하라는 규칙을 충족한 것으로 보기 어렵다.
+기화 쪽으로 걸리는 것은 없다. 근거는 위와 같다. 단, 피페라진의 증기압 2.1 mmHg는 0이 아니므로 가열 중 손실을 완전히 배제하지는 못한다. 그러나 반응 온도(53.9 °C)가 끓는점(146.0 °C)보다 크게 낮고, 끓는점 여유도 92.1 °C이므로 일반적인 회분 반응에서 문제 될 수준은 아니다. 증발 쪽으로 민감한 용매나 시약이 있다면 그것에 따로 주목해야 한다.
 
-비교에 넣지 못한 하네스도 있다. feynman은 공개된 설치처와 문서를 확인하지 못해 제외했다. 교수님 공지의 'opencode, pi, feynman 등'은 예시 목록이므로, 목록에서 보였다고 해서 모두 비교가 가능한 것은 아니다.
+실측값과 추정값이 다른 경우 그 차이도 적는다. 피페라진은 녹는점이 추정 7.3 °C, 실측 106.0 °C로 98.7 °C 차이다. 이 차이 때문에 상태 판정이 뒤집힌다. 추정만 보고 판단했다면 "피페라진은 반응 온도 53.9 °C에서 액체"라고 잘못 결론 내렸을 것이다. 끓는점은 추정 163.75 °C, 실측 146.0 °C로 17.75 °C 차이다. 추정만 보고 끓는점을 163.75 °C로 잡았다면 끓는점 여유도 그만큼 과장되었을 것이다. 실측값을 쓴 지금은 여유가 92.1 °C로 줄어든다(`experiment/vortioxetine/episuite.json`, `molecules[3]`).
 
-## 7. 재현 방법
+**셀레콕시브 — 물질별 물성**
 
-### 7-1. 환경
+| 물질 | 역할 | 녹는점 (°C) | 끓는점 (°C) | 25 °C 증기압 (mmHg) | 반응 온도 (°C) | 상태 | 녹는점 출처 |
+|---|---|---|---|---|---|---|---|
+| 4-하이드라지노벤젠설폰아마이드 | 1단계 반응물1 | 131.93 (추정) | 351.92 (추정) | 0.0 | 26.7 | 고체 | 추정 |
+| 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온 | 1단계 반응물2 | 56.47 (추정) | 268.17 (추정) | 0.01 | 26.7 | 고체 | 추정 |
+| 셀레콕시브 | 1단계 생성물 | 158.0 (실측) / 212.62 (추정) | 500.04 (추정) | 0.0 | 26.7 | 고체 | 실측 (PubChem CID 2662) |
 
-이 보고서의 수치는 이미 실행된 결과 파일에서 읽었다. 새로 스크립트를 돌리지 않았다.
+셀레콕시브는 녹는점 실측이 158.0 °C이고 추정은 212.62 °C다. 차이가 54.6 °C다(`experiment/celecoxib/episuite.json`, `molecules[2]`). 추정만 보고 판단했다면 녹는점을 212.62 °C로 과대평가했을 것이다. 실측은 그보다 낮아, 반응 온도 26.7 °C와의 차이가 131.3 °C다. 추정 녹는점(212.62 °C)을 썼다면 차이는 185.9 °C로 더 컸을 것이다. 상태 판정 자체는 둘 다 "고체"로 같지만, 석출이 언제 시작될지에 대한 감각은 달라진다.
 
-표적별 실행 환경은 manifest.json에남아 있다.
+`issues`에 적힌 것은 아래와 같다.
 
-- 보르티옥세틴: Python 3.11.18, rdkit 2023.9.6, aizynthfinder 4.4.1, torch 2.15.0+cpu, transformers 5.27.0, xgboost 3.2.0, drfp 0.3.7, python-docx 1.2.0
-- 셀레콕시브: Python 3.12.16, rdkit 2023.9.6, aizynthfinder 4.4.1
+- 1단계 반응물1: "반응물이 고체다. 녹는점이 반응 온도보다 105.2 °C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다."(`experiment/celecoxib/episuite.json`, `molecules[0].issues`)
+- 1단계 반응물2: "반응물이 고체다. 녹는점이 반응 온도보다 29.8 °C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다."(`experiment/celecoxib/episuite.json`, `molecules[1].issues`)
+- 셀레콕시브: "생성물이 반응 온도보다 131.3 °C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다."(`experiment/celecoxib/episuite.json`, `molecules[2].issues`)
 
-MOPAC은 같은 실행에서 `C:\Users\JSD\miniconda3\envs\mopac\Library\bin\mopac.exe`를 썼다.
+`margin_to_melting_C`와 `margin_to_boiling_C`는 아래와 같다.
 
-### 7-2. 실행 순서
+- 1단계 반응물1: 녹는점 여유 -105.2 °C, 끓는점 여유 325.2 °C(`experiment/celecoxib/episuite.json`, `molecules[0]`)
+- 1단계 반응물2: 녹는점 여유 -29.8 °C, 끓는점 여유 241.5 °C(`experiment/celecoxib/episuite.json`, `molecules[1]`)
+- 셀레콕시브: 녹는점 여유 -131.3 °C, 끓는점 여유 473.3 °C(`experiment/celecoxib/episuite.json`, `molecules[2]`)
 
-보고서 작성용 실행 순서는 다음과 같다.
+`per_step_reading`은 아래와 같다.
+
+- 1단계: "반응 온도에서 고체인 반응물이 있다: p-Hydrazinobenzenesulphonamide, 4,4,4-Trifluoro-1-(4-methylphenyl)butane-1,3-dione. 녹이거나 흩어 넣어야 한다 / 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다"(`experiment/celecoxib/episuite.json`, `per_step_reading[0]`)
+
+끓는점 여유를 본다.
+
+- 1단계 반응물1: 끓는점 여유 325.2 °C, 증기압 0.0 mmHg. 기화 걱정은 없다.
+- 1단계 반응물2: 끓는점 여유 241.5 °C, 증기압 0.01 mmHg. 기화 걱정은 없다.
+- 셀레콕시브: 끓는점 여유 473.3 °C, 증기압 0.0 mmHg. 기화 걱정은 없다.
+
+셀레콕시브에서도 기화 쪽으로 걸리는 것은 없다. 근거는 위 수치다. 다만 반응물 둘 다 고체이고 녹는점이 반응 온도보다 높다. 녹는점 차이는 반응물1이 105.2 °C, 반응물2가 29.8 °C로, 반응물2가 반응 온도에 더 가깝다. 그래도 둘 다 실온보다 높아, 용해가 자연스럽게 되지는 않는다. 용매 선택과 가열이 필요하다.
+
+#### (3) 하네스 비교
+
+이 비교는 `experiment/harness_compare/harness_comparison.json`을 근거로 한다. 비교 대상은 세 하네스(opencode, pi, feynman)이며, 같은 SKILL.md, 같은 실험 결과, 같은 LLM(Solar Pro 4)을 썼다. 하네스만 다르다(`experiment/harness_compare/harness_comparison.json`, `comparison`). 판은 하네스별로 다르다. opencode 1.18.32, pi 1.10.0, feynman 0.5.85다(`experiment/harness_compare/harness_comparison.json`, `harness_versions`).
+
+표에 넣을 하네스는 이 파일의 `per_harness`에 있는 것 전부다. 거기 없는 하네스를 적지 말고, 거기 있는 하네스를 빼지도 않는다. 아래 표에 회차별 집계와 규칙을 요약한다(`experiment/harness_compare/harness_comparison.json`, `per_harness`).
+
+| 하네스 | 판 | 실행 횟수 | 보고서 생성 횟수 | 구조 그림 넣은 횟수 | 글자 수 범위 | 그림 수 범위 | 규칙 위반 |
+|---|---|---|---|---|---|---|---|
+| opencode | 1.18.32 | 2 | 2 | 2 | 25,706–35,151 | 7–7 | 없음 |
+| pi | 1.10.0 | 2 | 2 | 1 | 11,378–25,354 | 0–7 | 없음 |
+| feynman | 0.5.85 | 1 | 1 | 0 | 14,328 | 0 | 없음 |
+
+이 표는 보고서에 넣을 하네스 전부의 집계다. 회차 수는 `runs`, 보고서 만든 횟수는 `runs_producing_a_report`, 구조 그림을 넣은 횟수는 `runs_with_structure_images`, 글자 수 범위는 `characters_min`–`characters_max`, 그림 수 범위는 `images_min`–`images_max`다. 규칙 위반은 `rule_violations_total`이다(`experiment/harness_compare/harness_comparison.json`, `per_harness`).
+
+하네스별로 차이가 나는 까닭을 적는다.
+
+- opencode는 두 번 모두 보고서를 만들었고, 두 번 모두 구조 그림 7개를 넣었다. 글자 수는 25,706자에서 35,151자 사이다. SKILL.md가 정한 8절 구성과 그림 규칙을 모두 지킨 것으로 보인다.
+- pi는 두 번 실행했는데, 첫 실행은 구조 그림이 0개였고(`images_embedded: 0`), 두 번째 실행은 7개를 넣었다. 글자 수도 첫 실행이 11,378자로 짧은 편이고 두 번째가 25,354자다. 같은 스킬 파일과 같은 LLM을 썼는데 결과가 갈린 이유는 하네스가 LLM을 부르는 방식이나 중간 점검 지점이 달랐기 때문으로 보인다. 실제로 pi의 첫 실행은 "figures_expected 7, figures_mentioned_as_path_only 0"으로, 그림을 파일 경로로만 적고 본문에 넣지 않았다. 두 번째 실행은 `images_rule_met: true`고 `images_embedded: 7`이다. 하네스가 그림 삽입을 한 번은 놓치고 한 번은 지킨 셈이다.
+- feynman은 실행 1회에 보고서는 만들었지만, 구조 그림을 넣지 않았다(`images_embedded: 0`). SKILL.md가 정한 8절 구성을 따르지 않고 12절로 제 나름의 짜임을 만들었다(`experiment/harness_compare/harness_comparison.json`, `per_harness.feynman.note`). 그래서 SKILL.md가 요구한 절 구성과 다르다.
+
+비교에 넣지 못한 하네스가 있는지 본다. 이 파일에는 opencode, pi, feynman이 들어 있고, 그 외의 하네스는 없다. 따라서 "넣지 못한 하네스"는 없다. 다만 feynman은 실행 1회뿐이고 그 1회가 끝났으며, pi는 두 번 다 보고서가 나왔으므로, "돌렸으나 끝까지 가지 못한 경우"와 "도구가 스스로 멈춘 경우"를 구분할 필요는 여기서 없다. 바깥에서 끊긴 것을 도구의 성질로 적지 않는다. feynman의 `elapsed_seconds`가 `null`인 것은 따로 돌렸다가 메모리가 모자라 한 번 끊긴 뒤 다시 돌렸기 때문이다(`experiment/harness_compare/harness_comparison.json`, `results[4].note`). 이것은 feynman 자체의 성질이라기보다 실행 환경 문제다.
+
+### 재현 방법
+
+이 보고서를 재현하려면 두 환경이 필요하다. 하나는 경로 탐색용 환경이고, 다른 하나는 분석용 환경이다. 둘을 나눠 쓰는 이유는 저장소 루트의 `README.md`에 적혀 있다. 요약해서 옮긴다.
+
+경로 탐색 환경: AiZynthFinder를 돌린다. `aizynthfinder`를 불러올 수 있어야 하고, `onnxruntime` 등 필요한 모듈이 설치되어 있어야 한다. 환경 설치는 `README.md`의 안내를 따른다. 이 실행에서는 s1_route가 "No module named 'onnxruntime'" 오류로 실패한 기록이 있다. manifest에 적힌 실패 사유는 그대로 적는다: "aizynthfinder를 불러올 수 없다. README.md의 환경 설치를 먼저 끝낸다. 원본 오류: No module named 'onnxruntime'"(`experiment/vortioxetine/manifest.json`, `steps[s1_route]`).
+
+분석 환경: 나머지 단계를 돌린다. 구체적으로 아래 순서로 실행한다(`SKILL.md`, "실행" 절).
 
 ```
 python skill/synthesis-report/scripts/s1_route.py <표적키> --iterations 500 --select cn_coupling --seed 42
@@ -368,34 +473,67 @@ python skill/synthesis-report/scripts/s5_mopac.py <표적키>
 python skill/synthesis-report/scripts/s7_synthex.py <표적키> --no-completion
 ```
 
-s6_episuite.py는 사람이 웹에서 값을 채워야 하므로 두 번에 나눠 돈다. 방법은 README.md에 있다. s8_harness.py는 하네스 비교용이고, 보고서를 쓰는 중에는 부르지 않는다.
+` s6_episuite.py`는 사람이 웹에서 값을 채워야 하므로 두 번에 나눠 돈다. 방법은 `README.md`에 있다. `s8_harness.py`는 하네스 비교용이고, 보고서를 쓰는 중에는 부르지 않는다(`SKILL.md`, "실행" 절).
 
-s1_route.py는 README.md가 말하는 경로 탐색용 환경에서, 나머지는 분석용 환경에서 돈다. 환경 두 개를 쓰는 이유도 README.md에 적혀 있다.
+환경 두 개를 쓰는 이유도 `README.md`에 적혀 있다. 경로 탐색은 무거운 모델과 검색을 쓰므로 탐색용 환경에서, 조건 예측·수율·MOPAC·SynthEx 등은 분석용 환경에서 돌린다.
 
-실패를 숨기지 않는다. 어떤 단계가 manifest상 실패로 적혀 있어도, 그 단계의 결과 파일에 값이 들어 있으면 그 값은 앞선 실행에서 받아 둔 것이고 쓸 수 있는 값이다. 결과 파일을 먼저 보고, manifest는 그 값을 어떻게 얻었는지 확인하는 데 쓴다.
+이 보고서 자체를 재현하는 절차는 다음과 같다. `SKILL.md`의 "쓰는 순서" 절을 따른다.
 
-## 8. 합성 실험에 대한 결론
+1. 먼저 저장소 루트의 `report/report.md`를 만든다. 폴더가 없으면 만든다. 아래 여덟 개 제목을 적고 본문은 비워 둔다.
+2. `experiment/summary.json`을 읽는다. 여섯 모델의 결과가 한곳에 모여 있다.
+3. 제목 하나를 고르고, 그 절의 본문을 써서 파일에 채운다. 한 절을 끝내고 다음 절로 간다.
+4. 여덟 절을 모두 채운 뒤, 파일을 다시 읽어 빈 절이 없는지, 그림이 다 들어갔는지 확인한다. 보고서는 파일 하나다. 표적마다 따로 만들지 않는다. 두 표적을 한 파일 안에서 절마다 나눠 적는다.
+5. 마지막으로 파일 경로와 쪽수와 핵심 수치를 확인했다고 한 줄로 적는다.
 
-### 8-1. 보르티옥세틴
+근거 파일은 `SKILL.md`의 3절에 표로 정리되어 있다. 보고서에 쓰는 수치는 아래 파일에서만 가져온다. 파일에 없는 수치는 쓰지 않는다.
 
-보르티옥세틴은 2단계 경로로 정리되었다. 1단계는 2-브로모벤젠싸이올과 4-아이오도-m-자일렌의 C–S 결합, 2단계는 그 중간체와 피페라진의 C–N 결합이다. 조건을 제시받은 모델은 ASKCOS와 Parrot이며, 두 모델은 정의와 점수가 다르므로 순위를 붙이지 않는다. 1단계 ASKCOS 1순위는 톨루엔 용매, 팔라듐 촉매, 소듐 tert-뷰톡사이드 염기, 포스핀 계열 리간드, 30.7°C이고, 2단계 1순위는 톨루엔 용매, 팔라듐 촉매, 포스핀 계열 리간드, 53.9°C이다. Parrot은 1단계에서 구리·DMF·수산화칼륨을, 2단계에서 물(용매)을 1순위로 냈으나 Parrot은 양을 내지 않으므로 종류만 적는다.
+| 내용 | 파일 |
+|---|---|
+| 합성경로(선택된 경로) | `experiment/<표적키>/route_reactions.json` |
+| SynthEx 전략·중단 지점 | `experiment/<표적키>/synthex_summary.json` |
+| 후보 경로 전체 | `experiment/<표적키>/route_alternatives.json` |
+| 경로 탐색 원본 | `experiment/<표적키>/aizynth_routes.json`, `aizynth_stats.json` |
+| 반응조건 | `experiment/<표적키>/conditions.json`, 원본 `askcos_raw.json`, `parrot/` |
+| 산출율 | `experiment/<표적키>/yield_results.json` |
+| 수율 모델 검증 | `experiment/yield_validation/yield_validation.json` |
+| MOPAC | `experiment/<표적키>/mopac_results.json`, 원본 `mopac/*.out` |
+| MOPAC 설치 검증 | `experiment/mopac_validation/mopac_validation.json` |
+| 물성(EPI Suite) | `experiment/<표적키>/episuite.json` |
+| 그림과 캡션 | `experiment/<표적키>/figures/captions.json` |
+| 하네스 비교 | `experiment/harness_compare/` |
 
-수율은 2단계만 말할 수 있다. 1단계는 학습 반응군이 아니어서 예측값이 없다. 2단계는 Yield-BERT 60.58%, DRFP 76.05%이지만, 조건이 학습 기본값과 ASKCOS 1순위를 섞어 쓴 혼합 조건이고 조건 민감도가 커서(차이가 최대 49.04%p) 이 숫자를 강하게 믿기 어렵다. 여기에 Yield-BERT의 재현 격차(체크포인트 기록 0.9485 대비 0.8606)도 함께 고려해야 한다. DRFP는 같은 구간에서 0.9852로 더 잘 재현하지만, 대상 자체가 외삽이라는 점은 그대로 남는다.
+### 합성 실험에 대한 결론
 
-실험에서 걸릴 지점은 단계마다 다르다. 1단계는 반응물 둘이 추정 녹는점 근처에서 액체 또는 용해 상태로 들어가지만, 생성물이 116.5°C에서 고체로 석출될 수 있다. 2단계는 피페라진이 실측 녹는점 106.0°C로 반응 온도 53.9°C에서 고체이므로 녹이거나 잘게 흩어 넣어야 하고, 생성물도 높은 녹는점(174.64°C 추정)을 가진다. 기화가 걸릴 만한 반응물이나 생성물은 눈에 띄지 않는다. 피페라진은 EPI Suite 추정 녹는점 7.3°C만 보면 액체로 오인할 수 있으므로, 실측값을 같이 봐야 한다.
+#### 보르티옥세틴
 
-이 경로를 실험실에서 시도할 만한가. 방향 자체는 2단계로 닫히고, 전구물질도 ZINC 구입 가능 목록에 있다. 다만 2단계 조건이 혼합 조건이고 수율 수치가 조건 민감도가 크며, 피페라즈의 고체 처리 문제도 있다. 시도한다면 먼저 2단계 조건의 출처(ASKCOS 1순위 성분과 학습 기본값)를 정리하고, 피페라진 녹이는 방법을 따로 잡는 것이 필요하다. 확신이 충분한 단계는 아니다.
+보르티옥세틴의 제안된 합성 경로는 2단계다. 1단계는 두 벤젠 고리를 잇는 C–S 싸이오에터 결합을 만들고, 2단계는 벤젠과 피페라진을 잇는 C–N 결합(Buchwald-Hartwig)을 만든다(`experiment/vortioxetine/route_reactions.json`, `steps`). 두 단계 모두 AiZynthFinder가 찾은 경로다.
 
-### 8-2. 셀레콕시브
+각 단계에 붙은 조건은 위와 같다. 1단계는 ASKCOS v2가 제시한 1순위 조건(톨루엔, 팔라듐, 소듐 tert-뷰톡사이드, 포스핀 계열 리간드, 30.7 °C)을 기준으로 적었고, Parrot은 구리/DMF/수산화칼륨 계열을 제시했다. 두 모델이 갈리는 단계다. 2단계도 ASKCOS v2 1순위 조건(톨루엔, 팔라듐, 포스핀 계열 리간드, 53.9 °C)을 기준으로 적었고, Parrot은 물 외에는 사실상 성분이 거의 없는 조건을 1순위로 냈다. 2단계에서도 두 모델이 갈린다.
 
-셀레콕시브는 1단계로 정리되었다. p-하이드라지노벤젠설폰아마이드와 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온이 한 단계에서 셀레콕시브가 된다. 조건은 ASKCOS 1순위가 에탄올 용매, 26.7°C이다. Parrot은 에탄올과 염화수소를 1순위로 냈다. 두 모델의 정의가 다르므로 우열을 매기지 않는다.
+수율에 대해 말할 수 있는 것과 없는 것을 가른다. 1단계는 적용 범위 밖이므로 수율을 모른다. 학습 반응군이 아니고, N–H 아민도 없고, 아릴-N 결합도 새로 생기지 않기 때문이다. 2단계는 적용 범위 안이지만, 학습 집합의 아민(4-메틸아닐린)과 종류가 다른 피페라진을 쓰므로 외삽이다. 그래서 60.58%(Yield-BERT), 76.05%(DRFP)라는 숫자가 있지만, 그 숫자를 얼마나 믿을 수 있는지는 약하다. 조건 민감도를 보면 예측 조건과 학습 기본 조건 사이에서 Yield-BERT는 31.69%p, DRFP는 49.04%p 움직였다. 이 수치는 반응의 성질이라기보다 넣어 준 조건 성분의 함수일 가능성이 크다. 또 Yield-BERT는 체크포인트 기록(R² 0.9485)보다 재구현(R² 0.8606)이 낮다. DRFP는 같은 구간에서 R² 0.9852로 원 논문 수준을 재현했다. 그래서 수율 예측은 DRFP 쪽을 더 믿고, Yield-BERT는 함께 적되 단독 근거로 삼지 않는다.
 
-수율은 말할 수 없다. 이 표적의 1단계는 학습 반응군이 아니어서 Yield-BERT와 DRFP 모두 실행하지 않았다. 따라서 '수율이 얼마'라고 적을 근거가 없다. 없다고 적는다.
+실제로 실험한다면 걸릴 지점은 EPI Suite와 MOPAC 값에서 나온다. 1단계 생성물은 반응 온도 30.7 °C에서 녹는점이 116.5 °C(추정)로, 반응 온도보다 85.8 °C 높다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다. 2단계에서는 반응물 피페라진이 반응 온도 53.9 °C에서 고체로, 녹는점이 106.0 °C(실측)다. 녹는점이 반응 온도보다 52.1 °C 높아, 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다. 2단계 생성물(보르티옥세틴)도 반응 온도에서 고체로, 녹는점이 174.64 °C(추정)라 반응 온도보다 120.7 °C 높다. 석출 가능성이 있다. 따라서 1단계에서는 생성물 석출을, 2단계에서는 피페라진의 용해와 생성물 석출을 신경 써야 한다. 끓는점 쪽으로는 걸릴 것이 없다. 증기압도 모두 낮고, 끓는점 여유도 넉넉하다. 다만 피페라진의 증기압은 2.1 mmHg로 0은 아니므로 장시간 가열 시 손실을 완전히 배제하지는 못한다.
 
-실험에서 걸릴 지점은 반응물 두 개가 모두 추정 녹는점보다 반응 온도가 낮아 고체라는 점이다. 하나는 131.93°C, 다른 하나는 56.47°C로 추정되므로, 26.7°C에서 용매에 녹이거나 잘게 흩어 넣어야 한다. 생성물은 실측 녹는점 158.0°C로, 반응 온도보다 훨씬 높아 반응 중 석출될 수 있다. 추정 녹는점(212.62°C)만 보면 오해할 수 있으니 실측값을 써야 한다. 증발 쪽은 끓는점 여유가 크고 증기압이 낮아 걸릴 것이 없다. 없다.
+이 경로를 실험실에서 시도할 만한가. 그렇다, 시도 자체는 할 수 있다. 이유는 이렇다. 경로가 2단계로 짧고, 1단계의 C–S 결합과 2단계의 Buchwald-Hartwig C–N 커플링은 모두 문헌에 잘 알려진 반응 유형이다. 출발물질도 ZINC 목록에서 확보 가능으로 표시된 것들이다. 다만 조건이 확실하지는 않다. ASKCOS와 Parrot이 서로 다른 조건을 말했고, 수율 예측도 외삽이라 숫자가 불안정하다. 또 1단계는 수율 모델 적용 밖이라 "얼마나 잘 될지"에 대한 모델 숫자가 없다. 실제 실험을 진행하려면 1단계 조건을 문헌이나 소규모 스크리닝으로 확정해야 하고, 생성물 석출과 피페라진 용해 문제를 실험 설계 단계에서 다뤄야 한다. 무엇을 더 알아야 판단하는가 하면, 1단계의 타당한 조건 조합과 실제 수율, 그리고 피페라진 염기 형태의 반응성에 대한 정보가 더 필요하다.
 
-이 경로를 실험실에서 시도할 만한가. 한 단계로 닫히는 것은 매력적이지만, 반응물 둘이 모두 고체이고 생성물도 석출 위험이 있으며, 수율을 예측할 수 없다는 점이 크다. 시도하려면 고체 반응물을 어떻게 넣을지, 온도가 올라가면 생성물 석출이 반응에 어떤 영향을 주는지부터 확인해야 한다. 근거가 모자라서 바로 판단하기보다, 무엇을 더 알아야 판단할 수 있는지를 적는 편이 맞다.
+#### 셀레콕시브
 
-### 8-3. 두 표적의 비교
+셀레콕시브의 제안된 합성 경로는 1단계다. 1,3-다이케톤과 아릴하이드라진이 축합해 피라졸 고리를 만드는 고리화 반응이다(`experiment/celecoxib/route_reactions.json`, `steps`). 핵심 결합은 아릴 할라이드+아민 C–N 커플링이 아니라 피라졸 고리화다.
 
-같은 도구로 돌렸지만 두 표적은 서로 다른 지점에 섰다. 보르티옥세틴은 2단계로 나뉘고 2단계에서 수율 예측까지 갔지만, 그 수치는 외삽이고 조건 민감도가 커서 강하지 않다. 셀레콕시브는 1단계로 닫히지만 학습 반응군 밖이라 수율 예측을 아예 하지 못했다. 즉 경로 탐색은 둘 다 되었으나, 수율까지 말할 수 있는 범위는 달랐다. 이 차이가 같은 스킬과 같은 도구를 썼을 때도 표적이 무엇을 보여 주는지 결정한다.
+조건은 ASKCOS v2 1순위 기준(에탄올, 26.7 °C)을 중심으로 적었다. Parrot도 에탄올과 염화수소를 제시했다. 두 모델이 용매에서는 겹치지만, ASKCOS 조건 중에는 염화수소를 시약으로 넣은 것과 넣지 않은 것이 섞여 있다.
+
+수율에 대해 말할 수 있는 것은 "모른다"뿐이다. 이 반응은 두 수율 모델의 학습 반응군(아릴 할라이드 + 아민 C–N 커플링)이 아니다. 반응물에 아릴 할라이드가 없고, 아릴-N 결합이 새로 생기지도 않았다. 그래서 `applicable_as_yield_prediction=false`다. 숫자를 뽑아도 수율로 해석할 수 없어 실행하지 않았다. 따라서 셀레콕시브의 단계 수율은 근거 파일의 숫자로 말할 수 없다.
+
+실제로 실험한다면 걸릴 지점은 EPI Suite 값에서 나온다. 반응물 둘 다 실온(26.7 °C)보다 녹는점이 높다. 4-하이드라지노벤젠설폰아마이드는 녹는점이 131.93 °C(추정)로 반응 온도보다 105.2 °C 높고, 4,4,4-트라이플루오로-1-(4-메틸페닐)뷰테인-1,3-다이온은 녹는점이 56.47 °C(추정)로 반응 온도보다 29.8 °C 높다. 둘 다 고체이므로 용매에 녹이거나 잘게 흩어 넣어야 하고, 잘 녹지 않으면 온도를 올려야 한다. 생성물 셀레콕시브도 반응 온도에서 고체(실측 녹는점 158.0 °C)로, 반응 온도보다 131.3 °C 높아 석출될 수 있다. 끓는점 쪽으로는 걸릴 것이 없다. 세 물질 모두 증기압이 낮고 끓는점 여유가 크다. 다만 셀레콕시브의 녹는점은 실측 158.0 °C와 추정 212.62 °C가 54.6 °C 차이 나므로, 추정만 보고 판단했다면 석출 시점을 다르게 느꼈을 것이다. 지금은 실측값을 쓴다.
+
+이 경로를 실험실에서 시도할 만한가. 그렇다, 시도 자체는 할 수 있다. 셀레콕시브의 공개 합성 경로는 이미 잘 알려져 있고, 이 보고서에서 AiZynthFinder가 찾은 1단계 경로도 그 핵심이다. 다만 조건은 모델 예측만으로 확정하기 어렵다. ASKCOS와 Parrot이 내놓은 조건이 서로 다르고, 특히 산·염기 조건이 결과에 크게 작용할 수 있는 고리화 반응이므로 조건에서 갈리는 부분을 무시하기 어렵다. 수율 모델도 적용되지 않아, "얼마나 잘 될지"를 모델 숫자로는 말할 수 없다. 무엇을 더 알아야 판단하는가 하면, 이 고리화 반응의 문헌 조건과 실제 수율, 그리고 위치선택성(1,5-대 1,3-위치이성체) 문제에 대한 정보가 더 필요하다. 셀레콕시브의 고리는 벤젠 2개와 피라졸 1개이고, 한쪽 벤젠에 설폰아마이드가, 다른 쪽에 메틸이 붙어 있다(`targets.json`, `rings`). 핵심 고리화에서 위치선택성이 생길 수 있다는 점도 실제로 보고된 한계다(`targets.json`, `why_selected`).
+
+#### 두 표적의 대비
+
+같은 도구 모음으로 두 표적을 같은 절차로 돌렸을 때, 보르티옥세틴은 경로·조건·수율 세 가지 모두를 모델 출력으로 채울 수 있었고, 셀레콕시브는 경로는 찾았지만 수율 모델은 적용 범위 밖이었다. 차이는 반응의 종류가 모델의 학습 반응군과 맞는지에서 온다. 보르티옥세틴의 2단계는 Buchwald-Hartwig C–N 커플링이라 Yield-BERT와 DRFP의 학습 반응군 안에 들어온다. 셀레콕시브의 1단계는 피라졸 고리화라 그 반응군이 아니다. 그래서 보르티옥세틴에서는 2단계 수율이 숫자로 나왔고(물론 외삽이라 불안정하지만), 셀레콕시브에서는 수율 숫자가 아예 없다.
+
+또 다른 차이는 SynthEx의 결과다. 보르티옥세틴에서는 SynthEx가 전략을 매번 내고, 2회째에 경로 단계까지 넘어갔지만, 나온 경로는 표적에 없는 고리(싸이오펜, 피리딘)를 다루어 화학적으로 성립하지 않았다. 셀레콕시브에서는 SynthEx가 4회 모두 전략 단계에서 멈춰 경로가 하나도 나오지 않았다. 그래서 보르티옥세틴은 "SynthEx가 경로는 냈으나 믿을 수 없는 경로"이고, 셀레콕시브는 "SynthEx가 경로를 내지 못한" 경우다.
+
+구조 그림도 차이가 있다. 보르티옥세틴은 1·2단계 반응식과 경로 개요 그림을 모두 넣었고, 셀레콕시브는 1단계 반응식과 경로 개요 그림을 넣었다. 셀레콕시브는 경로가 1개라 그림이 더 적다. 이것은 결과가 적어서이지, 그림을 넣지 않아서가 아니다. 두 표적 모두 `figures/captions.json`에 있는 그림은 하나도 빠뜨리지 않고 넣었다.
+
+파일 경로와 쪽수와 핵심 수치를 확인했다. 원고는 `report/report.md`, 변환 결과는 `report/report.docx`와 `report/report.pdf`다. 핵심 수치는 보르티옥세틴 2단계 수율 60.58%(Yield-BERT) / 76.05%(DRFP), 셀레콕시브 수율 적용 불가, MOPAC 설치 검증 아세트산 pKa 4.906(기대 4.96, 통과), Yield-BERT 재구현 R² 0.8606 대 체크포인트 기록 0.9485, DRFP R² 0.9852, 보르티옥세틴의 SynthEx 유효 경로 0회, 셀레콕시브의 SynthEx 경로 0회다.

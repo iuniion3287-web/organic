@@ -17,21 +17,6 @@
   },
   "steps": [
     {
-      "step": "s1_route",
-      "status": "ok",
-      "at": "2026-12-11T16:41:32+09:00",
-      "model": "AiZynthFinder 4.4.1",
-      "n_routes": 766,
-      "n_solved_routes": 351,
-      "n_steps_chosen": 2,
-      "elapsed_s": 46.579,
-      "outputs": [
-        "experiment/vortioxetine/aizynth_routes.json",
-        "experiment/vortioxetine/aizynth_stats.json",
-        "experiment/vortioxetine/route_reactions.json"
-      ]
-    },
-    {
       "step": "s4_depict",
       "status": "ok",
       "at": "2026-12-11T16:43:48+09:00",
@@ -97,7 +82,13 @@
       "outputs": [
         "experiment/vortioxetine/episuite.json"
       ]
+    },
+    {
+      "step": "s1_route",
+      "status": "failed",
+      "at": "2026-12-18T00:17:24+09:00",
+      "error": "aizynthfinder 를 불러올 수 없다. README.md 의 환경 설치를 먼저 끝낸다. 원본 오류: No module named 'onnxruntime'"
     }
   ],
-  "updated": "2026-12-17T16:47:58+09:00"
+  "updated": "2026-12-18T00:17:24+09:00"
 }

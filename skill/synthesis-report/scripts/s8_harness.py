@@ -43,11 +43,17 @@ from common import (  # noqa: E402
 )
 
 PROMPT = (
-    "synthesis-report 스킬을 그대로 따라서 최종 보고서를 작성하라. "
-    "experiment/ 아래에 이미 모든 실행 결과가 있으므로 스크립트를 새로 돌리지 말고 "
-    "그 결과 파일만 읽어서 쓴다. "
-    "보고서는 report/ 아래에 마크다운으로 저장한다."
+    "synthesis-report 스킬을 읽고, 그 지침대로 **보고서 본문을 처음부터 끝까지 새로 써라.**\n"
+    "\n"
+    "report/report.md 가 비어 있거나 없으면 네가 채워야 할 자리다. "
+    "이미 있는 보고서를 검사하거나 변환하는 일이 아니다. 글을 쓰는 일이다.\n"
+    "\n"
+    "모델을 새로 돌리지는 마라. experiment/ 아래에 여섯 모델의 실행 결과가 이미 있다. "
+    "그 결과 파일을 읽어서 쓴다. 's1_route.py 를 돌려라' 같은 뜻이 아니다.\n"
+    "\n"
+    "다 쓴 뒤에 s10_docx.py 와 s11_pages.py 로 워드와 PDF 를 만든다."
 )
+
 
 # 스킬이 못박은 해석 규칙을 어겼는지 보는 표시들.
 # 어겼다면 그 하네스가 스킬을 덜 따랐다는 뜻이다.
@@ -272,6 +278,10 @@ def main() -> int:
     env["UPSTAGE_API_KEY"] = key
     env["PYTHONUTF8"] = "1"
 
+    feynman_app = os.environ.get(
+        "FEYNMAN_APP",
+        r"C:\Users\JSD\AppData\Local\feynman-full\feynman-0.5.85-win32-x64\app",
+    )
     invocations = {
         # opencode 는 opencode.json 의 skills.paths 로 ./skill 을 읽는다.
         # run 은 한 번 묻고 끝내는 비대화 방식이다.
@@ -281,6 +291,11 @@ def main() -> int:
         # --approve 는 이 실행에 한해 프로젝트 파일을 믿는다는 뜻이다.
         # 이걸 주지 않으면 pi 가 프로젝트 스킬을 아예 읽지 않아 비교가 성립하지 않는다.
         "pi": ["pi", "--print", "--approve", "--model", f"upstage/{args.model}", "--", PROMPT],
+        # feynman 은 Pi 런타임 위에 올라간 도구다. .agents/skills/ 를 읽는 것도 pi 와 같다.
+        # 설치가 PATH 에 들어가지 않으므로 풀어 둔 자리의 launcher 를 node 로 부른다.
+        # 자리를 옮겼으면 FEYNMAN_APP 환경변수로 알려 준다.
+        "feynman": ["node", str(Path(feynman_app) / "bin" / "feynman.js"),
+                    "--prompt", PROMPT],
     }
 
     results = []
@@ -326,14 +341,16 @@ def main() -> int:
         "skill_mirrors": {
             "opencode": rel(REPO_ROOT / ".opencode" / "skills" / "synthesis-report" / "SKILL.md"),
             "pi": rel(REPO_ROOT / ".agents" / "skills" / "synthesis-report" / "SKILL.md"),
+            "feynman": rel(REPO_ROOT / ".agents" / "skills" / "synthesis-report" / "SKILL.md"),
         },
         "prompt": PROMPT,
         "repeats": args.repeat,
         "per_harness": summarize(results),
-        "excluded": {
+        "harness_notes": {
             "feynman": (
-                "공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. "
-                "교수님 공지의 'opencode, pi, feynman 등' 은 예시 목록이다."
+                "feynman 0.5.85 는 Pi 런타임 위에 올라간 도구라 pi 와 같은 .agents/skills/ 를 읽는다. "
+                "설치 스크립트가 압축 해제 도중 멈추므로 압축 파일을 직접 풀어야 했다. "
+                "이 스크립트로는 자동 실행하지 않고 따로 돌려 결과를 넣었다."
             )
         },
         "results": results,

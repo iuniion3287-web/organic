@@ -7,9 +7,6 @@
     "pi": ".agents/skills/synthesis-report/SKILL.md"
   },
   "prompt": "synthesis-report 스킬을 그대로 따라서 최종 보고서를 작성하라. experiment/ 아래에 이미 모든 실행 결과가 있으므로 스크립트를 새로 돌리지 말고 그 결과 파일만 읽어서 쓴다. 보고서는 report/ 아래에 마크다운으로 저장한다.",
-  "excluded": {
-    "feynman": "공개된 설치처와 문서를 확인하지 못해 비교에 넣지 못했다. 교수님 공지의 'opencode, pi, feynman 등' 은 예시 목록이다."
-  },
   "repeats": 2,
   "per_harness": {
     "opencode": {
@@ -45,6 +42,23 @@
         1137.2
       ],
       "rule_violations_total": []
+    },
+    "feynman": {
+      "runs": 1,
+      "runs_producing_a_report": 1,
+      "runs_with_structure_images": 0,
+      "characters_min": 14328,
+      "characters_max": 14328,
+      "images_min": 0,
+      "images_max": 0,
+      "filenames_used": [
+        "report.md"
+      ],
+      "elapsed_seconds": [
+        null
+      ],
+      "rule_violations_total": [],
+      "note": "스킬이 정한 8절 구성을 따르지 않고 12절로 제 나름의 짜임을 만들었다."
     }
   },
   "results": [
@@ -156,7 +170,40 @@
         "rule_violations": [],
         "mentions_failures": true
       }
+    },
+    {
+      "harness": "feynman",
+      "attempt": 1,
+      "status": "ok",
+      "elapsed_seconds": null,
+      "note": "따로 돌렸다. 메모리가 모자라 한 번 끊긴 뒤 다시 돌린 결과다.",
+      "report": {
+        "produced": true,
+        "files": [
+          "experiment/harness_compare/feynman/report_1/report.md"
+        ],
+        "figures_expected": 7,
+        "figures_mentioned_as_path_only": 0,
+        "images_rule_met": false,
+        "characters": 14328,
+        "paragraphs": 161,
+        "headings": 57,
+        "images_embedded": 0,
+        "evidence_files_cited": [
+          "route_reactions.json",
+          "conditions.json",
+          "yield_results.json",
+          "mopac_results.json"
+        ],
+        "rule_violations": [],
+        "mentions_failures": true
+      }
     }
   ],
-  "rebuilt_note": "실패한 한 번의 재실행이 이 파일을 덮어써서, 남아 있는 보고서 폴더와 실행 로그로 되살렸다. 새로 돌리지 않았으므로 수치는 그때 그대로다."
+  "rebuilt_note": "실패한 한 번의 재실행이 이 파일을 덮어써서, 남아 있는 보고서 폴더와 실행 로그로 되살렸다. 새로 돌리지 않았으므로 수치는 그때 그대로다.",
+  "harness_versions": {
+    "opencode": "1.18.32",
+    "pi": "1.10.0",
+    "feynman": "0.5.85"
+  }
 }

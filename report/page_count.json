@@ -1,0 +1,13 @@
+{
+  "docx": "report/report.docx",
+  "pdf": "report/report.pdf",
+  "pages": 19,
+  "pages_counted_from": "PDF",
+  "pages_reported_by_word": 51,
+  "page_count_note": "워드의 ComputeStatistics 는 보이지 않게 띄운 상태에서 실제와 다른 값을 낸다. 믿을 값은 내보낸 PDF 의 쪽수다.",
+  "words": 15806,
+  "limit": 20,
+  "within_limit": true,
+  "measured_by": "내보낸 PDF 의 페이지 객체 수",
+  "note": "쪽수는 글꼴과 여백에 따라 달라진다. 다른 기기에서 연 쪽수와 다를 수 있다."
+}
