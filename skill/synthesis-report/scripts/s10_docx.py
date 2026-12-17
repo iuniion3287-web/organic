@@ -99,7 +99,34 @@ def convert(source: Path, out: Path) -> dict:
             "하네스가 스킬을 따라 report/report.md 를 먼저 만들어야 한다."
         )
 
-    lines = source.read_text(encoding="utf-8").splitlines()
+    text = source.read_text(encoding="utf-8")
+
+    # 보고서가 아닌 문서를 변환하려는 것을 막는다.
+    # 지침서나 README 를 그대로 PDF 로 바꿔 내놓은 일이 있었다. 그것은 보고서가 아니다.
+    wrong_marks = [
+        ("이 파일은 지시문이다", "지침서(SKILL.md)"),
+        ("## 0. 모델 설정부터 맞춘다", "지침서(SKILL.md)"),
+        ("## 4. 수치를 읽는 규칙", "지침서(SKILL.md)"),
+        ("## 0. 스킬을 불러 보고서 만들기", "README.md"),
+        ("## 2. 파이썬 환경이 두 개인 이유", "README.md"),
+    ]
+    for mark, what in wrong_marks:
+        if mark in text:
+            raise MissingResource(
+                f"{rel(source)} 는 보고서가 아니라 {what} 로 보인다. "
+                "거기 있는 글을 변환하지 않는다.\n"
+                "보고서는 지침을 따라 report/report.md 에 새로 써야 한다. "
+                "보고서라면 '## 1. 표적 물질 선정' 으로 시작해 '## 9. 참고문헌' 으로 끝난다."
+            )
+
+    # 보고서라면 정해진 절 제목이 있어야 한다
+    if "## 1. 표적 물질 선정" not in text:
+        raise MissingResource(
+            f"{rel(source)} 에 '## 1. 표적 물질 선정' 이 없다. 보고서 형식이 아니다.\n"
+            "지침 5절의 아홉 줄을 절 제목으로 써서 다시 쓴다."
+        )
+
+    lines = text.splitlines()
     doc = Document()
     apply_layout(doc)
     base = REPO_ROOT
