@@ -29,11 +29,15 @@ IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
 # 서식 값. 읽기 편한 쪽으로 잡는다.
 # 쪽수가 제한을 넘으면 그때 그림 크기와 줄간격을 줄인다.
 # 글자 크기 11pt 는 제출 규정이라 쪽수를 맞추려고 건드리지 않는다.
-IMAGE_WIDTH_INCHES = 4.5   # 구조식이 또렷하게 보이는 크기
+#
+# 워드로 열어 본 쪽수는 내보낸 PDF 보다 한 쪽쯤 많다. 워드는 화면에 띄울 때
+# 프린터 설정을 따라 줄을 다시 나누기 때문이다. 제출하는 것은 DOCX 이므로
+# 워드가 세는 쪽수가 기준이다. PDF 가 18쪽 안에 들어오게 잡아 한 쪽 여유를 둔다.
+IMAGE_WIDTH_INCHES = 4.0   # 구조식이 또렷하게 보이는 크기
 MARGIN_CM = 2.0          # 워드 기본값은 2.54cm
 BODY_FONT_PT = 11.0        # 제출 규정. 쪽수를 맞추려고 줄이지 않는다.
                            # 쪽수는 그림 크기와 줄간격으로 맞춘다
-LINE_SPACING = 1.15        # 읽기 편한 값
+LINE_SPACING = 1.10        # 읽기 편한 값
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 TABLE_SEP_RE = re.compile(r"^\s*\|?[\s:|-]+\|[\s:|-]*$")
 
@@ -79,7 +83,7 @@ def apply_layout(doc) -> None:
     pf.line_spacing_rule = WD_LINE_SPACING.MULTIPLE
     pf.line_spacing = LINE_SPACING
     pf.space_before = Pt(0)
-    pf.space_after = Pt(6)
+    pf.space_after = Pt(4)
 
 
 def convert(source: Path, out: Path) -> dict:
