@@ -28,3 +28,8 @@ __pycache__/
 
 # 윈도우 예약 이름. 셸 리디렉션이 잘못 풀리면 빈 파일로 생긴다
 nul
+
+# 하네스가 보고서를 쓰면서 만드는 작업용 파일. 제출물이 아니다
+out/
+report/_trim_*.md
+report/trim_round_*.log
