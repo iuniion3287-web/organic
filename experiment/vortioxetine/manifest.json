@@ -54,16 +54,6 @@
       ]
     },
     {
-      "step": "s2_conditions",
-      "status": "ok",
-      "at": "2026-12-16T17:34:59+09:00",
-      "askcos": "ok",
-      "parrot": "ok",
-      "outputs": [
-        "experiment/vortioxetine/conditions.json"
-      ]
-    },
-    {
       "step": "s7_synthex",
       "status": "partial",
       "at": "2026-12-16T17:51:01+09:00",
@@ -88,9 +78,19 @@
       ]
     },
     {
+      "step": "s2_conditions",
+      "status": "ok",
+      "at": "2026-12-17T14:11:10+09:00",
+      "askcos": "failed: ASKCOS 조건 추천 서비스에 연결할 수 없다: http://127.0.0.1:9901/api/v2/condition/FP\n원본 오류: <urlopen error [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다>\ncontext_recommender 저장소에서 컨테이너를 먼저 띄운다 (scripts/download_trained_models.sh → scripts/serve_cpu_in_docker.sh).",
+      "parrot": "ok",
+      "outputs": [
+        "experiment/vortioxetine/conditions.json"
+      ]
+    },
+    {
       "step": "s6_episuite",
       "status": "ok",
-      "at": "2026-12-16T23:11:45+09:00",
+      "at": "2026-12-17T16:47:58+09:00",
       "n_molecules": 5,
       "n_filled": 5,
       "error": null,
@@ -99,5 +99,5 @@
       ]
     }
   ],
-  "updated": "2026-12-16T23:11:45+09:00"
+  "updated": "2026-12-17T16:47:58+09:00"
 }

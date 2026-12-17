@@ -1,2 +1,8 @@
+보고서가 완성되어 저장되었습니다: `report/report.md` (저장소 루트 기준 상대경로).
+
+요약:
+- **vortioxetine**: AiZynthFinder 2단계 경로(1단계 정책확률 0.9335, 2단계 0.0932), 조건은 ASKCOS 연결 실패(--skip-askcos)로 Parrot만 실측, 수율은 1단계 적용 불가·2단계만 적용(외삽, yield_bert 60.58% / drfp 76.05%), EPI Suite 실측 우선(피페라진 mp 실측 106°C), MOPAC PM6 값, Synthex 리뷰 단계 실패(3회 실행 모두 stage_failed, RouteBuilder에서 atomic mapping 불일치로 제안 거부, 4·6·7은 파일 없음).
+- **celecoxib**: AiZynthFinder 1단계 경로(정책확률 0.8285), 대체 경로 5개 저장, 조건은 ASKCOS 건너뜀 + Parrot top-1(에탄올/염화수소, −0.9133), 수율 적용 불가(반응군 밖), EPI Suite 실측 우선(celecoxib mp 실측 158°C vs 추정 212.62°C), MOPAC 값, Synthex routes 단계 실패.
+- 공통: ASKCOS/Parrot 점수는 정의 상이 → 크기 비교하지 않음, policy_probability는 템플릿 우선순위 점수(수율 아님), in_stock은 ZINC 기준, 실측값 우선 원칙 적용.
 
 --- stderr ---

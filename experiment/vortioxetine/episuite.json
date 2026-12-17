@@ -13,6 +13,29 @@
     "2": 53.9
   },
   "temperature_note": null,
+  "per_step_reading": [
+    {
+      "step": "1",
+      "reaction_temperature_C": 30.7,
+      "n_solid_reactants": 0,
+      "n_gaseous": 0,
+      "product_is_solid": true,
+      "reading": "생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다"
+    },
+    {
+      "step": "2",
+      "reaction_temperature_C": 53.9,
+      "n_solid_reactants": 1,
+      "n_gaseous": 0,
+      "product_is_solid": true,
+      "reading": "반응 온도에서 고체인 반응물이 있다: Piperazine. 녹이거나 흩어 넣어야 한다 / 생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다"
+    }
+  ],
+  "analysis_rules": {
+    "volatile_above_mmHg": 10.0,
+    "near_boiling_margin_C": 30.0,
+    "note": "녹는점만 보지 않는다. 끓는점에 가까우면 끓어 날아가고, 증기압이 높으면 끓는점 아래에서도 날아간다. 생성물이 고체면 반응 중 석출을 생각해야 한다."
+  },
   "n_molecules": 5,
   "n_filled": 5,
   "lookup_sheet": "experiment/vortioxetine/episuite_lookup.csv",
@@ -38,7 +61,12 @@
       "mp_experimental_C": "",
       "bp_experimental_C": "",
       "experimental_source": "",
-      "state_at_reaction_temperature": "30.7°C 에서 액체 또는 용해 상태"
+      "state_at_reaction_temperature": "30.7°C 에서 액체 또는 용해 상태",
+      "state": "액체",
+      "state_basis": "추정 녹는점으로 판정했다. 실측이 다르면 결론이 뒤집힌다",
+      "margin_to_melting_C": 11.1,
+      "margin_to_boiling_C": 197.8,
+      "issues": []
     },
     {
       "step": "1",
@@ -61,7 +89,12 @@
       "mp_experimental_C": "",
       "bp_experimental_C": "",
       "experimental_source": "",
-      "state_at_reaction_temperature": "30.7°C 에서 액체 또는 용해 상태"
+      "state_at_reaction_temperature": "30.7°C 에서 액체 또는 용해 상태",
+      "state": "액체",
+      "state_basis": "추정 녹는점으로 판정했다. 실측이 다르면 결론이 뒤집힌다",
+      "margin_to_melting_C": 11.2,
+      "margin_to_boiling_C": 202.9,
+      "issues": []
     },
     {
       "step": "1",
@@ -84,7 +117,14 @@
       "mp_experimental_C": "",
       "bp_experimental_C": "",
       "experimental_source": "",
-      "state_at_reaction_temperature": "30.7°C 에서 고체 (녹는점 116.5°C)"
+      "state_at_reaction_temperature": "30.7°C 에서 고체 (녹는점 116.5°C)",
+      "state": "고체",
+      "state_basis": "추정 녹는점으로 판정했다. 실측이 다르면 결론이 뒤집힌다",
+      "margin_to_melting_C": -85.8,
+      "margin_to_boiling_C": 327.1,
+      "issues": [
+        "생성물이 반응 온도보다 85.8°C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다."
+      ]
     },
     {
       "step": "2",
@@ -107,7 +147,14 @@
       "mp_experimental_C": "106.0",
       "bp_experimental_C": "146.0",
       "experimental_source": "PubChem CID 4837 실측값",
-      "state_at_reaction_temperature": "53.9°C 에서 고체 (녹는점 106.0°C)"
+      "state_at_reaction_temperature": "53.9°C 에서 고체 (녹는점 106.0°C)",
+      "state": "고체",
+      "state_basis": "추정 녹는점으로 판정했다. 실측이 다르면 결론이 뒤집힌다",
+      "margin_to_melting_C": -52.1,
+      "margin_to_boiling_C": 92.1,
+      "issues": [
+        "반응물이 고체다. 녹는점이 반응 온도보다 52.1°C 높다. 용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다."
+      ]
     },
     {
       "step": "2",
@@ -130,7 +177,14 @@
       "mp_experimental_C": "",
       "bp_experimental_C": "",
       "experimental_source": "",
-      "state_at_reaction_temperature": "53.9°C 에서 고체 (녹는점 174.64°C)"
+      "state_at_reaction_temperature": "53.9°C 에서 고체 (녹는점 174.64°C)",
+      "state": "고체",
+      "state_basis": "추정 녹는점으로 판정했다. 실측이 다르면 결론이 뒤집힌다",
+      "margin_to_melting_C": -120.7,
+      "margin_to_boiling_C": 372.0,
+      "issues": [
+        "생성물이 반응 온도보다 120.7°C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. 석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다."
+      ]
     }
   ]
 }

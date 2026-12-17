@@ -9,7 +9,8 @@
       "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
       "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
       "status": "ok",
-      "error": "--skip-askcos 로 건너뜀"
+      "last_attempt_note": "--skip-askcos 로 건너뜀",
+      "data_note": "값은 앞선 실행에서 받아 두었다. last_attempt_note 는 마지막 재실행에서 서비스에 닿지 못한 기록이지, 이 값이 없다는 뜻이 아니다."
     },
     "parrot": {
       "repository": "https://github.com/wangxr0526/Parrot",
@@ -32,7 +33,8 @@
                 "name": "CCO",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 30.463397979736328
+                "amount": 30.463397979736328,
+                "name_ko": "에탄올"
               }
             ],
             "temperature_K": 299.8502681851387,
@@ -47,13 +49,15 @@
                 "name": "CCO",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 30.43509864807129
+                "amount": 30.43509864807129,
+                "name_ko": "에탄올"
               },
               {
                 "name": "Cl",
                 "role": "reagent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 5.970582485198975
+                "amount": 5.970582485198975,
+                "name_ko": "염화수소"
               }
             ],
             "temperature_K": 293.38634954094886,
@@ -68,7 +72,8 @@
                 "name": "Cl",
                 "role": "reagent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 10.776951789855957
+                "amount": 10.776951789855957,
+                "name_ko": "염화수소"
               }
             ],
             "temperature_K": 297.81468622684474,
@@ -98,13 +103,15 @@
                 "name": "CCO",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 24.219402313232422
+                "amount": 24.219402313232422,
+                "name_ko": "에탄올"
               },
               {
                 "name": "O",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 229.91635131835938
+                "amount": 229.91635131835938,
+                "name_ko": "물"
               }
             ],
             "temperature_K": 292.7814123809337,
@@ -126,7 +133,9 @@
             "solvent2": "",
             "reagent1": "Cl",
             "reagent2": "",
-            "scores": "-0.9133"
+            "scores": "-0.9133",
+            "solvent1_ko": "에탄올",
+            "reagent1_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -136,7 +145,9 @@
             "solvent2": "",
             "reagent1": "Cl",
             "reagent2": "",
-            "scores": "-3.2266"
+            "scores": "-3.2266",
+            "solvent1_ko": "메탄올",
+            "reagent1_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -156,7 +167,8 @@
             "solvent2": "",
             "reagent1": "Cl",
             "reagent2": "",
-            "scores": "-3.6714"
+            "scores": "-3.6714",
+            "reagent1_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -166,7 +178,9 @@
             "solvent2": "",
             "reagent1": "",
             "reagent2": "",
-            "scores": "-3.7089"
+            "scores": "-3.7089",
+            "catalyst1_ko": "염화수소",
+            "solvent1_ko": "에탄올"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -176,7 +190,8 @@
             "solvent2": "",
             "reagent1": "O",
             "reagent2": "",
-            "scores": "-4.5502"
+            "scores": "-4.5502",
+            "reagent1_ko": "물"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -186,7 +201,9 @@
             "solvent2": "",
             "reagent1": "CCN(CC)CC",
             "reagent2": "Cl",
-            "scores": "-4.583"
+            "scores": "-4.583",
+            "solvent1_ko": "에탄올",
+            "reagent2_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -196,7 +213,9 @@
             "solvent2": "",
             "reagent1": "CC(=O)O",
             "reagent2": "Cl",
-            "scores": "-4.7303"
+            "scores": "-4.7303",
+            "solvent1_ko": "에탄올",
+            "reagent2_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -206,7 +225,10 @@
             "solvent2": "",
             "reagent1": "O",
             "reagent2": "",
-            "scores": "-5.478"
+            "scores": "-5.478",
+            "catalyst1_ko": "염화수소",
+            "solvent1_ko": "에탄올",
+            "reagent1_ko": "물"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -216,7 +238,8 @@
             "solvent2": "",
             "reagent1": "",
             "reagent2": "",
-            "scores": "-6.4589"
+            "scores": "-6.4589",
+            "solvent1_ko": "메탄올"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -226,7 +249,9 @@
             "solvent2": "",
             "reagent1": "",
             "reagent2": "",
-            "scores": "-6.556"
+            "scores": "-6.556",
+            "catalyst1_ko": "염화수소",
+            "solvent1_ko": "메탄올"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -236,7 +261,10 @@
             "solvent2": "",
             "reagent1": "Cl",
             "reagent2": "",
-            "scores": "-6.8723"
+            "scores": "-6.8723",
+            "catalyst1_ko": "염화수소",
+            "solvent1_ko": "에탄올",
+            "reagent1_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -246,7 +274,9 @@
             "solvent2": "",
             "reagent1": "CC(=O)O",
             "reagent2": "Cl",
-            "scores": "-6.9951"
+            "scores": "-6.9951",
+            "solvent1_ko": "메탄올",
+            "reagent2_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -256,7 +286,8 @@
             "solvent2": "",
             "reagent1": "",
             "reagent2": "",
-            "scores": "-7.4833"
+            "scores": "-7.4833",
+            "catalyst1_ko": "염화수소"
           },
           {
             "rxn_smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1.NNc1ccc(S(N)(=O)=O)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
@@ -266,7 +297,9 @@
             "solvent2": "",
             "reagent1": "Cl",
             "reagent2": "",
-            "scores": "-7.9872"
+            "scores": "-7.9872",
+            "catalyst1_ko": "염화수소",
+            "reagent1_ko": "염화수소"
           }
         ],
         "error": null

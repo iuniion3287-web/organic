@@ -9,7 +9,8 @@
       "score_meaning": "v2 는 시약별 점수의 곱. v1 cleaned 응답은 점수가 없고 순서가 순위다. 어느 쪽도 수율이 아니다.",
       "temperature_unit": "v2 는 켈빈, v1 은 섭씨로 응답한다. 둘 다 섭씨를 함께 적었다.",
       "status": "ok",
-      "error": "--skip-askcos 로 건너뜀"
+      "last_attempt_note": "--skip-askcos 로 건너뜀",
+      "data_note": "값은 앞선 실행에서 받아 두었다. last_attempt_note 는 마지막 재실행에서 서비스에 닿지 못한 기록이지, 이 값이 없다는 뜻이 아니다."
     },
     "parrot": {
       "repository": "https://github.com/wangxr0526/Parrot",
@@ -32,25 +33,29 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 15.710325241088867
+                "amount": 15.710325241088867,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.009255100972950459
+                "amount": 0.009255100972950459,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "CC(C)(C)O[Na]",
                 "role": "base",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 3.2099292278289795
+                "amount": 3.2099292278289795,
+                "name_ko": "소듐 tert-뷰톡사이드"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.019779665395617485
+                "amount": 0.019779665395617485,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 303.87454279661176,
@@ -65,13 +70,15 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 16.121973037719727
+                "amount": 16.121973037719727,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.014772896654903889
+                "amount": 0.014772896654903889,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "O=C(O[Cs])O[Cs]",
@@ -83,7 +90,8 @@
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.03147976100444794
+                "amount": 0.03147976100444794,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 310.84001419544217,
@@ -98,19 +106,22 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 15.813982009887695
+                "amount": 15.813982009887695,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "CC(C)(C)O[Na]",
                 "role": "base",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 3.398099422454834
+                "amount": 3.398099422454834,
+                "name_ko": "소듐 tert-뷰톡사이드"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.021523859351873398
+                "amount": 0.021523859351873398,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 301.24786253571506,
@@ -125,19 +136,22 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 13.704580307006836
+                "amount": 13.704580307006836,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.019084559753537178
+                "amount": 0.019084559753537178,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.026228467002511024
+                "amount": 0.026228467002511024,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 304.38378018736836,
@@ -152,19 +166,22 @@
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.013865185901522636
+                "amount": 0.013865185901522636,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "CC(C)(C)O[Na]",
                 "role": "base",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 3.149526596069336
+                "amount": 3.149526596069336,
+                "name_ko": "소듐 tert-뷰톡사이드"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.025033004581928253
+                "amount": 0.025033004581928253,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 300.7496636688709,
@@ -186,7 +203,10 @@
             "solvent2": "",
             "reagent1": "[K+].[OH-]",
             "reagent2": "",
-            "scores": "-2.6892"
+            "scores": "-2.6892",
+            "catalyst1_ko": "구리",
+            "solvent1_ko": "DMF",
+            "reagent1_ko": "수산화칼륨"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -196,7 +216,10 @@
             "solvent2": "",
             "reagent1": "[K+].[OH-]",
             "reagent2": "",
-            "scores": "-3.0974"
+            "scores": "-3.0974",
+            "catalyst1_ko": "구리",
+            "solvent1_ko": "메탄올",
+            "reagent1_ko": "수산화칼륨"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -206,7 +229,9 @@
             "solvent2": "",
             "reagent1": "[K+].[OH-]",
             "reagent2": "",
-            "scores": "-3.2028"
+            "scores": "-3.2028",
+            "catalyst1_ko": "구리",
+            "reagent1_ko": "수산화칼륨"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -216,7 +241,9 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[K+].[K+]",
             "reagent2": "",
-            "scores": "-3.9463"
+            "scores": "-3.9463",
+            "catalyst1_ko": "구리",
+            "solvent1_ko": "DMF"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -226,7 +253,8 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[K+].[K+]",
             "reagent2": "",
-            "scores": "-4.351"
+            "scores": "-4.351",
+            "solvent1_ko": "DMF"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -236,7 +264,9 @@
             "solvent2": "",
             "reagent1": "[K+].[OH-]",
             "reagent2": "",
-            "scores": "-4.4061"
+            "scores": "-4.4061",
+            "solvent1_ko": "DMF",
+            "reagent1_ko": "수산화칼륨"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -246,7 +276,8 @@
             "solvent2": "",
             "reagent1": "[H-].[Na+]",
             "reagent2": "",
-            "scores": "-4.6298"
+            "scores": "-4.6298",
+            "solvent1_ko": "DMF"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -256,7 +287,9 @@
             "solvent2": "",
             "reagent1": "[K+].[OH-]",
             "reagent2": "",
-            "scores": "-5.0186"
+            "scores": "-5.0186",
+            "solvent1_ko": "에탄올",
+            "reagent1_ko": "수산화칼륨"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -266,7 +299,9 @@
             "solvent2": "",
             "reagent1": "C1COCCOCCOCCOCCOCCO1",
             "reagent2": "O=C([O-])[O-].[K+].[K+]",
-            "scores": "-5.0691"
+            "scores": "-5.0691",
+            "catalyst1_ko": "구리",
+            "solvent1_ko": "DMF"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -276,7 +311,8 @@
             "solvent2": "",
             "reagent1": "",
             "reagent2": "",
-            "scores": "-5.576"
+            "scores": "-5.576",
+            "catalyst1_ko": "구리"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -286,7 +322,8 @@
             "solvent2": "",
             "reagent1": "[K+].[OH-]",
             "reagent2": "",
-            "scores": "-5.7757"
+            "scores": "-5.7757",
+            "reagent1_ko": "수산화칼륨"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -296,7 +333,8 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[K+].[K+]",
             "reagent2": "",
-            "scores": "-6.1371"
+            "scores": "-6.1371",
+            "catalyst1_ko": "구리"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -306,7 +344,9 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[K+].[K+]",
             "reagent2": "",
-            "scores": "-6.1491"
+            "scores": "-6.1491",
+            "catalyst1_ko": "구리",
+            "solvent1_ko": "메탄올"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -316,7 +356,10 @@
             "solvent2": "",
             "reagent1": "[Na+].[OH-]",
             "reagent2": "",
-            "scores": "-6.2045"
+            "scores": "-6.2045",
+            "catalyst1_ko": "구리",
+            "solvent1_ko": "메탄올",
+            "reagent1_ko": "수산화소듐"
           },
           {
             "rxn_smiles": "Cc1ccc(I)c(C)c1.Sc1ccccc1Br>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
@@ -353,19 +396,22 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 14.161654472351074
+                "amount": 14.161654472351074,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.03131616488099098
+                "amount": 0.03131616488099098,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.05051535367965698
+                "amount": 0.05051535367965698,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 327.0543359041214,
@@ -380,19 +426,22 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 14.826224327087402
+                "amount": 14.826224327087402,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.058815691620111465
+                "amount": 0.058815691620111465,
+                "name_ko": "팔라듐(II) 아세테이트"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.054620761424303055
+                "amount": 0.054620761424303055,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 338.23769567012783,
@@ -407,25 +456,29 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 14.977930068969727
+                "amount": 14.977930068969727,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.01759025640785694
+                "amount": 0.01759025640785694,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "CC(C)(C)O[Na]",
                 "role": "base",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 2.5679612159729004
+                "amount": 2.5679612159729004,
+                "name_ko": "소듐 tert-뷰톡사이드"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.03924811631441116
+                "amount": 0.03924811631441116,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 320.49217765331264,
@@ -440,19 +493,22 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 15.229657173156738
+                "amount": 15.229657173156738,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "CC(C)(C)O[Na]",
                 "role": "base",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 2.616957426071167
+                "amount": 2.616957426071167,
+                "name_ko": "소듐 tert-뷰톡사이드"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.040231186896562576
+                "amount": 0.040231186896562576,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 322.68210357427597,
@@ -467,13 +523,15 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 14.90869140625
+                "amount": 14.90869140625,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.03280944377183914
+                "amount": 0.03280944377183914,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "O=C(C=Cc1ccccc1)C=Cc1ccccc1",
@@ -485,7 +543,8 @@
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.04683241620659828
+                "amount": 0.04683241620659828,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ],
             "temperature_K": 320.7676197588444,
@@ -507,7 +566,8 @@
             "solvent2": "",
             "reagent1": "",
             "reagent2": "",
-            "scores": "-2.2461"
+            "scores": "-2.2461",
+            "solvent1_ko": "물"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -527,7 +587,9 @@
             "solvent2": "",
             "reagent1": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2-c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc23)cc1",
             "reagent2": "O=C([O-])[O-].[Cs+].[Cs+]",
-            "scores": "-3.0377"
+            "scores": "-3.0377",
+            "solvent1_ko": "톨루엔",
+            "reagent1_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -537,7 +599,8 @@
             "solvent2": "",
             "reagent1": "",
             "reagent2": "",
-            "scores": "-3.9868"
+            "scores": "-3.9868",
+            "solvent1_ko": "톨루엔"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -557,7 +620,9 @@
             "solvent2": "",
             "reagent1": "CC(C)(C)[O-].[K+]",
             "reagent2": "",
-            "scores": "-4.7454"
+            "scores": "-4.7454",
+            "solvent1_ko": "톨루엔",
+            "reagent1_ko": "포타슘 tert-뷰톡사이드"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -567,7 +632,8 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[K+].[K+]",
             "reagent2": "",
-            "scores": "-5.6149"
+            "scores": "-5.6149",
+            "solvent1_ko": "물"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -577,7 +643,8 @@
             "solvent2": "",
             "reagent1": "O=C(O)[C@@H]1CCCN1",
             "reagent2": "O=C([O-])[O-].[K+].[K+]",
-            "scores": "-5.6537"
+            "scores": "-5.6537",
+            "solvent1_ko": "DMSO"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -587,7 +654,8 @@
             "solvent2": "",
             "reagent1": "O",
             "reagent2": "",
-            "scores": "-5.7319"
+            "scores": "-5.7319",
+            "reagent1_ko": "물"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -597,7 +665,8 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[Na+].[Na+]",
             "reagent2": "",
-            "scores": "-5.9606"
+            "scores": "-5.9606",
+            "solvent1_ko": "물"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -627,7 +696,8 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[K+].[K+]",
             "reagent2": "",
-            "scores": "-6.1563"
+            "scores": "-6.1563",
+            "solvent1_ko": "DMF"
           },
           {
             "rxn_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
@@ -647,7 +717,8 @@
             "solvent2": "",
             "reagent1": "O=C([O-])[O-].[K+].[K+]",
             "reagent2": "",
-            "scores": "-7.0652"
+            "scores": "-7.0652",
+            "solvent1_ko": "DMSO"
           }
         ],
         "error": null

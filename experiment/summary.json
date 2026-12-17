@@ -26,25 +26,29 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 15.710325241088867
+                "amount": 15.710325241088867,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.009255100972950459
+                "amount": 0.009255100972950459,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "CC(C)(C)O[Na]",
                 "role": "base",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 3.2099292278289795
+                "amount": 3.2099292278289795,
+                "name_ko": "소듐 tert-뷰톡사이드"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.019779665395617485
+                "amount": 0.019779665395617485,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ]
           },
@@ -77,19 +81,22 @@
                 "name": "Cc1ccccc1",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 14.161654472351074
+                "amount": 14.161654472351074,
+                "name_ko": "톨루엔"
               },
               {
                 "name": "[Pd]",
                 "role": "catalyst",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.03131616488099098
+                "amount": 0.03131616488099098,
+                "name_ko": "팔라듐"
               },
               {
                 "name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
                 "role": "ligand",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 0.05051535367965698
+                "amount": 0.05051535367965698,
+                "name_ko": "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
               }
             ]
           },
@@ -823,7 +830,8 @@
                 "name": "CCO",
                 "role": "solvent",
                 "role_source": "SMILES 구조로 판정",
-                "amount": 30.463397979736328
+                "amount": 30.463397979736328,
+                "name_ko": "에탄올"
               }
             ]
           },

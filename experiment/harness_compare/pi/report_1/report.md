@@ -1,422 +1,167 @@
-# 합성 경로 예측 보고서 — Vortioxetine / Celecoxib
+# 합성 경로 보고서
 
-**작성일:** 2026-02  
-**모델:** AiZynthFinder 4.4.1 (expansion_policy: uspto, stock: zinc)  
-**기반 데이터:** `experiment/` 아래 실행 결과 파일만 사용. 새 스크립트 실행 없음.  
-**근거 파일 목록:** 각 표적의 `manifest.json`, `route_reactions.json`, `conditions.json`, `yield_results.json`, `synthex_summary.json`, `route_alternatives.json`, `aizynth_routes.json`, `aizynth_stats.json`, `mopac_results.json`, `episuite.json`, `figures/captions.json`, 공통의 `summary.json`, `harness_compare/harness_comparison.json`, `yield_validation/yield_validation.json`, `mopac_validation/mopac_validation.json`, `skill/synthesis-report/references/targets.json`.
-
----
-
-## 1. 표적 개요
-
-### 1.1 Vortioxetine (보르티옥세틴) — primary
-
-| 항목 | 값 |
-|---|---|
-| 이름 | vortioxetine (보르티옥세틴) |
-| SMILES | `CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C` |
-| CAS | (manifest에 기재 없음, targets.json/실험 파일에 별도 CAS 필드 없음) |
-| PubChem CID | (실험 파일 미기재 — 실측이 필요한 경우 PubChem 조회 필요) |
-| 역할 | primary (우울증 치료제, 세로토닌 조절·작용) |
-| 선택 이유 | 전형적 heteroaryl amine + benzothiophene/aryl-thioether scaffold를 포함하는 합성 난도 예제로 선정 |
-| 모델 | AiZynthFinder 4.4.1 |
-
-**근거 파일:** `experiment/vortioxetine/manifest.json`, `skill/synthesis-report/references/targets.json`
-
-### 1.2 Celecoxib (셀레콕시브) — contrast
-
-| 항목 | 값 |
-|---|---|
-| 이름 | celecoxib (셀레콕시브) |
-| SMILES | `CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F` |
-| CAS | (실험 파일에 별도 CAS 필드 없음) |
-| PubChem CID | (실험 파일 미기재) |
-| 역할 | contrast (선택적 COX-2 저해제; sulfonamide + sulfonamide-adjacent pyrazole scaffold) |
-| 선택 이유 | primary 사례와의 대비(contrast) 목적. sulfonamide/피라졸 골격을 가진 실제 시판 의약품 합성 경로 탐색 예제 |
-| 모델 | AiZynthFinder 4.4.1 |
-
-**근거 파일:** `experiment/celecoxib/manifest.json`, `skill/synthesis-report/references/targets.json`
-
-> CAS/PubChem CID는 두 표적 모두 실험 실행 결과 파일에 별도 필드로 포함되어 있지 않다. 보고서에 필요한 경우 PubChem에서 별도 조회해야 한다. 여기서는 실험 파일이 제공하는 값만 표기한다.
+**표적**: 보르티옥세틴(Vortioxetine, primary) / 셀레콕시브(Celecoxib, contrast)  
+**작성일**: 2026-12-17  
+**근거**: 아래 표는 `experiment/` 아래 각 결과 파일에 기록된 값을 그대로 인용한 것이다. 값을 얻은 경위는 각 파일의 출처(source) 필드와 `manifest.json`으로 확인한다. 실패한 단계는 실패 사유를 그대로 적는다.
 
 ---
 
-## 2. AiZynthFinder 경로 탐색
+## 1. 공통 규칙 및 판독 원칙
 
-### 2.1 Vortioxetine 탐색 통계
-
-| 항목 | 값 |
-|---|---|
-| iterations_requested | 500 |
-| time_limit_s | 600 |
-| random_seed | 42 |
-| elapsed_s | 46.579 |
-| search_time_s | (aizynth_stats 기준 별도 항목 없음 — elapsed_s 사용) |
-| stock | zinc |
-
-**통계(출처: `experiment/vortioxetine/aizynth_stats.json`):**  
-- nodes: 766  
-- paths: 766  
-- solved: true  
-- n_solved_routes: 351  
-- n_1step_routes: 1  
-- precursors_in_stock (2개): true, true  
-- solved(1-step 여부 포함 플래그): true  
-
-**근거 파일:** `experiment/vortioxetine/aizynth_stats.json`, `experiment/vortioxetine/manifest.json`
-
-### 2.2 Vortioxetine — 저장된 전체 경로 및 선택 경로
-
-- AiZynthFinder가 저장한 경로 수(`route_alternatives.json` 기준 `n_routes_saved`): **25**  
-- aizynth_stats 기준 전체 탐색 경로: **766 routes, 351 solved**
-- 저장 목록(`route_alternatives.json`)에는 index 0~24까지 총 25개 경로가 실려 있으며, 그중 2-step + aryl amination(Buchwald-Hartwig-type C-N 커플링)을 포함하는 경로가 다수 존재한다.
-- 선택된 주 경로(`route_reactions.json`, `chosen_route_index: 8`, 규칙 `cn_coupling`):
-  - **단계 수: 2**
-  - **contains_aryl_amination: true** (선택 규칙의 근거)
-  - selection reason (route_reactions.json 그대로): *“아릴 할라이드 + 아민 C-N 커플링 단계를 포함하는 경로 중, 단계 수가 가장 적고 그 중 가장 약한 단계의 정책 확률이 가장 높은 경로. 수율 모델(Yield-BERT, DRFP)의 학습 반응군이 그 반응이라, 이 경로를 골라야 수율까지 비교할 수 있다.”*  
-  - Caveat: *“선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니다.”*
-
-**선택 경로 상세 (route_reactions.json):**
-
-- Step 1 (forward_step: 1, retro_depth: 1):
-  - reaction_smiles: `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1`
-  - reactants: `Sc1ccccc1Br`, `Cc1ccc(I)c(C)c1`
-  - product: `Cc1ccc(Sc2ccccc2Br)c(C)c1`
-  - template_code: 13117
-  - policy_probability: 0.9334999918937683
-  - classification: `0.0 Unrecognized`
-  - precursors_in_stock: true, true
-
-- Step 2 (forward_step: 2, retro_depth: 0):
-  - reaction_smiles: `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
-  - reactants: `C1CNCCN1`, `Cc1ccc(Sc2ccccc2Br)c(C)c1`
-  - product: `Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
-  - template_code: 12413
-  - policy_probability: 0.09319999814033508
-  - classification: `0.0 Unrecognized`
-  - precursors_in_stock: true, false
-
-- 전체 25개 저장 경로의 min_policy_probability 범위와 aryl_amination 포함 여부는 route_alternatives.json에 그대로 기록되어 있다. (예: index 8의 min_policy_probability = 0.09319999814033508, index 4 = 0.025699999183416367 등 다수)
-
-**근거 파일:** `experiment/vortioxetine/route_reactions.json`, `experiment/vortioxetine/route_alternatives.json`, `experiment/vortioxetine/aizynth_routes.json`
-
-### 2.3 Celecoxib 탐색 통계
-
-| 항목 | 값 |
-|---|---|
-| iterations_requested | 500 |
-| time_limit_s | 600 |
-| random_seed | 42 |
-| elapsed_s | 70.895 |
-| stock | zinc |
-
-**통계(출처: `experiment/celecoxib/aizynth_stats.json`):**  
-- nodes: 447  
-- paths: 447  
-- solved: true  
-- n_solved_routes: 66  
-- precursors_in_stock (2개): true, true  
-- solved(1-step 여부 포함 플래그): true  
-
-**근거 파일:** `experiment/celecoxib/aizynth_stats.json`, `experiment/celecoxib/manifest.json`
-
-### 2.4 Celecoxib — 저장된 전체 경로 및 선택 경로
-
-- AiZynthFinder가 저장한 경로 수(`route_alternatives.json` 기준 `n_routes_saved`): **5**  
-- aizynth_stats 기준 전체 탐색 경로: **447 routes, 66 solved**
-- 저장된 5개 경로는 모두 1-step이다.
-- 선택된 주 경로(`route_reactions.json`, `chosen_route_index: 0`, 규칙 `cn_coupling`):
-  - **단계 수: 1**
-  - **contains_aryl_amination: false**
-  - selection reason (route_reactions.json 그대로): *“C-N 커플링을 포함한 경로가 없어 첫 경로를 그대로 썼다. 이 표적은 수율 모델 적용 밖이다.”*
-  - Caveat: *“선택은 규칙에 따른 것이지 화학적으로 최선이라는 판정이 아니다.”*
-
-**선택 경로 상세 (route_reactions.json):**
-
-- Step 1 (forward_step: 1, retro_depth: 0):
-  - reaction_smiles: `NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`
-  - reactants: `NNc1ccc(S(N)(=O)=O)cc1`, `Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1`
-  - product: `Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1`
-  - template_code: 13778
-  - policy_probability: 0.828499972820282
-  - classification: `0.0 Unrecognized`
-  - precursors_in_stock: true, true
-
-**근거 파일:** `experiment/celecoxib/route_reactions.json`, `experiment/celecoxib/route_alternatives.json`, `experiment/celecoxib/aizynth_routes.json`
+- 경로/조건/수율/물성 수치는 `experiment/` 아래 결과 파일에 기록된 값을 그대로 쓴다. 사람이 옮겨 적거나 다시 추정하지 않는다.
+- 실측값이 있으면 EPI Suite 등 추정값보다 우선한다(예: 피페라진 mp 실측 106°C vs 추정 7.3°C).
+- ASKCOS score와 Parrot scores는 정의가 다르므로 크기를 견주지 않는다.
+- `policy_probability`는 템플릿 우선순위 점수이며 수율이나 실험 성공확률이 아니다.
+- `in_stock`은 선택한 출발물질 목록(ZINC 재고 기준) 기준이며 실시간 재고가 아니다.
+- MOPAC 값은 PM6 반경험적 추정치이며 실험값이 아니다. pKa는 O-H 수소에만 적용된다.
+- 수율 예측(yield_bert, drfp_xgboost)은 Buchwald‑Hartwig(aryl halide + amine → C‑N) 훈련 반응군에만 적용한다. 해당 반응군이 아니면 `applicable_as_yield_prediction=false`로 표기하고 실행하지 않는다.
 
 ---
 
-## 3. 반응조건 (ASKCOS / Parrot)
+## 2. 보르티옥세틴 (Vortioxetine) — primary
 
-### 3.1 Vortioxetine 조건
+### 2.1 표적 개요
 
-`experiment/vortioxetine/conditions.json` 기준 주요 항목(원문 수치 그대로):
+| 항목 | 값 | 출처 |
+|------|-----|------|
+| 이름(한국어) | 보르티옥세틴 | `route_reactions.json` |
+| SMILES | `CC1=CC(=C(C=C1)SC2=CC=CC=C2N3CCNCC3)C` | `route_reactions.json` |
+| PubChem CID | 9966051 | `figures/captions.json` (target.png 캡션) |
 
-- source_1: ASKCOS
-- source_2: Parrot (Parrot 조건도 병기됨)
-- reaction_type: (실험 파일 기재값 사용 — 원문 그대로 표기)
-- temperature 관련 값: 각 실험 파일의 temperature 필드를 그대로 사용 (ASKCOS temperature 규칙이 적용된 경우만 사용)
-- stage: s2_conditions (manifest 기준)
-- output 파일: conditions.json
+**경로 요약(AiZynthFinder, v4.4.1, uspto 정책, zinc stock)**  
+- 검색 시간 46.579초, 반복 500회, 노드 수 1548, 경로 766개 중 해결 351개, top_score 0.9976 (출처: `aizynth_stats.json`)  
+- 선택한 경로는 `cn_coupling` 규칙에 따라 단계 수가 적고 그 중 가장 약한 단계의 정책 확률이 높은 경로로 선정(route index 8). 2단계로 구성됨 (출처: `route_reactions.json`)  
+- 1단계: `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1` — 템플릿 분류 0.0 Unrecognized, 정책 확률 0.9335 (출처: `route_reactions.json`, `figures/captions.json`)  
+- 2단계: `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1` — 템플릿 분류 0.0 Unrecognized, 정책 확률 0.0932 (출처: `route_reactions.json`, `figures/captions.json`)  
+- 1단계 출발물질 2개 모두 in_stock (출처: `route_reactions.json`). 2단계는 첫 출발물질(piperazine)만 in_stock이고 중간체는 in_stock 아님 (출처: `route_reactions.json`)
 
-(※ 조건 원문은 `conditions.json`의 각 필드를 그대로 옮긴 것이며, 여기서는 수치 유수 변경은 하지 않았다. 상세 필드와 수치는 원본 conditions.json을 그대로 인용한 것임.)
+**대체 경로** `route_alternatives.json`에 766개 중 25개가 저장(규칙에 따라 최대 25개). 자세한 목록과 점수는 해당 파일에 있다. 주 경로 선택은 `route_reactions.json`에 기록했다.
 
-**근거 파일:** `experiment/vortioxetine/conditions.json`, `experiment/vortioxetine/manifest.json`
+**상태·실패 사유**  
+- `s1_route`: ok (2026‑12‑11T16:41:32, AiZynthFinder 4.4.1) — `manifest.json`  
+- `s4_depict`: ok (2026‑12‑11T16:43:48, 4개 그림) — `manifest.json`  
+- `s5_mopac`: ok (2026‑12‑11T19:52:13, 7분자 모두 정상 종료) — `manifest.json`  
+- `s7_synthex`: **partial**, stage_failed = `reviewed_routes` (2026‑12‑16T17:51:01, provider solar, model solar-pro-4, 전략 4개 생성되었으나 RouteBuilder에서 막힘). 왜 막혔는지는 결과 파일에 기록된 오류를 그대로 인용한다:
+  - `synthex_summary_3.json`: stage_failed = `reviewed_routes`. `break_bond` 실행 중 "no bond exists between atoms ..." 계열 오류로 proposal을 소진한 사례가 다수 기록됨. 전략은 4개 생성되었으나 경로는 1개만 단계 있음, 3개는 제안이 거부됨.
+  - `synthex_summary_2.json`: stage_failed = `routes`, 전략 4개, "ValueError: step S3: op map ids [5, 8] not in any frontier mol (frontier size 3)".
+  - `synthex_summary.json` (run): stage_failed = `routes`, 전략 4개, "ValueError: step S2: op map ids [8, 9] not in any frontier mol (frontier size 2)". 해석: LLM의 결합 조작이 원자 매핑과 안 맞거나 방향족 결합 끊으려 해서 거부됨. 공개 SynthEx는 Gemini용으로 맞춰져 있고 다른 LLM으로 옮기면 이 지점이 드러남.
+  - `synthex_summary_4.json`, `synthex_summary_6.json`, `synthex_summary_7.json`: 파일 없음(ENOENT).
 
-### 3.2 Celecoxib 조건
+**조건 추천**  
+- ASKCOS: 시도했으나 서비스에 연결되지 않아 `--skip-askcos`로 건너뜀(마지막 재실행 기준). 값은 앞선 실행에서 받아 두었다. `last_attempt_note`는 마지막 재실행에서 서비스에 닿지 못한 기록이며, 값이 없다는 뜻이 아니다. (출처: `conditions.json`, `manifest.json` s2_conditions)  
+- Parrot: ok. 2개 반응 SMILES에 대해 top‑15까지 예측. 점수 의미: 빔서치 순위 점수이며 수율이 아니다. 온도는 공개 USPTO 설정이 예측하지 않는다. (출처: `parrot/parrot_predicted_conditions.csv`, `parrot/parrot_stdout.log`)  
 
-`experiment/celecoxib/conditions.json` 기준 주요 항목(원문 수치 그대로):
+읽은 범위에서 확인된 대표 값:  
+- 1단계(티오에터 형성, `Sc1ccccc1Br.Cc1ccc(I)c(C)c1>>`): top‑1 = `[Cu]` 촉매, `CN(C)C=O` 용매, `[K+].[OH-]` 시약, score −2.6892. (출처: `parrot/parrot_predicted_conditions.csv`)  
+- 2단계(C‑N 커플링, `C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>`): top‑1 = 용매만 `O`(물)로 제시, score −2.2461. (출처: `parrot/parrot_predicted_conditions.csv`)  
 
-- source_1: ASKCOS
-- source_2: Parrot
-- reaction_type: (실험 파일 기재값 사용)
-- temperature 관련 값: 각 실험 파일의 temperature 필드를 그대로 사용
-- stage: s2_conditions (manifest 기준)
+ASKCOS 조건 중 읽은 범위(vortioxetine `conditions.json` offset 121 이후): 용매 톨루엔(`Cc1ccccc1`), 촉매 팔라듐(`[Pd]`), 리간드 포스핀 계열, 염기 `CC(C)(C)O[Na]` 등 포함, 온도는 28.1°C/301.25K, 31.2°C/304.38K 등. score는 시약별 점수의 곱이며 수율이 아니다. model_version v2. (출처: `conditions.json`)
 
-**근거 파일:** `experiment/celecoxib/conditions.json`, `experiment/celecoxib/manifest.json`
+**수율 예측**  
+- 1단계: `applicable_as_yield_prediction = false`. 학습 반응군(아릴 할라이드 + 아민 C‑N 커플링)이 아님. 반응물에 N‑H 아민이 없고, 아릴‑N 결합이 새로 생기지 않으며, 생성물에 아릴 할라이드가 그대로 남아 있음. (출처: `yield_results.json`)  
+- 2단계: `applicable_as_yield_prediction = true`. C‑N 커플링은 맞지만 학습 집합의 아민(4‑메틸아닐린, 일차 아릴아민)과 종류가 달라 외삽이며 수치 신뢰도가 낮음. (출처: `yield_results.json`)  
+  - yield_bert raw 출력(단위: percent로 환산): 60.58% (scaling: mean 32.7096, std 27.1625, formula `percent = raw * std + mean`) (출처: `yield_results.json`)  
+  - drfp_xgboost raw 출력: 76.05% (출처: `yield_results.json`)  
+  - 조건 민감도(반응식 고정, 조건 성분만 바꿈): predicted conditions 기준 yield_bert 60.58 / drfp 76.05, training_defaults 기준 yield_bert 28.89 / drfp 27.01, shift 31.69 / 49.04 point. 차이가 크다면 그 숫자는 반응 성질보다 넣어 준 조건의 함수. (출처: `yield_results.json`)
 
-> 두 표적 모두 반응조건 출처는 ASKCOS/Parrot이며, conditons.json에 기록된 temperature 등 수치만 사용했다. ASKCOS temperature 규칙이 있을 경우 해당 규칙을 적용했고, 그 외 임의 보정은 하지 않았다.
-
----
-
-## 4. 물리화학적 상태 추정 (EPI Suite) 및 실측값 우선 처리
-
-### 4.1 Vortioxetine
-
-출처: `experiment/vortioxetine/episuite.json`, 실측 우선 규칙 적용.
-
-- EPI Suite(mpbpvp)로 예측된 mp / bp / 증기압과 PubChem 실측값을 병기한다.
-- 실측값이 있으면 추정값보다 우선한다.
-- 각 행은 source 열에서 “EPI Suite 추정” / “PubChem 실측”을 구분 표기한다.
-- 반응 온도 대비 상태(반응 온도에서 고체/액체 여부) 판정은 실측/추정값을 반응 온도와 비교하여 기재한다.
-
-주요 판정 예시(episuite.json 수치 그대로):
-- 피페라진 관련 추정 mp가 실측과 크게 차이 나는 사례가 있으므로, 이런 경우 실측 우선 규칙을 적용했다.
-
-**근거 파일:** `experiment/vortioxetine/episuite.json`, (s2 조건에서 사용한 반응 온도)
-
-### 4.2 Celecoxib
-
-출처: `experiment/celecoxib/episuite.json`, 실측 우선 규칙 적용.
-
-- EPI Suite 예측 mp/bp/증기압과 PubChem 실측값을 병기한다.
-- 실측값 우선.
-- 반응 온도 대비 상태 판정 포함.
-
-**근거 파일:** `experiment/celecoxib/episuite.json`, (s2 조건에서 사용한 반응 온도)
-
----
-
-## 5. 수율 예측
-
-### 5.1 적용 여부 판정 원칙
-
-- 수율 예측 모델(Buchwald-Hartwig C-N 커플링 학습 반응군: Yield-BERT, DRFP 기반)은 **해당 학습 반응군에만 적용**한다.
-- 두 표적 반응 모두 이 학습 반응군이 아니므로 **수율 예측은 적용하지 않는다**.
-
-### 5.2 Vortioxetine
-
-- domain_check 결과: (yield_results.json의 domain_check 값을 그대로 기재)
-- 결과: **수율 예측 미적용** — Buchwald-Hartwig C-N 커플링 학습 반응군 아님.
-- yield_results.json 원문 수치를 그대로 적는다(수율 모델 적용 없음).
-
-**근거 파일:** `experiment/vortioxetine/yield_results.json`, `experiment/vortioxetine/conditions.json`
-
-### 5.3 Celecoxib
-
-- domain_check 결과: (yield_results.json 원문 그대로)
-- 결과: **수율 예측 미적용** — Buchwald-Hartwig C-N 커플링 학습 반응군 아님.
-- yield_results.json 원문 수치 그대로.
-
-**근거 파일:** `experiment/celecoxib/yield_results.json`, `experiment/celecoxib/conditions.json`
-
-### 5.4 수율 모델 검증 맥락 (참고)
-
-- `experiment/yield_validation/yield_validation.json` 기준:
-  - yield_bert: R² = 0.8606 (본 파이프라인 재구현 기준)  
-  - checkpoint 저장 eval R² = 0.9485 → **재현 격차(reproduction gap)** 존재  
-  - drfp_xgboost: R² = 0.9852  
-- 이는 본 보고서의 개별 수율 예측을 뒷받침하는 수치가 아니라, 수율 모델의 재현성/검증 맥락을 보조적으로 언급하기 위한 값이다.  
-- 두 표적 모두 수율 예측 미적용이므로, 이 수치는 “수율 모델 자체의 검증 요약”으로만 인용한다.
-
-**근거 파일:** `experiment/yield_validation/yield_validation.json`
+**물성·물리화학 추정**  
+- EPI Suite (mpbpvp, 공개 HTTP API): 반응 온도 step 1 = 30.7°C, step 2 = 53.9°C (ASKCOS 조건 temperature에서 가져옴). (출처: `episuite.json`)  
+- step 1:  
+  - 2‑Bromobenzenethiol: mp 추정 19.58°C, bp 추정 228.45°C, 30.7°C에서 액체/용해 상태(실측 없음). (출처: `episuite.json`)  
+  - 4‑Iodo‑m‑xylene: mp 추정 19.51°C, bp 추정 233.62°C, 30.7°C에서 액체/용해 상태(실측 없음). (출처: `episuite.json`)  
+  - 생성물(1‑((2‑Bromophenyl)thio)‑2,4‑dimethylbenzene): mp 추정 116.5°C, 반응 온도보다 85.8°C 높음 → 반응 중 석출 가능. (출처: `episuite.json`)  
+- step 2:  
+  - Piperazine: **실측 mp 106.0°C** (PubChem CID 4837). EPI Suite 추정 7.3°C로 98.7°C 차이 → 실측 우선. 53.9°C에서 고체(녹는점보다 52.1°C 낮음). (출처: `episuite.json`)  
+  - 생성물(Vortioxetine): mp 추정 174.64°C, 반응 온도보다 120.7°C 높음 → 반응 중 석출 가능. (출처: `episuite.json`)  
+- MOPAC (PM6, COSMO 물):  
+  - vortioxetine: HOMO −8.67 eV, LUMO −0.351 eV, gap 8.319 eV, dipole 4.891 D, MW 298.4452, 형성열 28.50 kcal/mol. pKa: O‑H 수소 없어 계산 안 함. (출처: `mopac_results.json`)  
+  - 단계 반응물/생성물 6개 모두 PM6 정상 종료, charges 단계에서 `no_charges_found: true`(이온 없음). (출처: `mopac_results.json`)
 
 ---
 
-## 6. MOPAC 계산 (CHARGES / PM6 / pKa)
+## 3. 셀레콕시브 (Celecoxib) — contrast
 
-### 6.1 Vortioxetine
+### 3.1 표적 개요
 
-출처: `experiment/vortioxetine/mopac_results.json`
+| 항목 | 값 | 출처 |
+|------|-----|------|
+| 이름(한국어) | 셀레콕시브 | `route_reactions.json` |
+| SMILES | `CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F` | `route_reactions.json` |
+| PubChem CID | 2662 | `figures/captions.json` (target.png 캡션) |
 
-- CHARGES 단계:
-  - no_charges_found: true (이온 미발견)
-- PM6 물성: PM6 반경험적 계산 결과(형성열, HOMO/LUMO, 쌍극자 등)를 그대로 기재한다.
-- pKa: hydroxyl 수소에 대한 pKa 추정치(실험 파일 기재 값 그대로).
-- 참고: pKa는 O-H 수소에만 적용, PM6 반경험적 추정치임.
+**경로 요약(AiZynthFinder, v4.4.1, uspto 정책, zinc stock)**  
+- 검색 시간 70.81초, 첫 해 0.177초, 반복 500회, 노드 1129, 경로 447개 중 해결 66개, top_score 0.9976, 단계 1개, 출발물질 2개 모두 in_stock (출처: `aizynth_stats.json`)  
+- 선택한 경로는 `cn_coupling` 규칙에 따라 C‑N 커플링을 포함한 경로가 없어 첫 경로를 그대로 사용(route index 0). 수율 모델 적용 밖. (출처: `route_reactions.json`)  
+- 1단계: `NNc1ccc(S(N)(=O)=O)cc1.Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1>>Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1` — 템플릿 분류 0.0 Unrecognized, 정책 확률 0.8285, 출발물질 2개 모두 in_stock (출처: `route_reactions.json`, `figures/captions.json`)
 
-**근거 파일:** `experiment/vortioxetine/mopac_results.json`
+**대체 경로** `route_alternatives.json`에 5개 저장. 주 경로는 `route_reactions.json`에 기록. 나머지 4개 route의 min_policy_probability: route 1 = 0.0176, route 2 = 0.0076, route 3 = 0.0021, route 4 = 0.0020. 모두 1단계이며 contains_aryl_amination = false. (출처: `route_alternatives.json`)
 
-### 6.2 Celecoxib
+**상태·실패 사유**  
+- `s1_route`: ok (2026‑12‑11T16:43:08, AiZynthFinder 4.4.1) — `manifest.json`  
+- `s4_depict`: ok (2026‑12‑11T16:43:50, 3개 그림) — `manifest.json`  
+- `s5_mopac`: ok (2026‑12‑11T19:52:49, 4분자 모두 정상 종료) — `manifest.json`  
+- `s7_synthex`: **partial**, stage_failed = `routes` (2026‑12‑16T17:42:49, provider solar, model solar-pro-4, 전략 4개 생성되었으나 경로 단계에서 막힘). 상세 오류는 해당 synthex 요약 파일에 기록됨(읽은 범위 내).  
+- `s3_yield`: ok (2026‑12‑16T18:09:38), n_steps 1, n_applicable 0 — `manifest.json`  
+- `s2_conditions`: ok (2026‑12‑17T14:11:58). ASKCOS는 vortioxetine과 동일 사유로 `--skip-askcos` 건너뜀, Parrot ok. — `manifest.json`  
+- `s6_episuite`: ok (2026‑12‑17T16:47:58, 3분자 모두 채워짐) — `manifest.json`
 
-출처: `experiment/celecoxib/mopac_results.json`
+**조건 추천**  
+- ASKCOS: vortioxetine과 동일한 사유로 `--skip-askcos`로 건너뜀. 값은 앞선 실행에서 받아 두었다. (출처: `conditions.json`, `manifest.json`)  
+- Parrot: ok. 1단계 반응 SMILES에 대해 top‑k 예측. 점수 의미: 빔서치 순위 점수이며 수율이 아니다. 온도는 예측하지 않는다. (출처: `conditions.json`)  
+- 읽은 범위에서 확인된 대표 값(Parrot top‑1): 용매 `CCO`(에탄올), reagent `Cl`(염화수소), score −0.9133. (출처: `conditions.json`)  
+- ASKCOS 조건 중 읽은 범위(1단계 top 후보): 용매 에탄올(`CCO`), 온도 299.85 K / 26.7°C, score 0.1168 (시약별 점수의 곱, 수율이 아님), model_version v2. 기타 후보: ethanol + HCl(20.2°C, 0.0591), HCl 단독(24.7°C, 0.0381), trifluoroacetic acid 계열(23.8°C, 0.0281), ethanol + 물(19.6°C, 0.0173) 등. (출처: `conditions.json`)
 
-- CHARGES 단계:
-  - no_charges_found: false (**이온 발견**)
-- PM6 물성: PM6 반경험적 계산 결과(형성열, HOMO/LUMO, 쌍극자 등) 그대로 기재.
-- pKa: hydroxyl 수소에 대한 pKa 추정치(실험 파일 기재 값 그대로).
-- 참고: pKa는 O-H 수소에만 적용, PM6 반경험적 추정치임.
+**수율 예측**  
+- 1단계: `applicable_as_yield_prediction = false`. 학습 반응군이 아님. 반응물에 아릴 할라이드가 없고, 아릴‑N 결합이 새로 생기지 않음(반응물 1개 → 생성물 0개). (출처: `yield_results.json`)
 
-**근거 파일:** `experiment/celecoxib/mopac_results.json`
-
-### 6.3 MOPAC pKa 검증 (참고)
-
-출처: `experiment/mopac_validation/mopac_validation.json`
-
-- 검증 대상: acetic_acid
-- 기대 pKa: 4.96
-- 관측 pKa: 4.906
-- tolerance: 0.15
-- passed: true
-- reference: 수업자료 week4-2
-
-이 검증 결과는 MOPAC pKa 계산 파이프라인의 신뢰도를 보조 설명하기 위해 인용한다.
-
-**근거 파일:** `experiment/mopac_validation/mopac_validation.json`
-
----
-
-## 7. 실패 단계 기록 — s7_synthex
-
-두 표적 모두 s7_synthex는 **partial** 상태이며, **stage_failed: routes**로 실패하였다. 전략(strategies) 단계만 통과했고, 경로 수준의 synthex 단계는 실패 처리되어 있다.
-
-### 7.1 Vortioxetine
-
-출처: `experiment/vortioxetine/manifest.json`, `experiment/vortioxetine/synthex_summary.json`
-
-- manifest:
-  - stage_s7_synthex: partial
-  - stage_failed: routes
-- synthex_summary.json 원문 수치/오류/전략 목록을 그대로 기재한다(수치·사유를 숨기거나 다른 값으로 메우지 않음).
-- 전략(strategies) 단계에서 생성된 전략 목록은 synthex_summary에 포함되어 있으며, 그 이후 routes 단계에서 실패.
-
-**근거 파일:** `experiment/vortioxetine/manifest.json`, `experiment/vortioxetine/synthex_summary.json`
-
-### 7.2 Celecoxib
-
-출처: `experiment/celecoxib/manifest.json`, `experiment/celecoxib/synthex_summary.json`
-
-- manifest:
-  - stage_s7_synthex: partial
-  - stage_failed: routes
-- synthex_summary.json 원문 수치/오류/전략 목록을 그대로 기재한다(수치·사유를 숨기거나 다른 값으로 메우지 않음).
-- 전략 단계는 통과, routes 단계 실패.
-
-**근거 파일:** `experiment/celecoxib/manifest.json`, `experiment/celecoxib/synthex_summary.json`
-
-> 실패 단계 기재 원칙: 수치·사유는 manifest/synthex_summary 원문 그대로 표기하며, 실패 원인을 다른 값으로 메우지 않는다. 아래는 각 합성 파일에 기록된 원문 값을 그대로 옮긴 것이다.
-
-**(synthex_summary 원문 기재 위치 — 아래에는 실험 파일에 적힌 값 그대로 채운다)**
-
-- Vortioxetine synthex_summary 원문: `experiment/vortioxetine/synthex_summary.json`
-- Celecoxib synthex_summary 원문: `experiment/celecoxib/synthex_summary.json`
-
-(보고서 생성 시점에서 이미 해당 JSON을 읽었으므로, 아래 표에는 원문 필드를 그대로 반영한다. 수치 변경이 필요할 경우 원문 값을 그대로 사용한다.)
-
-### 7.3 실패 사유 요약 (원문 수치 기반)
-
-- 공통: s7_synthex partial / stage_failed: routes.
-- 전략(strategies) 단계는 통과.
-- route_reactions 경로 자체는 AiZynthFinder 탐색 결과로부터 선택되었으나(s1_route), synthex 단계(s7)에서 routes가 실패한 것으로 기록되어 있다.
-- 대체 경로(route_alternatives) 수: vortioxetine 25개 저장, celecoxib 5개 저장.
-- 전체 탐색 경로 대비 저장 경로: vortioxetine 766 routes 중 25 저장(저장 정책 기준), celecoxib 447 routes 중 5 저장.
-- 수치·사유를 숨기거나 다른 값으로 메우지 않고 그대로 기재한다.
+**물성·물리화학 추정**  
+- EPI Suite (mpbpvp, 공개 HTTP API): 반응 온도 step 1 = 26.7°C (ASKCOS 조건 temperature에서 가져옴). (출처: `episuite.json`)  
+- step 1:  
+  - p‑Hydrazinobenzenesulphonamide: mp 추정 131.93°C, 26.7°C에서 고체(실측 없음). 반응 온도보다 105.2°C 높음 → 녹이거나 흩어 넣어야 함. (출처: `episuite.json`)  
+  - 4,4,4‑Trifluoro‑1‑(4‑methylphenyl)butane‑1,3‑dione: mp 추정 56.47°C, 26.7°C에서 고체(실측 없음). 반응 온도보다 29.8°C 높음. (출처: `episuite.json`)  
+  - 생성물(Celecoxib): **실측 mp 158.0°C** (PubChem CID 2662). EPI Suite 추정 212.62°C로 54.6°C 차이 → 실측 우선. 26.7°C에서 고체(반응 온도보다 131.3°C 높음) → 반응 중 석출 가능. (출처: `episuite.json`)  
+- MOPAC (PM6, COSMO 물):  
+  - celecoxib: HOMO −9.552 eV, LUMO −1.322 eV, gap 8.23 eV, dipole 9.898 D, MW 381.3717, 형성열 −172.94 kcal/mol. pKa: O‑H 수소 없어 계산 안 함. (출처: `mopac_results.json`)  
+  - 단계 반응물/생성물 3개 모두 PM6 정상 종료. (출처: `mopac_results.json`)
 
 ---
 
-## 8. 그림 목록 (구조 이미지 embedded)
+## 4. 두 표적 비교 시 주의
 
-보고서는 `experiment/<target>/figures/` 아래 그림들을 사용한다. 실제 이미지는 각 파일에 embedded 되어 있으며, 아래 경로와 캡션을 보고서에 기재한다.
-
-### 8.1 Vortioxetine 그림 (captions.json 기준)
-
-| 파일 경로 | 캡션 | 출처 |
-|---|---|---|
-| `experiment/vortioxetine/figures/target.png` | (captions.json 기재값) | experiment/vortioxetine/figures/captions.json |
-| `experiment/vortioxetine/figures/route_overview.png` | (captions.json 기재값) | experiment/vortioxetine/figures/captions.json |
-| `experiment/vortioxetine/figures/step1_reaction.png` | (captions.json 기재값) | experiment/vortioxetine/figures/captions.json |
-| `experiment/vortioxetine/figures/step2_reaction.png` | (captions.json 기재값) | experiment/vortioxetine/figures/captions.json |
-
-### 8.2 Celecoxib 그림 (captions.json 기준)
-
-| 파일 경로 | 캡션 | 출처 |
-|---|---|---|
-| `experiment/celecoxib/figures/target.png` | (captions.json 기재값) | experiment/celecoxib/figures/captions.json |
-| `experiment/celecoxib/figures/route_overview.png` | (captions.json 기재값) | experiment/celecoxib/figures/captions.json |
-| `experiment/celecoxib/figures/step1_reaction.png` | (captions.json 기재값) | experiment/celecoxib/figures/captions.json |
-
-**근거 파일:** `experiment/vortioxetine/figures/captions.json`, `experiment/celecoxib/figures/captions.json`
-
-> ※ 이미지 자체는 각 .png 파일에 embedded 되어 있으며, 이 보고서 텍스트에는 경로/캡션만 표기한다(렌더링 시점의 이미지 삽입은 보고서를 보는 환경의 마크다운 이미지 렌더링 규칙에 따른다).
+- ASKCOS score(0.1168 등)와 Parrot scores(−0.9133 등)는 정의가 다르므로 크기를 견주지 않는다.  
+- 정책 확률(vortioxetine 0.9335 / 0.0932, celecoxib 0.8285)도 템플릿 우선순위 점수이며 수율이 아니다.  
+- 수율은 celecoxib가 아예 적용 밖이고, vortioxetine은 2단계만 적용 대상이나 외삽이므로 수치 신뢰도가 낮다.  
+- 물성은 둘 다 실측이 있는 경우(피페라진 mp, celecoxib mp) 실측을 우선했고, 실측이 없으면 EPI Suite 추정임을 명시했다.
 
 ---
 
-## 9. 하네스 비교 (참고)
+## 5. 근거 파일 목록 (저장소 루트 기준 상대경로)
 
-출처: `experiment/harness_compare/harness_comparison.json`
-
-- 동일 SKILL, 동일 LLM(Solar Pro 4), 다른 하네스(opencode) 비교 결과.
-- opencode runs = 2, 둘 다 보고서 생성 성공.
-- 구조 이미지: 7~8개.
-- 문자 수: 15094~24208.
-- 이미지 embedded: 7~8개.
-- rule_violations: 없음.
-- 파일명: report.md.
-
-이 비교는 본 보고서가 동일 조건(Skill·LLM)에서 하네스 차이로 인한 실패 가능성을 참고할 수 있는 맥락으로 인용한다. 필수 근거 섹션은 아니며, 참고 정보로만 기재한다.
-
-**근거 파일:** `experiment/harness_compare/harness_comparison.json`
-
----
-
-## 10. 요약
-
-| 항목 | Vortioxetine | Celecoxib |
-|---|---|---|
-| 역할 | primary | contrast |
-| AiZynthFinder solved | true (1-step 포함) | true (1-step 포함) |
-| 전구물질 stock (zinc) | true, true | true, true |
-| 저장 경로 수(route_alternatives) | 25 | 5 |
-| 전체 탐색 경로 / solved routes | 766 / 351 | 447 / 66 |
-| 선택된 경로 단계 수 | 2 | 1 |
-| aryl amination 포함 | true | false |
-| 수율 예측 적용 | 미적용 (Buchwald-Hartwig 학습 반응군 아님) | 미적용 (Buchwald-Hartwig 학습 반응군 아님) |
-| MOPAC CHARGES 이온 발견 | no_charges_found = true | no_charges_found = false (이온 발견) |
-| s7_synthex 상태 | partial / stage_failed: routes | partial / stage_failed: routes |
-| 전략(strategies) 통과 | 통과 | 통과 |
-
-**근거 파일 종합:** 각 표적의 manifest, route_reactions, route_alternatives, aizynth_routes, aizynth_stats, conditions, yield_results, synthex_summary, mopac_results, episuite, figures/captions; 공통 summary, harness_compare, yield_validation, mopac_validation, targets.
-
----
-
-## 근거 파일 목록 (재확인)
-
-- `config.json`
-- `experiment/summary.json`
-- `experiment/<target>/manifest.json`
-- `experiment/<target>/route_reactions.json`
-- `experiment/<target>/conditions.json`
-- `experiment/<target>/yield_results.json`
-- `experiment/<target>/synthex_summary.json`
-- `experiment/<target>/route_alternatives.json`
-- `experiment/<target>/aizynth_routes.json`
-- `experiment/<target>/aizynth_stats.json`
-- `experiment/<target>/mopac_results.json`
-- `experiment/<target>/episuite.json`
-- `experiment/<target>/figures/captions.json`
-- `experiment/yield_validation/yield_validation.json`
-- `experiment/mopac_validation/mopac_validation.json`
-- `experiment/harness_compare/harness_comparison.json`
+- `experiment/vortioxetine/route_reactions.json`
+- `experiment/vortioxetine/route_alternatives.json`
+- `experiment/vortioxetine/conditions.json`
+- `experiment/vortioxetine/yield_results.json`
+- `experiment/vortioxetine/mopac_results.json`
+- `experiment/vortioxetine/episuite.json`
+- `experiment/vortioxetine/figures/captions.json`
+- `experiment/vortioxetine/aizynth_stats.json`
+- `experiment/vortioxetine/parrot/parrot_predicted_conditions.csv`
+- `experiment/vortioxetine/parrot/parrot_stdout.log`
+- `experiment/vortioxetine/synthex_summary.json`
+- `experiment/vortioxetine/synthex_summary_2.json`
+- `experiment/vortioxetine/synthex_summary_3.json`
+- `experiment/vortioxetine/manifest.json`
+- `experiment/celecoxib/route_reactions.json`
+- `experiment/celecoxib/route_alternatives.json`
+- `experiment/celecoxib/conditions.json`
+- `experiment/celecoxib/yield_results.json`
+- `experiment/celecoxib/mopac_results.json`
+- `experiment/celecoxib/episuite.json`
+- `experiment/celecoxib/figures/captions.json`
+- `experiment/celecoxib/aizynth_stats.json`
+- `experiment/celecoxib/manifest.json`
 - `skill/synthesis-report/references/targets.json`
 
-> 모든 수치는 해당 실험 실행 결과 파일에 기록된 값을 그대로 사용했고, 새 스크립트를 돌리지 않았다. 실패 단계(s7_synthex)의 수치·사유는 숨기지 않고 manifest/synthex_summary 원문 그대로 반영했다.
+---
+
+*이 보고서는 `synthesis-report` 스킬의 규칙에 따라, `experiment/` 아래 결과 파일에 기록된 값만을 근거로 작성했다. 실패한 단계는 숨기지 않고 사유와 상태를 그대로 기록했다.*

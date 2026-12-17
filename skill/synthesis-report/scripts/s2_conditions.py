@@ -98,8 +98,41 @@ COMMON_SOLVENTS = {
     "Cc1ccccc1": "톨루엔", "CN(C)C=O": "DMF", "C1COCCO1": "1,4-다이옥세인",
     "CCO": "에탄올", "CO": "메탄올", "O": "물", "CC#N": "아세토나이트릴",
     "C1CCOC1": "THF", "CS(C)=O": "DMSO", "CCOCC": "다이에틸에터",
-    "ClCCl": "다이클로로메테인", "CC(C)=O": "아세톤",
+    "ClCCl": "다이클로로메테인", "CC(C)=O": "아세톤", "c1ccccc1": "벤젠",
+    "CC(=O)OCC": "에틸 아세테이트", "CN(C)C(C)=O": "DMA",
 }
+
+# SMILES 를 사람이 읽는 이름으로 옮기는 표.
+# 모델에게 번역을 맡기면 틀린다. 실제로 톨루엔(Cc1ccccc1)을 벤젠으로,
+# DMF(CN(C)C=O)를 아세토나이트릴로, 에탄올(CCO)을 에틸아세테이트로 적은 일이 있었다.
+# 표에 없는 구조는 이름을 지어내지 않고 빈칸으로 둔다. 보고서는 그때 SMILES 를 그대로 쓴다.
+AGENT_NAMES = {
+    **COMMON_SOLVENTS,
+    "[Cu]": "구리", "[Pd]": "팔라듐", "[Ni]": "니켈",
+    "CC(=O)[O-].CC(=O)[O-].[Pd+2]": "팔라듐(II) 아세테이트",
+    "CC(=O)[O-].[Pd+2]": "팔라듐(II) 아세테이트",
+    "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]": "Pd(dba) 착물",
+    "[K+].[OH-]": "수산화칼륨", "[Na+].[OH-]": "수산화소듐",
+    "O=C([O-])[O-].[K+]": "탄산칼륨", "O=C([O-])[O-].[Cs+]": "탄산세슘",
+    "O=C([O-])[O-].[Na+]": "탄산소듐",
+    "CC(C)(C)O[Na]": "소듐 tert-뷰톡사이드",
+    "CC(C)(C)[O-].[Na+]": "소듐 tert-뷰톡사이드",
+    "CC(C)(C)[O-].[K+]": "포타슘 tert-뷰톡사이드",
+    "CN1CCCN2CCCN=C12": "MTBD (구아니딘 염기)",
+    "Cl": "염화수소", "O=S(=O)(O)O": "황산", "O=P(O)(O)O": "인산",
+    "N": "암모니아",
+}
+
+
+def agent_name(smiles: str) -> str:
+    """SMILES 에 붙는 이름. 표에 없으면 빈 문자열을 돌려준다. 지어내지 않는다."""
+    s = (smiles or "").strip()
+    if s in AGENT_NAMES:
+        return AGENT_NAMES[s]
+    # 인(P)이 든 큰 구조는 리간드로만 밝힌다. 어느 리간드인지는 단정하지 않는다.
+    if "P(" in s and len(s) > 40:
+        return "포스핀 계열 리간드 (구체적 이름은 단정하지 않는다)"
+    return ""
 
 
 def classify_agent(smiles: str) -> str:
@@ -161,13 +194,17 @@ def normalize_askcos(raw, endpoint: str) -> list[dict]:
             ligand, base = _split_v1_reagent(reagent or "")
             agents = []
             if catalyst:
-                agents.append({"name": catalyst, "role": "catalyst", "amount": None})
+                agents.append({"name": catalyst, "name_ko": agent_name(catalyst),
+                               "role": "catalyst", "amount": None})
             if ligand:
-                agents.append({"name": ligand, "role": "ligand", "amount": None})
+                agents.append({"name": ligand, "name_ko": agent_name(ligand),
+                               "role": "ligand", "amount": None})
             if base:
-                agents.append({"name": base, "role": "base/reagent", "amount": None})
+                agents.append({"name": base, "name_ko": agent_name(base),
+                               "role": "base/reagent", "amount": None})
             if solvent:
-                agents.append({"name": solvent, "role": "solvent", "amount": None})
+                agents.append({"name": solvent, "name_ko": agent_name(solvent),
+                               "role": "solvent", "amount": None})
             out.append(
                 {
                     "agents": agents,
@@ -197,6 +234,7 @@ def normalize_askcos(raw, endpoint: str) -> list[dict]:
             agents.append(
                 {
                     "name": name,
+                    "name_ko": agent_name(name),
                     "role": role or classify_agent(name),
                     "role_source": "모델 응답" if role else "SMILES 구조로 판정",
                     "amount": a.get("amt"),
@@ -332,9 +370,51 @@ def main() -> int:
     ap.add_argument("target_key")
     ap.add_argument("--skip-parrot", action="store_true")
     ap.add_argument("--skip-askcos", action="store_true")
+    ap.add_argument("--rename-only", action="store_true",
+                    help="모델에 다시 묻지 않고, 이미 받아 둔 조건에 사람이 읽는 이름만 채운다")
     args = ap.parse_args()
 
     out = target_dir(args.target_key)
+
+    if args.rename_only:
+        cond_file = out / "conditions.json"
+        if not cond_file.exists():
+            print(f"중단: 조건 파일이 없다: {rel(cond_file)}", file=sys.stderr)
+            return 1
+        data = read_json(cond_file)
+        filled = 0
+        for s in data.get("steps", []):
+            for cond in s.get("askcos", {}).get("conditions", []):
+                for ag in cond.get("agents", []):
+                    name = agent_name(ag.get("name", ""))
+                    if name and not ag.get("name_ko"):
+                        ag["name_ko"] = name
+                        filled += 1
+            for row in s.get("parrot", {}).get("rows", []):
+                for col in ("catalyst1", "solvent1", "solvent2", "reagent1", "reagent2"):
+                    if row.get(col) and not row.get(col + "_ko"):
+                        name = agent_name(row[col])
+                        if name:
+                            row[col + "_ko"] = name
+                            filled += 1
+        # 값이 있는데 지난 실패 메시지만 남아 있으면 지운다.
+        # 그대로 두면 보고서가 '조건 예측이 실패했다' 고 잘못 적는다.
+        for key, block in (("askcos_context_recommender", "askcos"), ("parrot", "parrot")):
+            have = any(s.get(block, {}).get("conditions" if block == "askcos" else "rows")
+                       for s in data.get("steps", []))
+            model = data.get("models", {}).get(key)
+            if have and model:
+                model["status"] = "ok"
+                if model.get("error"):
+                    model["last_attempt_note"] = model.pop("error")
+                    model["data_note"] = (
+                        "값은 앞선 실행에서 받아 두었다. last_attempt_note 는 마지막 재실행에서 "
+                        "서비스에 닿지 못한 기록이지, 이 값이 없다는 뜻이 아니다."
+                    )
+        write_json(cond_file, data)
+        print(f"[{args.target_key}] 이름 {filled}개를 채웠다. 모델에 다시 묻지 않았다.")
+        return 0
+
     route_file = out / "route_reactions.json"
     if not route_file.exists():
         msg = f"경로 파일이 없다: {rel(route_file)}. s1_route.py 를 먼저 돌린다."
@@ -411,18 +491,32 @@ def main() -> int:
         prev = prev_steps.get(n, {})
 
         # 건너뛴 모델은 지난 결과를 그대로 쓴다. 돌린 모델만 새 값으로 바꾼다.
-        if args.skip_askcos and prev.get("askcos", {}).get("conditions"):
-            askcos_block = prev["askcos"]
+        conds = askcos_by_step.get(n, [])
+        if not conds and prev.get("askcos", {}).get("conditions"):
+            # 건너뛰었든 이번에 실패했든, 지난번에 받아 둔 답이 있으면 그것을 지키다.
+            # 서비스가 꺼져 있다는 이유로 멀쩡한 결과를 지우지 않는다.
+            askcos_block = dict(prev["askcos"])
+            askcos_block["note"] = (
+                "이번 실행에서는 새로 받지 못해 지난 결과를 그대로 썼다. 사유: "
+                + (askcos_error or "알 수 없음")
+            )
         else:
-            conds = askcos_by_step.get(n, [])
             askcos_block = {"conditions": conds, "error": askcos_error if not conds else None}
 
-        if args.skip_parrot and prev.get("parrot", {}).get("rows"):
-            parrot_block = prev["parrot"]
+        if prev.get("parrot", {}).get("rows") and not parrot_rows:
+            parrot_block = dict(prev["parrot"])
+            parrot_block["note"] = (
+                "이번 실행에서는 새로 받지 못해 지난 결과를 그대로 썼다. 사유: "
+                + (parrot_error or "알 수 없음")
+            )
         else:
             # Parrot 은 입력 SMILES 를 자기 방식으로 정규화해서 돌려주므로 글자가 그대로 맞지 않는다
             # (반응물 순서가 바뀐다). 대신 넣은 순서가 그대로 유지되므로 블록 차례로 짝지운다.
             rows = parrot_blocks[n - 1] if n - 1 < len(parrot_blocks) else []
+            for row in rows:
+                for col in ("catalyst1", "solvent1", "solvent2", "reagent1", "reagent2"):
+                    if row.get(col):
+                        row[col + "_ko"] = agent_name(row[col])
             parrot_block = {"rows": rows, "error": parrot_error if not rows else None}
 
         steps_out.append(

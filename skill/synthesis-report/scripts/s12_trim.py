@@ -40,7 +40,7 @@ from s8_harness import resolve_harness_exe, windows_cmd_wrapper  # noqa: E402
 
 # SKILL.md 의 절별 예산과 같은 값이다. 한쪽을 고치면 다른 쪽도 고친다.
 SECTION_BUDGETS = {
-    "1": 2000, "2": 4500, "3": 3200, "4": 3200, "5": 4200, "6": 5400, "7": 1500,
+    "1": 2000, "2": 4500, "3": 3200, "4": 3200, "5": 4200, "6": 5400, "7": 1500, "8": 3000,
 }
 
 TRIM_ONE_SECTION = (

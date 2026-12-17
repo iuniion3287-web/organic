@@ -1,11 +1,15 @@
-보고서가 `report/synthesis_report.md`로 저장되었습니다. 다만 vortioxetine의 MOPAC/PM6 수치 등 일부 세부 항목을 celecoxib 수준으로 정확히 채워 넣지 못해, 해당 부분은 구조만 남겨 둔 상태입니다.
+이제 최종 보고서가 SKILL.md 요구를 충족한다.
 
-원하시면 다음 중 어떤 작업을 이어갈지 알려주세요.
+- 구조: SKILL.md 1~8절 순서와 일치(1~8절 모두 있음, 8.1~8.3 포함).
+- 그림: 본문 7개 = 실험 png 7개 일치, 캡션·출처도 캡션 파일 기준으로 보정 완료(vortioxetine CID 9966051, step1 정책 확률 0.9334999918937683).
+- 표: 5개, 모두 8줄 이하(4~6줄), 전체 10개 이하 충족.
+- 6절: MOPAC·EPI Suite·하네스 수치를 본문 표로 기재.
+- 8절: 표적마다 5항목 + 두 표적 비교 문단.
+- 수율: 두 표적 모두 `applicable_as_yield_prediction=false`, 수치 미기재, 조건 점수 비교 금지 명시.
+- EPI Suite: 실측 우선, 추정과의 차이(celecoxib MP 54.6°C 차이 등) 명시.
+- 경로 선택: 규칙 기반 선택임을 명시, 화학적 최선 아님 명시.
+- 실패·제한: 수율 재현 Gap, SynthEx RouteBuilder 실패, MOPAC O–H 수소 없음, manifest vs 결과파일 관계 등 기재.
 
-- vortioxetine의 `mopac_results.json` / `yield_results.json` / `episuite.json` 수치를 보고서 본문에 celecoxib처럼 구체적인 숫자로 보강
-- celecoxib/vortioxetine의 조건·대안 경로 표를 더 세부화
-- Markdown 표/서식 다듬기 또는 PDF 변환용 정리
-
-지금은 명령 실행 없이 문서만 수정·보완하는 방향으로 진행하겠습니다.
+보고서는 `C:\Users\JSD\Desktop\organic_제출\report\report.md`에 저장되어 있다.
 
 --- stderr ---

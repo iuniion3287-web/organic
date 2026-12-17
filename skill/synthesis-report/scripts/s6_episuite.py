@@ -273,6 +273,139 @@ def pubchem_lookup(key: str) -> dict:
     return result
 
 
+# 상온에서 이 값을 넘으면 휘발성이 높다고 본다. 물의 25도 증기압이 약 24 mmHg 다.
+VOLATILE_MMHG = 10.0
+# 반응 온도가 끓는점에 이만큼까지 다가서면 끓어 날아갈 걱정을 해야 한다.
+NEAR_BOILING_MARGIN_C = 30.0
+
+
+def _num(value) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def analyze_state(row: dict, temp_c: float | None) -> dict:
+    """한 물질이 그 단계의 반응 온도에서 어떤 상태인지, 무엇이 걸림돌인지 적는다.
+
+    고체인지 액체인지만 보지 않는다. 교수님 과제가 묻는 것은 '고체화 되거나 기화되어
+    반응이 어려워지는 경우' 이므로, 녹는점뿐 아니라 끓는점과 증기압까지 본다.
+
+      - 녹는점보다 반응 온도가 낮으면 고체다. 반응물이면 녹이거나 흩어 넣어야 한다.
+      - 끓는점보다 높으면 기체다. 닫힌 그릇이 아니면 날아간다.
+      - 끓는점에 가까우면 끓어 넘칠 수 있다. 환류 장치가 필요한지 따진다.
+      - 증기압이 높으면 끓는점 아래에서도 조금씩 날아간다.
+
+    판정에 쓴 값이 실측인지 추정인지도 함께 적는다. 추정이 빗나가면 판정이 뒤집힌다.
+    """
+    mp = _num(row.get("mp_C"))
+    bp = _num(row.get("bp_C"))
+    vp = _num(row.get("vapor_pressure_mmHg"))
+    role = (row.get("role") or "").lower()
+    is_product = "product" in role
+
+    out: dict = {
+        "state_at_reaction_temperature": None,
+        "state": None,
+        "state_basis": None,
+        "margin_to_melting_C": None,
+        "margin_to_boiling_C": None,
+        "issues": [],
+    }
+    if temp_c is None or (mp is None and bp is None):
+        out["state_at_reaction_temperature"] = "반응 온도나 물성값이 없어 판정하지 않았다"
+        return out
+
+    if mp is not None and temp_c < mp:
+        state = "고체"
+        detail = f"{temp_c}°C 에서 고체 (녹는점 {mp}°C)"
+    elif bp is not None and temp_c > bp:
+        state = "기체"
+        detail = f"{temp_c}°C 에서 기체 (끓는점 {bp}°C)"
+    else:
+        state = "액체"
+        detail = f"{temp_c}°C 에서 액체 또는 용해 상태"
+
+    out["state"] = state
+    out["state_at_reaction_temperature"] = detail
+    out["margin_to_melting_C"] = round(temp_c - mp, 1) if mp is not None else None
+    out["margin_to_boiling_C"] = round(bp - temp_c, 1) if bp is not None else None
+
+    estimated = "추정" in (row.get("mp_source") or "")
+    out["state_basis"] = (
+        ("추정 녹는점으로 판정했다. 실측이 다르면 결론이 뒤집힌다" if estimated
+         else "실측 녹는점으로 판정했다")
+        if mp is not None else "녹는점을 몰라 끓는점만으로 판정했다"
+    )
+
+    issues = []
+    if state == "고체":
+        gap = round(mp - temp_c, 1)
+        if is_product:
+            issues.append(
+                f"생성물이 반응 온도보다 {gap}°C 높은 녹는점을 가진다. 반응 중에 석출될 수 있다. "
+                "석출은 거르기 쉽다는 뜻이기도 하고, 반응이 덜 끝난 채 멈춘다는 뜻이기도 하다."
+            )
+        else:
+            issues.append(
+                f"반응물이 고체다. 녹는점이 반응 온도보다 {gap}°C 높다. "
+                "용매에 녹이거나 잘게 흩어 넣어야 하고, 녹지 않으면 온도를 올려야 한다."
+            )
+    elif state == "기체":
+        issues.append(
+            "반응 온도가 끓는점보다 높다. 열린 그릇에서는 날아간다. "
+            "닫힌 그릇을 쓰거나 온도를 낮춰야 한다."
+        )
+    else:
+        if bp is not None and bp - temp_c < NEAR_BOILING_MARGIN_C:
+            issues.append(
+                f"끓는점까지 {round(bp - temp_c, 1)}°C 밖에 남지 않았다. 환류 장치가 필요하다."
+            )
+    if vp is not None and vp > VOLATILE_MMHG and state != "고체":
+        issues.append(
+            f"25°C 증기압이 {vp} mmHg 로 높다. 끓는점 아래에서도 조금씩 날아간다."
+        )
+    out["issues"] = issues
+    return out
+
+
+def summarize_steps(rows: list[dict], temps: dict) -> list[dict]:
+    """단계마다 '이 반응을 실제로 걸 때 무엇이 문제인가' 를 한 줄로 모은다."""
+    by_step: dict[str, list[dict]] = {}
+    for r in rows:
+        by_step.setdefault(str(r.get("step")), []).append(r)
+
+    notes = []
+    for step, molecules in sorted(by_step.items()):
+        temp = temps.get(step)
+        solids = [m for m in molecules if m.get("state") == "고체" and "product" not in (m.get("role") or "")]
+        gases = [m for m in molecules if m.get("state") == "기체"]
+        solid_products = [m for m in molecules if m.get("state") == "고체" and "product" in (m.get("role") or "")]
+
+        parts = []
+        if solids:
+            names = ", ".join(m.get("name_en") or m.get("smiles", "") for m in solids)
+            parts.append(f"반응 온도에서 고체인 반응물이 있다: {names}. 녹이거나 흩어 넣어야 한다")
+        if gases:
+            names = ", ".join(m.get("name_en") or m.get("smiles", "") for m in gases)
+            parts.append(f"반응 온도에서 기체가 되는 물질이 있다: {names}. 닫힌 그릇이 필요하다")
+        if solid_products:
+            parts.append("생성물이 반응 온도에서 고체다. 반응 중 석출을 염두에 둔다")
+        if not parts:
+            parts.append("상태 때문에 걸리는 지점은 보이지 않는다")
+
+        notes.append({
+            "step": step,
+            "reaction_temperature_C": temp,
+            "n_solid_reactants": len(solids),
+            "n_gaseous": len(gases),
+            "product_is_solid": bool(solid_products),
+            "reading": " / ".join(parts),
+        })
+    return notes
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("target_key")
@@ -430,16 +563,9 @@ def main() -> int:
                 temps[str(s["forward_step"])] = c[0]["temperature_C"]
 
     for r in rows:
-        t = temps.get(str(r["step"]))
-        if t is None or (r["mp_C"] is None and r["bp_C"] is None):
-            r["state_at_reaction_temperature"] = None
-            continue
-        if r["mp_C"] is not None and t < r["mp_C"]:
-            r["state_at_reaction_temperature"] = f"{t}°C 에서 고체 (녹는점 {r['mp_C']}°C)"
-        elif r["bp_C"] is not None and t > r["bp_C"]:
-            r["state_at_reaction_temperature"] = f"{t}°C 에서 기체 (끓는점 {r['bp_C']}°C)"
-        else:
-            r["state_at_reaction_temperature"] = f"{t}°C 에서 액체 또는 용해 상태"
+        r.update(analyze_state(r, temps.get(str(r["step"]))))
+
+    step_notes = summarize_steps(rows, temps)
 
     payload = {
         "target": args.target_key,
@@ -461,6 +587,15 @@ def main() -> int:
         ],
         "reaction_temperature_C_by_step": temps or None,
         "temperature_note": None if temps else "조건 예측 결과가 없어 상태 판정을 하지 못했다.",
+        "per_step_reading": step_notes,
+        "analysis_rules": {
+            "volatile_above_mmHg": VOLATILE_MMHG,
+            "near_boiling_margin_C": NEAR_BOILING_MARGIN_C,
+            "note": (
+                "녹는점만 보지 않는다. 끓는점에 가까우면 끓어 날아가고, 증기압이 높으면 "
+                "끓는점 아래에서도 날아간다. 생성물이 고체면 반응 중 석출을 생각해야 한다."
+            ),
+        },
         "n_molecules": len(rows),
         "n_filled": len(filled),
         "lookup_sheet": rel(sheet),
