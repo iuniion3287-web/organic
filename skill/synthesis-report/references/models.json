@@ -1,0 +1,63 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "_주석": [
+    "pi 와 feynman 이 Solar 를 부를 때 쓰는 설정이다. ~/.pi/agent/models.json 과",
+    "~/.feynman/agent/models.json 에 복사한다. opencode 는 providers 로 upstage 를 쓴다.",
+    "",
+    "값의 근거 (console.upstage.ai/docs 와 실제 호출로 확인, 2026-12-18)",
+    "  contextWindow 524288  : 문서 표기 512K",
+    "  maxTokens     131072  : 문서 표기 128K. 서버가 131072 를 넘기면 거절한다",
+    "  reasoning_effort      : null/none/minimal/low/medium/high/xhigh/max 중 하나.",
+    "                          적지 않으면 꺼진 채로 돈다",
+    "",
+    "maxTokens 를 작게 잡으면 안 된다. 추론 토큰이 출력 예산에서 먼저 빠지기 때문이다.",
+    "8192 로 두었을 때 medium 추론이 3263 토큰을 먹어, 본문에 5000 토큰도 남지 않았다.",
+    "이 저장소의 보고서는 3만 자가 넘어 2만 토큰쯤 되므로 그 예산으로는 못 쓴다.",
+    "보고서가 비거나 제목만 쓰고 끝나던 일의 원인이 이것이었다."
+  ],
+  "providers": {
+    "upstage": {
+      "name": "Upstage Solar",
+      "baseUrl": "https://api.upstage.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$UPSTAGE_API_KEY",
+      "compat": {
+        "supportsStore": false,
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": true
+      },
+      "models": [
+        {
+          "type": "chat",
+          "id": "solar-pro4",
+          "name": "Solar Pro 4",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 524288,
+          "maxTokens": 131072,
+          "samplingParams": {
+            "reasoning_effort": "high",
+            "temperature": 0.2,
+            "top_p": 1,
+            "frequency_penalty": 0
+          }
+        },
+        {
+          "type": "chat",
+          "id": "solar-mini-4-5",
+          "name": "Solar Mini 4.5",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 524288,
+          "maxTokens": 131072,
+          "samplingParams": {
+            "reasoning_effort": "high",
+            "temperature": 0.2,
+            "top_p": 1,
+            "frequency_penalty": 0
+          }
+        }
+      ]
+    }
+  }
+}
