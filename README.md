@@ -76,6 +76,18 @@ opencode run -m upstage/solar-pro4 "synthesis-report 스킬을 읽고 그 지침
 
 pi 와 feynman 은 `/skill:synthesis-report` 로 직접 부를 수 있다.
 
+**'보고서 써줘' 라고만 하지 않는다.** 그 말만으로는 범용 스킬이 먼저 잡힌다. 실제로
+`docx-report-writer` 가 잡혀, 표지가 붙고 그림이 둘뿐인 15쪽 문서가 그 스킬 폴더 안에
+만들어진 일이 있었다. 이 저장소의 `experiment/` 를 읽지 않았으니 구조 그림도 수율도
+들어갈 수 없다.
+
+제대로 됐는지는 **그림 수로 금방 안다.** 나온 PDF 에 구조 그림이 일곱 장 있어야 한다.
+표지가 있거나 그림이 두세 장이면 다른 스킬이 만든 것이다.
+
+```
+python -c "import re,sys;d=open(sys.argv[1],'rb').read();print('그림', len(re.findall(rb'/Subtype\s*/Image',d)),'장')" report/report.pdf
+```
+
 ### 제대로 됐는지 보는 법
 
 보고서에 아래 수치가 있으면 이 저장소의 결과를 읽고 쓴 것이다. 없으면
