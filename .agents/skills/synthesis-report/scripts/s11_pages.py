@@ -11,6 +11,7 @@ s10_docx.py 가 적는 쪽수는 글자 수로 가늠한 어림이다. 제출 �
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -20,7 +21,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
     REPO_ROOT,
+    MissingResource,
     append_manifest,
+    load_config,
     rel,
     run_record,
     write_json,
@@ -49,6 +52,27 @@ try {{
     [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($word)
 }}
 """
+
+
+def copy_destination() -> Path | None:
+    """보고서를 한 벌 더 둘 자리. config.json 의 paths.report_copy_to, 없으면 안 한다.
+
+    환경변수 ORGANIC_REPORT_COPY_TO 가 우선한다. 저장소 밖에 둘 수 있는 유일한 자리이고,
+    받는 사람의 컴퓨터에는 그 자리가 없을 수 있으므로 없으면 조용히 건너뛴다.
+    제출물은 어디까지나 저장소 안의 report/report.pdf 다.
+    """
+    raw = os.environ.get("ORGANIC_REPORT_COPY_TO")
+    if raw is None:
+        try:
+            raw = load_config().get("paths", {}).get("report_copy_to")
+        except MissingResource:
+            return None
+    if not raw or not str(raw).strip():
+        return None
+    dest = Path(str(raw)).expanduser()
+    if dest.is_dir():
+        dest = dest / "report.pdf"
+    return dest
 
 
 def pdf_page_count(pdf: Path) -> int | None:
@@ -148,12 +172,31 @@ def main() -> int:
     result["moved_to_build"] = moved
     result["submission_file"] = rel(pdf)
 
+    # 저장소 밖에 한 벌 더 둔다. 자리가 정해져 있고 그 폴더가 실제로 있을 때만 한다.
+    copy_note = None
+    dest = copy_destination()
+    if dest is not None and pdf.is_file():
+        if dest.parent.is_dir():
+            shutil.copy2(pdf, dest)
+            result["copied_to"] = str(dest)
+            copy_note = f"사본 저장: {dest}"
+        else:
+            result["copied_to"] = None
+            copy_note = (
+                f"사본을 두지 않았다. 폴더가 없다: {dest.parent}\n"
+                "  (config.json 의 paths.report_copy_to 를 네 컴퓨터에 맞게 고치거나 비워 둔다. "
+                "제출물은 저장소 안의 report/report.pdf 이므로 비워 두어도 된다.)"
+            )
+    write_json(REPO_ROOT / "experiment" / "report_build" / "page_count.json", result)
+
     mark = "제한 안" if within else "제한 초과"
     print(f"실제 쪽수: {pages}쪽 / 제한 {args.limit}쪽 — {mark}")
     if pdf.is_file():
         print(f"PDF 생성: {rel(pdf)}  ← 제출물")
     if result.get("moved_to_build"):
         print(f"보관 폴더로 옮김: {', '.join(result['moved_to_build'])} → experiment/report_build/")
+    if copy_note:
+        print(copy_note)
     if not within:
         print(f"{pages - args.limit}쪽 넘는다. SKILL.md 의 절별 예산을 줄이고 다시 생성한다.",
               file=sys.stderr)

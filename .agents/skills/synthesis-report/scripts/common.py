@@ -13,7 +13,22 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+def _find_repo_root() -> Path:
+    """제 파일 위치에서 위로 올라가며 `config.json` 이 있는 자리를 저장소 루트로 삼는다.
+
+    자리 이름을 세어 찾으면 안 된다. 이 스킬은 `skill/synthesis-report/scripts/` 말고
+    `.opencode/skills/synthesis-report/scripts/` 와 `.agents/…` 에도 같은 사본으로 들어 있고,
+    깊이가 같아서 네 단계만 올라가면 `.opencode` 를 루트로 잡는다. 그러면 `config.json` 을
+    못 찾고 `experiment/` 도 `.opencode/experiment/` 에 새로 쓰인다. 실제로 그렇게 쓰인 일이 있다.
+    """
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        if (parent / "config.json").is_file() and (parent / "experiment").is_dir():
+            return parent
+    return here.parents[3]
+
+
+REPO_ROOT = _find_repo_root()
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = REPO_ROOT / "config.json"
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "이 저장소를 다시 실행할 때 고치는 유일한 파일이다. 각 항목은 환경변수 ORGANIC_<KEY> 로도 덮어쓸 수 있다. 비밀키는 여기 적지 않는다.",
+  "_comment": "이 저장소를 다시 실행할 때 고치는 유일한 파일이다. 각 항목은 환경변수 ORGANIC_<KEY> 로도 덮어쓸 수 있다. 비밀키는 여기 적지 않는다. paths.report_copy_to 는 다 만든 보고서를 저장소 밖에 한 벌 더 둘 자리다. 비워 두면 두지 않는다. 그 폴더가 없으면 건너뛴다.",
   "paths": {
     "aizynth_config": "C:/Users/JSD/Desktop/organic/model_data/config.yml",
     "mopac_exe": "C:/Users/JSD/miniconda3/envs/mopac/Library/bin/mopac.exe",
@@ -12,7 +12,8 @@
     "synthex_repo": "C:/Users/JSD/Desktop/organic/synthex",
     "uv_exe": "C:/Users/JSD/miniconda3/envs/organic/Scripts/uv.exe",
     "upstage_env_file": "C:/Users/JSD/Desktop/datamining_제출/.env",
-    "parrot_python": "C:/Users/JSD/miniconda3/envs/parrot/python.exe"
+    "parrot_python": "C:/Users/JSD/miniconda3/envs/parrot/python.exe",
+    "report_copy_to": "C:/Users/JSD/Desktop/유기합성학_정채윤.pdf"
   },
   "services": {
     "askcos_context_url": "http://0.0.0.0:9901"

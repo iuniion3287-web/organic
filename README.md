@@ -35,6 +35,11 @@ opencode run -m upstage/solar-pro4 "synthesis-report 스킬을 읽고, 그 지�
 `config.json` 의 경로는 여섯 모델을 **처음부터 다시 돌릴 때만** 필요하다.
 그때는 각자 환경에 맞게 고쳐야 한다.
 
+한 가지만 예외다. `paths.report_copy_to` 는 다 만든 PDF 를 저장소 밖에 한 벌 더 두는 자리이고,
+이 저장소에는 만든 사람의 바탕화면이 적혀 있다. 받는 사람의 컴퓨터에는 그 폴더가 없으므로
+사본을 두지 않고 건너뛴다. **보고서 생성은 그대로 끝나고 `report/report.pdf` 가 나온다.**
+사본이 필요하면 그 항목을 제 바탕화면으로 고치고, 필요 없으면 `""` 로 비워 둔다.
+
 ### 스킬 파일이 보고서로 변환돼 나올 때
 
 `SKILL.md` 의 목차(`0. 모델 설정`, `3. 근거 파일`, `4. 수치를 읽는 규칙` …)가 그대로 적힌
@@ -91,6 +96,7 @@ pi 와 feynman 은 `/skill:synthesis-report` 로 직접 부를 수 있다.
 | `parrot_repo` | Parrot 저장소 |
 | `parrot_python` | Parrot 전용 파이썬 |
 | `context_recommender_repo` | ASKCOS context_recommender 저장소 |
+| `report_copy_to` | 다 만든 PDF 를 저장소 밖에 한 벌 더 둘 자리. 폴더를 적으면 그 안에 `report.pdf` 로 둔다. **비워 두면 두지 않는다.** 그 폴더가 없으면 건너뛰고 보고서 생성은 그대로 끝난다 |
 
 ## 2. 파이썬 환경이 두 개인 이유
 
