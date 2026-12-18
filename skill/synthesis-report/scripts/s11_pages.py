@@ -270,10 +270,13 @@ def main() -> int:
     if dest is not None and pdf.is_file():
         if dest.parent.is_dir():
             shutil.copy2(pdf, dest)
-            result["copied_to"] = str(dest)
+            # 이 기록은 저장소에 함께 올라간다. 사본이 어느 컴퓨터의 어느 폴더에 있는지는
+            # 받는 사람에게 쓸모가 없고 집 주소만 알려 주는 꼴이므로, 이름만 남긴다.
+            # 어디에 두었는지는 화면에만 적는다.
+            result["copied_as"] = dest.name
             copy_note = f"사본 저장: {dest}"
         else:
-            result["copied_to"] = None
+            result["copied_as"] = None
             copy_note = (
                 f"사본을 두지 않았다. 폴더가 없다: {dest.parent}\n"
                 "  (config.json 의 paths.report_copy_to 를 네 컴퓨터에 맞게 고치거나 비워 둔다. "
