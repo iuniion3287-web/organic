@@ -25,6 +25,10 @@ opencode run -m upstage/solar-pro4 "synthesis-report 스킬을 읽고, 그 지�
 보고, 없으면 스스로 `git clone` 한 뒤 그 안에서 일한다.** `git` 이 깔려 있고 망이 열려
 있으면 된다. 받지 못하면 보고서를 쓰지 않고 그 사실을 알린다.
 
+필요한 것은 `git`, 인터넷, 파이썬, 그리고 PDF 로 내보낼 **마이크로소프트 워드나
+LibreOffice 둘 중 하나**다. 워드가 없으면 LibreOffice 로 내보낸다. 둘 다 없으면
+`report/report.docx` 까지 만들고 멈추면서 알려 준다.
+
 `experiment/` 아래에 여섯 모델의 실행 결과가 이미 들어 있어, 모델을 다시 돌리지
 않아도 보고서가 만들어진다. 결과는 `report/report.pdf` 다. 워드 파일은 PDF 를 만들기 위한 중간 산출물이라
 `experiment/report_build/` 에 들어간다.

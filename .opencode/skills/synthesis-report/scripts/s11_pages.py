@@ -3,10 +3,15 @@
 s10_docx.py 가 적는 쪽수는 글자 수로 가늠한 어림이다. 제출 조건이 '최대 20쪽' 이므로
 어림으로 넘기지 않고 워드에게 직접 묻는다. 같은 김에 PDF 도 만든다.
 
-워드가 깔려 있어야 한다. 없으면 그렇게 적고 멈춘다. 다른 프로그램으로 대신하지 않는다.
+워드로 내보내는 것이 먼저다. 워드가 없으면 LibreOffice 로 내보낸다. 둘 다 글꼴을 PDF 안에
+심으므로 한글이 깨지지 않는다. 파이썬으로 PDF 를 그리는 라이브러리(reportlab 따위)는
+쓰지 않는다. 기본 글꼴에 한글 글자가 없어 모든 글자가 네모로 나온다.
+
+둘 다 없으면 그렇게 적고 멈춘다. 다른 방법으로 대신하지 않는다.
 쪽수는 글꼴과 여백에 따라 달라지므로, 다른 기기에서 연 쪽수와 다를 수 있다.
 
 사용: python s11_pages.py [--docx report/report.docx] [--pdf report/report.pdf] [--limit 20]
+      [--converter auto|word|soffice]
 """
 from __future__ import annotations
 
@@ -54,6 +59,75 @@ try {{
 """
 
 
+SOFFICE_CANDIDATES = (
+    "soffice.com", "soffice", "libreoffice",
+    r"C:\Program Files\LibreOffice\program\soffice.com",
+    r"C:\Program Files\LibreOffice\program\soffice.exe",
+    r"C:\Program Files (x86)\LibreOffice\program\soffice.exe",
+    "/usr/bin/soffice", "/usr/bin/libreoffice",
+    "/Applications/LibreOffice.app/Contents/MacOS/soffice",
+)
+
+
+def find_soffice() -> str | None:
+    """LibreOffice 실행 파일을 찾는다. PATH 를 먼저 보고, 흔한 설치 자리를 본다."""
+    for name in SOFFICE_CANDIDATES:
+        found = shutil.which(name)
+        if found:
+            return found
+        if Path(name).is_file():
+            return name
+    return None
+
+
+def export_with_word(docx: Path, pdf: Path) -> tuple[int | None, int | None, str | None]:
+    """워드로 PDF 를 내보내고 쪽수·낱말수를 받아 온다. 셋째 값은 실패 사유다."""
+    script = PS_SCRIPT.format(docx=str(docx), pdf=str(pdf))
+    try:
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
+            capture_output=True, text=True, timeout=600,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired) as e:
+        return None, None, f"{type(e).__name__}: 파워셸로 워드를 부르지 못했다."
+    if proc.returncode != 0:
+        return None, None, (proc.stderr or "").strip()[:300]
+
+    pages = words = None
+    for line in (proc.stdout or "").splitlines():
+        if line.startswith("PAGES="):
+            pages = int(line.split("=", 1)[1].strip())
+        elif line.startswith("WORDS="):
+            words = int(line.split("=", 1)[1].strip())
+    return pages, words, None
+
+
+def export_with_soffice(docx: Path, pdf: Path, exe: str) -> str | None:
+    """LibreOffice 로 PDF 를 내보낸다. 실패하면 사유를 돌려준다.
+
+    내보낸 파일 이름은 원본의 줄기 + .pdf 다. 원하는 이름과 다르면 옮긴다.
+    쪽수는 세어 주지 않으므로 내보낸 PDF 를 세어 쓴다.
+    """
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        proc = subprocess.run(
+            [exe, "--headless", "--norestore", "--convert-to", "pdf",
+             "--outdir", str(pdf.parent), str(docx)],
+            capture_output=True, text=True, timeout=600,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired) as e:
+        return f"{type(e).__name__}: LibreOffice 를 부르지 못했다."
+    produced = pdf.parent / (docx.stem + ".pdf")
+    if produced != pdf and produced.is_file():
+        produced.replace(pdf)
+    if not pdf.is_file():
+        return (
+            f"LibreOffice 가 PDF 를 내놓지 않았다 (종료 {proc.returncode}). "
+            f"{(proc.stderr or proc.stdout or '').strip()[:300]}"
+        )
+    return None
+
+
 def copy_destination() -> Path | None:
     """보고서를 한 벌 더 둘 자리. config.json 의 paths.report_copy_to, 없으면 안 한다.
 
@@ -92,6 +166,8 @@ def main() -> int:
     ap.add_argument("--docx", default="report/report.docx")
     ap.add_argument("--pdf", default="report/report.pdf")
     ap.add_argument("--limit", type=int, default=20)
+    ap.add_argument("--converter", choices=("auto", "word", "soffice"), default="auto",
+                    help="auto: 워드를 먼저 쓰고 없으면 LibreOffice")
     args = ap.parse_args()
 
     docx = (REPO_ROOT / args.docx).resolve()
@@ -103,27 +179,42 @@ def main() -> int:
         print(f"중단: {msg}", file=sys.stderr)
         return 1
 
-    script = PS_SCRIPT.format(docx=str(docx), pdf=str(pdf))
-    proc = subprocess.run(
-        ["powershell", "-NoProfile", "-NonInteractive", "-Command", script],
-        capture_output=True, text=True, timeout=600,
-    )
+    word_pages = words = None
+    converter = None
+    word_error = soffice_error = None
 
-    if proc.returncode != 0:
+    if args.converter in ("auto", "word"):
+        word_pages, words, word_error = export_with_word(docx, pdf)
+        if word_error is None:
+            converter = "Microsoft Word"
+        elif args.converter == "word":
+            msg = f"워드로 내보내지 못했다.\n오류: {word_error}"
+            append_manifest("docx_conversion", run_record("s11_pages", status="failed", error=msg))
+            print(f"중단: {msg}", file=sys.stderr)
+            return 1
+
+    if converter is None and args.converter in ("auto", "soffice"):
+        # 워드가 없는 컴퓨터를 위한 두 번째 길이다. LibreOffice 도 글꼴을 PDF 안에 심는다.
+        exe = find_soffice()
+        if exe is None:
+            soffice_error = "LibreOffice 를 찾지 못했다."
+        else:
+            soffice_error = export_with_soffice(docx, pdf, exe)
+            if soffice_error is None:
+                converter = f"LibreOffice ({exe})"
+
+    if converter is None:
         msg = (
-            "워드로 쪽수를 세지 못했다. 마이크로소프트 워드가 깔려 있어야 한다.\n"
-            f"오류: {(proc.stderr or '').strip()[:300]}"
+            "PDF 로 내보내지 못했다. 마이크로소프트 워드나 LibreOffice 둘 중 하나가 있어야 한다.\n"
+            f"  워드: {word_error or '쓰지 않음'}\n"
+            f"  LibreOffice: {soffice_error or '쓰지 않음'}\n"
+            "  LibreOffice 는 https://www.libreoffice.org 에서 받을 수 있고, 공짜다.\n"
+            "  깐 뒤 이 스크립트를 다시 돌리면 된다. report/report.docx 는 이미 만들어져 있다.\n"
+            "  파이썬으로 PDF 를 그리지 마라. 기본 글꼴에 한글이 없어 글자가 모두 네모로 나온다."
         )
         append_manifest("docx_conversion", run_record("s11_pages", status="failed", error=msg))
         print(f"중단: {msg}", file=sys.stderr)
         return 1
-
-    word_pages = words = None
-    for line in (proc.stdout or "").splitlines():
-        if line.startswith("PAGES="):
-            word_pages = int(line.split("=", 1)[1].strip())
-        elif line.startswith("WORDS="):
-            words = int(line.split("=", 1)[1].strip())
 
     # 쪽수는 내보낸 PDF 를 세어 정한다.
     # 워드의 ComputeStatistics(wdStatisticPages) 는 눈에 보이지 않게 띄운 상태에서
@@ -142,6 +233,7 @@ def main() -> int:
         "pdf": rel(pdf) if pdf.is_file() else None,
         "pages": pages,
         "pages_counted_from": "PDF" if pdf.is_file() else "Word ComputeStatistics",
+        "converter": converter,
         "pages_reported_by_word": word_pages,
         "page_count_note": (
             "워드의 ComputeStatistics 는 보이지 않게 띄운 상태에서 실제와 다른 값을 낸다. "
@@ -192,7 +284,7 @@ def main() -> int:
     mark = "제한 안" if within else "제한 초과"
     print(f"실제 쪽수: {pages}쪽 / 제한 {args.limit}쪽 — {mark}")
     if pdf.is_file():
-        print(f"PDF 생성: {rel(pdf)}  ← 제출물")
+        print(f"PDF 생성: {rel(pdf)}  ← 제출물 ({converter} 로 내보냄)")
     if result.get("moved_to_build"):
         print(f"보관 폴더로 옮김: {', '.join(result['moved_to_build'])} → experiment/report_build/")
     if copy_note:
