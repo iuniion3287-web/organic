@@ -93,9 +93,35 @@ SECTION_MIN = {
 }
 FIGURE_MIN = 7
 
+# 지침에서만 쓰는 말이다. 보고서에 그대로 실리면 읽는 사람이 모르는 말이 된다.
+# 사람이 보고서 글을 고쳐 지웠더니 다시 생성할 때 그대로 되살아나서, 여기서 검사한다.
+# (낱말, 대신 쓸 말) — 지침 '지침 문장을 보고서에 옮기지 않는다' 의 표와 같은 값이다.
+INTERNAL_TERMS = [
+    (r"표적키", "표적 이름, 또는 물질 이름 그대로"),
+    (r"experiment/<[^>]+>/", "자리를 채운 실제 경로 (experiment/vortioxetine/…)"),
+    (r"근거 파일", "실행 결과 파일"),
+    (r"예산표", "쓰지 않는다"),
+    (r"최[소대] 분량", "관측값으로 적는다. 글자 수는 기준이 아니라 센 값이다"),
+    (r"(지침|스킬)이? ?정한 \d+절", "그 절을 가리키지 말고 내용을 직접 적는다"),
+    (r"(지침|스킬) \d+절", "그 절을 가리키지 말고 내용을 직접 적는다"),
+]
+
+
+def check_internal_terms(text):
+    """지침 내부 용어가 보고서에 남았으면 어느 줄인지 모아 돌려준다."""
+    import re as _re
+
+    found = []
+    for pattern, instead in INTERNAL_TERMS:
+        for n, line in enumerate(text.splitlines(), 1):
+            m = _re.search(pattern, line)
+            if m:
+                found.append((n, m.group(0), instead))
+    return sorted(found)
+
 
 def check_substance(text, source):
-    """보고서가 너무 짧거나 그림이 모자라면 멈춘다."""
+    """보고서가 너무 짧거나, 그림이 모자라거나, 지침 용어가 남으면 멈춘다."""
     import re as _re
     parts = _re.split(r"^(##\s*(\d)\.[^\n]*)$", text, flags=_re.M)
     sizes = {}
@@ -114,6 +140,12 @@ def check_substance(text, source):
             problems.append(f"    {n}절: {got:,}자 (최소 {lo:,}자, {lo - got:,}자 모자람)")
     if figures < FIGURE_MIN:
         problems.append(f"  그림이 {figures}장이다. {FIGURE_MIN}장을 모두 넣어야 한다.")
+
+    leaked = check_internal_terms(text)
+    if leaked:
+        problems.append("보고서에 남은 지침 용어:")
+        for n, word, instead in leaked:
+            problems.append(f"    {n}째 줄 '{word}' → {instead}")
 
     if problems:
         raise MissingResource(
