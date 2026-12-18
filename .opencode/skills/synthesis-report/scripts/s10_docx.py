@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -329,6 +330,22 @@ def main() -> int:
         print(f"중단: {e}", file=sys.stderr)
         return 1
 
+    # 지난 회차의 PDF 를 치운다. 이 저장소는 report/report.pdf 를 품은 채로 받아지므로,
+    # 클론한 자리에는 제출 파일이 이미 놓여 있다. 그것을 보고 'PDF 가 이미 있으니 다 됐다'
+    # 며 변환을 건너뛴 회차가 있었다. 새 원고로 워드를 만든 이 시점부터는 그 PDF 가
+    # 원고와 맞지 않으므로, 여기서 치워 s11_pages.py 가 새로 만들게 한다.
+    stale_pdf = REPO_ROOT / "report" / "report.pdf"
+    stale_note = None
+    if stale_pdf.is_file():
+        keep = REPO_ROOT / "experiment" / "report_build" / "report_previous.pdf"
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(stale_pdf), str(keep))
+        stale_note = (
+            f"지난 회차 PDF 를 {rel(keep)} 로 옮겼다. "
+            "지금 report/report.pdf 는 없다. s11_pages.py 가 만든다."
+        )
+        result["previous_pdf_moved_to"] = rel(keep)
+
     append_manifest("docx_conversion", run_record("s10_docx", status="ok", **result))
     missing_note = f" (못 찾은 그림 {result['images_missing']}개)" if result["images_missing"] else ""
     print(f"DOCX 생성: {result['output']} · 그림 {result['images_embedded']}개"
@@ -336,6 +353,8 @@ def main() -> int:
     if not result["within_limit"]:
         print(f"20쪽 제한을 넘을 수 있다 (어림 {result['estimated_pages']}쪽). "
               "줄이려면 SKILL.md 를 고쳐 다시 생성한다.", file=sys.stderr)
+    if stale_note:
+        print(stale_note)
     if result["images_missing"]:
         print("그림을 못 찾았다면 보고서가 적은 경로가 저장소 루트 기준인지 확인한다.", file=sys.stderr)
     return 0

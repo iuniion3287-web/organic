@@ -33,3 +33,6 @@ nul
 out/
 report/_trim_*.md
 report/trim_round_*.log
+
+# s10_docx.py 가 치워 둔 지난 회차 제출본. 기록이 아니라 치워 둔 것이므로 올리지 않는다.
+experiment/report_build/report_previous.pdf
