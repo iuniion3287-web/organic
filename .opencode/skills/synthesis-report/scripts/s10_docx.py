@@ -91,6 +91,13 @@ SECTION_MIN = {
     "1": 1800, "2": 2500, "3": 2000, "4": 2100, "5": 1300,
     "6": 3300, "7": 1000, "8": 2300, "9": 2400,
 }
+# 절마다 이만큼까지다. 지침의 예산표 최대 칸과 같은 값이다.
+# 넘었다고 멈추지는 않는다. 제출 조건은 글자 수가 아니라 20쪽이고, 그 판정은
+# s11_pages.py 가 내보낸 PDF 를 세어 한다. 여기서는 어느 절이 부푼 것인지 알려만 준다.
+SECTION_MAX = {
+    "1": 2400, "2": 3200, "3": 2600, "4": 2700, "5": 2800,
+    "6": 4200, "7": 1400, "8": 3000, "9": 3000,
+}
 FIGURE_MIN = 7
 
 # 지침에서만 쓰는 말이다. 보고서에 그대로 실리면 읽는 사람이 모르는 말이 된다.
@@ -146,6 +153,14 @@ def check_substance(text, source):
         problems.append("보고서에 남은 지침 용어:")
         for n, word, instead in leaked:
             problems.append(f"    {n}째 줄 '{word}' → {instead}")
+
+    over = [(n, sizes.get(n, 0), hi) for n, hi in sorted(SECTION_MAX.items())
+            if sizes.get(n, 0) > hi]
+    if over:
+        print("예산을 넘은 절 (멈추지는 않는다. 20쪽 판정은 s11_pages.py 가 한다):",
+              file=sys.stderr)
+        for n, got, hi in over:
+            print(f"    {n}절: {got:,}자 (최대 {hi:,}자, {got - hi:,}자 넘음)", file=sys.stderr)
 
     if problems:
         raise MissingResource(
@@ -273,7 +288,12 @@ def convert(source: Path, out: Path) -> dict:
     # 16,800자 + 그림 7 + 표 1 짜리 보고서가 본문 11pt 에서 워드 20쪽이었다.
     # 정확한 쪽수는 s11_pages.py 가 워드에게 직접 묻는다. 이 값은 그 전의 가늠일 뿐이다.
     body_chars = sum(len(p.text) for p in doc.paragraphs)
-    estimated_pages = round(body_chars / 950 + images_ok * 0.35 + tables * 0.3, 1)
+    # 한 쪽에 들어가는 글자 수. 950 으로 잡고 있었는데 실측의 절반이라 쪽수가 두 배로 나왔다.
+    # 22,458자 + 그림 7 + 표 1 짜리 제출본이 내보낸 PDF 로 13쪽이었다. 950 이면 26.4쪽,
+    # 1,900 이면 14.6쪽으로 어림된다. 틀린 어림이 '20쪽 초과' 를 띄우면 쓸 수 있는 분량을
+    # 스스로 버리게 되고, 실제로 그것을 보고 작업을 멈춘 회차가 있었다.
+    CHARS_PER_PAGE = 1900
+    estimated_pages = round(body_chars / CHARS_PER_PAGE + images_ok * 0.35 + tables * 0.3, 1)
 
     return {
         "layout": {
