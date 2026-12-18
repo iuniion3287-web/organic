@@ -267,6 +267,14 @@ def main() -> int:
     # 저장소 밖에 한 벌 더 둔다. 자리가 정해져 있고 그 폴더가 실제로 있을 때만 한다.
     copy_note = None
     dest = copy_destination()
+    if dest is not None and pdf.is_file() and not within:
+        # 쪽수가 넘은 PDF 는 낼 수 없다. 그것을 바탕화면에 떨궈 두면 다 된 것처럼 보인다.
+        # 실제로 24쪽짜리가 사본으로 나가 앉은 일이 있었다. 줄여서 다시 만든 뒤에 둔다.
+        dest = None
+        copy_note = (
+            f"사본을 두지 않았다. {pages}쪽이라 제출할 수 없다. "
+            "줄여서 다시 만든 뒤에 사본이 나간다."
+        )
     if dest is not None and pdf.is_file():
         if dest.parent.is_dir():
             shutil.copy2(pdf, dest)
@@ -293,8 +301,13 @@ def main() -> int:
     if copy_note:
         print(copy_note)
     if not within:
-        print(f"{pages - args.limit}쪽 넘는다. SKILL.md 의 절별 예산을 줄이고 다시 생성한다.",
-              file=sys.stderr)
+        print(
+            f"중단: {pages}쪽이라 {pages - args.limit}쪽 넘는다. 손으로 문단을 고쳐 줄이지 마라.\n"
+            "  아래를 돌리면 절 하나씩 줄여 준다. 그다음 s10_docx.py 와 이 스크립트를 다시 돌린다.\n"
+            "    python skill/synthesis-report/scripts/s12_trim.py\n"
+            "    python skill/synthesis-report/scripts/s10_docx.py\n"
+            "    python skill/synthesis-report/scripts/s11_pages.py",
+            file=sys.stderr)
         return 1
     return 0
 
