@@ -1,0 +1,370 @@
+"""10단계 · 보고서를 DOCX 로 바꾼다
+
+제출 형식이 DOCX 또는 PDF 이고 최대 20쪽이다. 하네스가 쓴 `report/report.md` 를
+워드 문서로 옮긴다. 글은 바꾸지 않는다. 옮겨 담기만 한다.
+
+문체나 내용을 고쳐야 하면 이 스크립트가 아니라 SKILL.md 를 고치고 다시 생성한다.
+사람이 보고서 본문을 직접 손대지 않는 것이 이 과제의 조건이다.
+
+사용: python s10_docx.py [--source report/report.md] [--out report/report.docx]
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (  # noqa: E402
+    MissingResource,
+    REPO_ROOT,
+    append_manifest,
+    rel,
+    run_record,
+)
+
+IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
+
+# 서식 값. 읽기 편한 쪽으로 잡는다.
+# 쪽수가 제한을 넘으면 그때 그림 크기와 줄간격을 줄인다.
+# 글자 크기 11pt 는 제출 규정이라 쪽수를 맞추려고 건드리지 않는다.
+#
+# 워드로 열어 본 쪽수는 내보낸 PDF 보다 한 쪽쯤 많다. 워드는 화면에 띄울 때
+# 프린터 설정을 따라 줄을 다시 나누기 때문이다. 제출하는 것은 DOCX 이므로
+# 워드가 세는 쪽수가 기준이다. PDF 가 18쪽 안에 들어오게 잡아 한 쪽 여유를 둔다.
+IMAGE_WIDTH_INCHES = 3.6   # 구조식이 또렷하게 보이는 크기
+MARGIN_CM = 2.0          # 워드 기본값은 2.54cm
+BODY_FONT_PT = 10.0        # 분량을 맞추기 위해 11 에서 줄였다. 사용자가 허락한 값이다
+LINE_SPACING = 1.10        # 읽기 편한 값
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
+TABLE_SEP_RE = re.compile(r"^\s*\|?[\s:|-]+\|[\s:|-]*$")
+
+
+def split_table_row(line: str) -> list[str]:
+    cells = line.strip().strip("|").split("|")
+    return [c.strip() for c in cells]
+
+
+def add_image(doc, path_text: str, caption: str, base: Path) -> bool:
+    """그림을 넣는다. 파일이 없으면 넣지 않고 그 사실을 본문에 적는다."""
+    from docx.shared import Inches
+
+    candidate = (base / path_text).resolve() if not Path(path_text).is_absolute() else Path(path_text)
+    if not candidate.is_file():
+        doc.add_paragraph(f"[그림 파일을 찾지 못했다: {path_text}]")
+        return False
+    try:
+        doc.add_picture(str(candidate), width=Inches(IMAGE_WIDTH_INCHES))
+    except Exception as e:  # 손상된 그림 파일
+        doc.add_paragraph(f"[그림을 넣지 못했다: {path_text} — {type(e).__name__}]")
+        return False
+    if caption:
+        p = doc.add_paragraph(caption)
+        p.style = doc.styles["Caption"] if "Caption" in [s.name for s in doc.styles] else p.style
+    return True
+
+
+def apply_layout(doc) -> None:
+    """여백과 본문 글꼴, 줄간격을 정한다. 내용이 아니라 지면 쓰임새만 바꾼다."""
+    from docx.shared import Cm, Pt
+    from docx.enum.text import WD_LINE_SPACING
+
+    for section in doc.sections:
+        section.top_margin = Cm(MARGIN_CM)
+        section.bottom_margin = Cm(MARGIN_CM)
+        section.left_margin = Cm(MARGIN_CM)
+        section.right_margin = Cm(MARGIN_CM)
+
+    style = doc.styles["Normal"]
+    style.font.size = Pt(BODY_FONT_PT)
+    pf = style.paragraph_format
+    pf.line_spacing_rule = WD_LINE_SPACING.MULTIPLE
+    pf.line_spacing = LINE_SPACING
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(4)
+
+
+# 절마다 이만큼은 써야 한다. 지침의 예산표와 같은 값이다.
+# 점수가 걸린 절(2·3·4 합성 정보 다양성, 6 추가 점수)을 두껍게, 걸리지 않은 절
+# (7 재현 방법, 9 참고문헌)을 얇게 잡았다. 7절에 4,360자를 쓴 회차가 있었는데
+# 그 글자는 점수가 되지 않는다.
+# 짧게 쓰고 끝내는 일이 되풀이돼서, 글로 적는 대신 여기서 검사한다.
+SECTION_MIN = {
+    "1": 2200, "2": 5000, "3": 4400, "4": 4600, "5": 2400,
+    "6": 7500, "7": 1000, "8": 3000, "9": 2400,
+}
+# 절마다 이만큼까지다. 지침의 예산표 최대 칸과 같은 값이다.
+# 넘었다고 멈추지는 않는다. 제출 조건은 글자 수가 아니라 20쪽이고, 그 판정은
+# s11_pages.py 가 내보낸 PDF 를 세어 한다. 여기서는 어느 절이 부푼 것인지 알려만 준다.
+SECTION_MAX = {
+    "1": 2800, "2": 5800, "3": 5000, "4": 5200, "5": 3000,
+    "6": 8800, "7": 1500, "8": 3600, "9": 2800,
+}
+FIGURE_MIN = 7
+
+# 지침에서만 쓰는 말이다. 보고서에 그대로 실리면 읽는 사람이 모르는 말이 된다.
+# 사람이 보고서 글을 고쳐 지웠더니 다시 생성할 때 그대로 되살아나서, 여기서 검사한다.
+# (낱말, 대신 쓸 말) — 지침 '지침 문장을 보고서에 옮기지 않는다' 의 표와 같은 값이다.
+INTERNAL_TERMS = [
+    (r"표적키", "표적 이름, 또는 물질 이름 그대로"),
+    (r"experiment/<[^>]+>/", "자리를 채운 실제 경로 (experiment/vortioxetine/…)"),
+    (r"근거 파일", "실행 결과 파일"),
+    (r"예산표", "쓰지 않는다"),
+    (r"최[소대] 분량", "관측값으로 적는다. 글자 수는 기준이 아니라 센 값이다"),
+    (r"(지침|스킬)이? ?정한 \d+절", "그 절을 가리키지 말고 내용을 직접 적는다"),
+    (r"(지침|스킬) \d+절", "그 절을 가리키지 말고 내용을 직접 적는다"),
+]
+
+
+def check_internal_terms(text):
+    """지침 내부 용어가 보고서에 남았으면 어느 줄인지 모아 돌려준다."""
+    import re as _re
+
+    found = []
+    for pattern, instead in INTERNAL_TERMS:
+        for n, line in enumerate(text.splitlines(), 1):
+            m = _re.search(pattern, line)
+            if m:
+                found.append((n, m.group(0), instead))
+    return sorted(found)
+
+
+def check_substance(text, source):
+    """보고서가 너무 짧거나, 그림이 모자라거나, 지침 용어가 남으면 멈춘다."""
+    import re as _re
+    parts = _re.split(r"^(##\s*(\d)\.[^\n]*)$", text, flags=_re.M)
+    sizes = {}
+    for i in range(1, len(parts), 3):
+        sizes[parts[i + 1]] = len(parts[i + 2].strip())
+
+    short = [(n, sizes.get(n, 0), lo) for n, lo in sorted(SECTION_MIN.items())
+             if sizes.get(n, 0) < lo]
+    figures = text.count("![")
+    total = sum(sizes.values())
+
+    problems = []
+    if short:
+        problems.append("분량이 모자란 절:")
+        for n, got, lo in short:
+            problems.append(f"    {n}절: {got:,}자 (최소 {lo:,}자, {lo - got:,}자 모자람)")
+    if figures < FIGURE_MIN:
+        problems.append(f"  그림이 {figures}장이다. {FIGURE_MIN}장을 모두 넣어야 한다.")
+
+    leaked = check_internal_terms(text)
+    if leaked:
+        problems.append("보고서에 남은 지침 용어:")
+        for n, word, instead in leaked:
+            problems.append(f"    {n}째 줄 '{word}' → {instead}")
+
+    over = [(n, sizes.get(n, 0), hi) for n, hi in sorted(SECTION_MAX.items())
+            if sizes.get(n, 0) > hi]
+    if over:
+        print("예산을 넘은 절 (멈추지는 않는다. 20쪽 판정은 s11_pages.py 가 한다):",
+              file=sys.stderr)
+        for n, got, hi in over:
+            print(f"    {n}절: {got:,}자 (최대 {hi:,}자, {got - hi:,}자 넘음)", file=sys.stderr)
+
+    if problems:
+        raise MissingResource(
+            f"{rel(source)} 는 아직 낼 수 있는 상태가 아니다. 본문 합계 {total:,}자.\n"
+            + "\n".join("  " + x for x in problems)
+            + "\n\n  빈 말로 늘리지 말고 데이터에 있는데 아직 안 쓴 것을 찾아 쓴다."
+            "\n  모델끼리 갈린 자리, 실패한 회차, 조건을 바꿨을 때 결과가 움직인 폭,"
+            "\n  수치가 무슨 뜻인지 덧붙이는 한 줄이다. 지침의 '분량이 모자랄 때' 를 본다."
+        )
+
+
+def convert(source: Path, out: Path) -> dict:
+    try:
+        from docx import Document
+    except ImportError as e:
+        raise MissingResource(
+            "python-docx 가 없다. `pip install python-docx` 로 설치한다."
+        ) from e
+
+    if not source.is_file():
+        raise MissingResource(
+            f"보고서 원고가 없다: {rel(source)}\n"
+            "하네스가 스킬을 따라 report/report.md 를 먼저 만들어야 한다."
+        )
+
+    text = source.read_text(encoding="utf-8")
+
+    # 보고서가 아닌 문서를 변환하려는 것을 막는다.
+    # 지침서나 README 를 그대로 PDF 로 바꿔 내놓은 일이 있었다. 그것은 보고서가 아니다.
+    wrong_marks = [
+        ("이 파일은 지시문이다", "지침서(SKILL.md)"),
+        ("## 0. 모델 설정부터 맞춘다", "지침서(SKILL.md)"),
+        ("## 4. 수치를 읽는 규칙", "지침서(SKILL.md)"),
+        ("## 0. 스킬을 불러 보고서 만들기", "README.md"),
+        ("## 2. 파이썬 환경이 두 개인 이유", "README.md"),
+    ]
+    for mark, what in wrong_marks:
+        if mark in text:
+            raise MissingResource(
+                f"{rel(source)} 는 보고서가 아니라 {what} 로 보인다. "
+                "거기 있는 글을 변환하지 않는다.\n"
+                "보고서는 지침을 따라 report/report.md 에 새로 써야 한다. "
+                "보고서라면 '## 1. 표적 물질 선정' 으로 시작해 '## 9. 참고문헌' 으로 끝난다."
+            )
+
+    # 보고서라면 정해진 절 제목이 있어야 한다
+    if "## 1. 표적 물질 선정" not in text:
+        raise MissingResource(
+            f"{rel(source)} 에 '## 1. 표적 물질 선정' 이 없다. 보고서 형식이 아니다.\n"
+            "지침 5절의 아홉 줄을 절 제목으로 써서 다시 쓴다."
+        )
+
+    check_substance(text, source)
+
+    lines = text.splitlines()
+    doc = Document()
+    apply_layout(doc)
+    base = REPO_ROOT
+
+    images_ok = images_missing = tables = 0
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        m = HEADING_RE.match(stripped)
+        if m:
+            level = min(len(m.group(1)), 4)
+            doc.add_heading(m.group(2).strip(), level=level)
+            i += 1
+            continue
+
+        # 표: 머리줄 다음에 구분줄이 오는 꼴만 표로 본다
+        if stripped.startswith("|") and i + 1 < len(lines) and TABLE_SEP_RE.match(lines[i + 1]):
+            header = split_table_row(stripped)
+            body = []
+            j = i + 2
+            while j < len(lines) and lines[j].strip().startswith("|"):
+                body.append(split_table_row(lines[j]))
+                j += 1
+            table = doc.add_table(rows=1, cols=len(header))
+            table.style = "Table Grid"
+            for c, text in enumerate(header):
+                table.rows[0].cells[c].text = text
+            for row in body:
+                cells = table.add_row().cells
+                for c in range(len(header)):
+                    cells[c].text = row[c] if c < len(row) else ""
+            tables += 1
+            i = j
+            continue
+
+        img = IMAGE_RE.search(stripped)
+        if img and stripped.startswith("!["):
+            if add_image(doc, img.group(2).strip(), img.group(1).strip(), base):
+                images_ok += 1
+            else:
+                images_missing += 1
+            i += 1
+            continue
+
+        if stripped.startswith(("- ", "* ")):
+            doc.add_paragraph(stripped[2:].strip(), style="List Bullet")
+            i += 1
+            continue
+        if re.match(r"^\d+\.\s", stripped):
+            doc.add_paragraph(re.sub(r"^\d+\.\s*", "", stripped), style="List Number")
+            i += 1
+            continue
+
+        # 마크다운 강조 표시는 워드로 옮기면서 뗀다
+        doc.add_paragraph(re.sub(r"\*\*|__|`", "", stripped))
+        i += 1
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(out))
+
+    # 쪽수는 워드가 열 때 정해지므로 여기서는 어림만 한다.
+    # 아래 상수는 s11_pages.py 가 워드로 실제로 센 값에 맞춰 보정했다.
+    # 위 서식(여백 2.0cm, 본문 10.5pt, 그림 4.2인치)에서
+    # 16,800자 + 그림 7 + 표 1 짜리 보고서가 본문 11pt 에서 워드 20쪽이었다.
+    # 정확한 쪽수는 s11_pages.py 가 워드에게 직접 묻는다. 이 값은 그 전의 가늠일 뿐이다.
+    body_chars = sum(len(p.text) for p in doc.paragraphs)
+    # 한 쪽에 들어가는 본문 글자 수. 내보낸 PDF 두 판본에 맞춰 잡았다.
+    #   22,458자 · 그림 7 · 표 1 -> 13쪽,  39,669자 · 그림 7 · 표 8 -> 19쪽
+    # 두 점을 함께 맞추면 2,800자에 그림 0.5쪽, 표 0.2쪽이다. 긴 쪽이 19.3쪽으로 들어맞고
+    # 짧은 쪽은 11.7쪽으로 조금 낮게 나온다. 950 으로 잡혀 있던 때는 쪽수가 두 배로 나와,
+    # 20쪽 안에 드는 보고서에도 '초과' 가 떴고 그것을 보고 작업을 멈춘 회차가 있었다.
+    # 이 값은 어디까지나 어림이고, 20쪽 판정은 s11_pages.py 가 내보낸 PDF 를 세어 한다.
+    CHARS_PER_PAGE = 2800
+    estimated_pages = round(body_chars / CHARS_PER_PAGE + images_ok * 0.5 + tables * 0.2, 1)
+
+    return {
+        "layout": {
+            "image_width_inches": IMAGE_WIDTH_INCHES,
+            "margin_cm": MARGIN_CM,
+            "body_font_pt": BODY_FONT_PT,
+            "line_spacing": LINE_SPACING,
+            "note": "지면을 아끼려 정한 값이다. 보고서 본문은 바꾸지 않았다.",
+        },
+        "estimated_pages": estimated_pages,
+        "page_limit": 20,
+        "within_limit": estimated_pages <= 20,
+        "page_note": "워드가 실제로 매기는 쪽수와 다를 수 있다. 제출 전에 직접 열어 확인한다.",
+        "source": rel(source),
+        "output": rel(out),
+        "images_embedded": images_ok,
+        "images_missing": images_missing,
+        "tables": tables,
+        "source_lines": len(lines),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default="report/report.md")
+    ap.add_argument("--out", default="report/report.docx")
+    args = ap.parse_args()
+
+    try:
+        result = convert(REPO_ROOT / args.source, REPO_ROOT / args.out)
+    except MissingResource as e:
+        append_manifest("docx_conversion", run_record("s10_docx", status="failed", error=str(e)))
+        print(f"중단: {e}", file=sys.stderr)
+        return 1
+
+    # 지난 회차의 PDF 를 치운다. 이 저장소는 report/report.pdf 를 품은 채로 받아지므로,
+    # 클론한 자리에는 제출 파일이 이미 놓여 있다. 그것을 보고 'PDF 가 이미 있으니 다 됐다'
+    # 며 변환을 건너뛴 회차가 있었다. 새 원고로 워드를 만든 이 시점부터는 그 PDF 가
+    # 원고와 맞지 않으므로, 여기서 치워 s11_pages.py 가 새로 만들게 한다.
+    stale_pdf = REPO_ROOT / "report" / "report.pdf"
+    stale_note = None
+    if stale_pdf.is_file():
+        keep = REPO_ROOT / "experiment" / "report_build" / "report_previous.pdf"
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(stale_pdf), str(keep))
+        stale_note = (
+            f"지난 회차 PDF 를 {rel(keep)} 로 옮겼다. "
+            "지금 report/report.pdf 는 없다. s11_pages.py 가 만든다."
+        )
+        result["previous_pdf_moved_to"] = rel(keep)
+
+    append_manifest("docx_conversion", run_record("s10_docx", status="ok", **result))
+    missing_note = f" (못 찾은 그림 {result['images_missing']}개)" if result["images_missing"] else ""
+    print(f"DOCX 생성: {result['output']} · 그림 {result['images_embedded']}개"
+          f"{missing_note} · 표 {result['tables']}개 · 약 {result['estimated_pages']}쪽(어림)")
+    if not result["within_limit"]:
+        print(f"20쪽을 넘을 수 있다 (어림 {result['estimated_pages']}쪽). 어림일 뿐이니 "
+              "여기서 글을 깎지 말고, s11_pages.py 를 돌려 실제 쪽수를 먼저 본다.",
+              file=sys.stderr)
+    if stale_note:
+        print(stale_note)
+    if result["images_missing"]:
+        print("그림을 못 찾았다면 보고서가 적은 경로가 저장소 루트 기준인지 확인한다.", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

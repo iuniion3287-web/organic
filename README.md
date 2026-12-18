@@ -4,6 +4,9 @@
 그 결과만을 근거로 보고서를 쓰는 opencode 스킬이다.
 
 - 스킬 본체: `skill/synthesis-report/SKILL.md`
+- 하네스별 거울 사본: `.opencode/skills/`, `.agents/skills/`, `.claude/skills/`
+  (본체를 고치면 `python skill/sync_mirrors.py` 로 맞춘다. `--check` 로 어긋났는지 본다)
+- 어느 하네스로 열어도 읽히는 지시: `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`
 - 실행 스크립트: `skill/synthesis-report/scripts/`
 - 실행 결과(원본과 요약): `experiment/`
 - 보고서: `report/`
