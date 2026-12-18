@@ -214,7 +214,7 @@ python skill/synthesis-report/scripts/s5_mopac.py --validate
 
 ## 7. 제출물
 
-- `report/report.pdf` — 최종 보고서. **제출하는 파일은 이것 하나다.** 18쪽.
+- `report/report.pdf` — 최종 보고서. **제출하는 파일은 이것 하나다.** 13쪽.
   어느 기기에서 열어도 쪽수가 같다. 워드는 글꼴과 프린터 설정에 따라 두세 쪽 달라진다.
 - `experiment/report_build/` — 보고서 원고(report.md), PDF, 쪽수 기록.
   워드 파일이 어떤 글에서 나왔는지 확인할 때 본다.
