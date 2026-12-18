@@ -29,30 +29,14 @@
     },
     {
       "step": "s10_docx",
-      "status": "ok",
-      "at": "2026-12-18T04:01:58+09:00",
-      "layout": {
-        "image_width_inches": 3.6,
-        "margin_cm": 2.0,
-        "body_font_pt": 10.0,
-        "line_spacing": 1.1,
-        "note": "지면을 아끼려 정한 값이다. 보고서 본문은 바꾸지 않았다."
-      },
-      "estimated_pages": 24.3,
-      "page_limit": 20,
-      "within_limit": false,
-      "page_note": "워드가 실제로 매기는 쪽수와 다를 수 있다. 제출 전에 직접 열어 확인한다.",
-      "source": "report/report.md",
-      "output": "report/report.docx",
-      "images_embedded": 7,
-      "images_missing": 0,
-      "tables": 8,
-      "source_lines": 360
+      "status": "failed",
+      "at": "2026-12-18T13:49:05+09:00",
+      "error": "report/report.md 는 아직 낼 수 있는 상태가 아니다. 본문 합계 22,458자.\n  분량이 모자란 절:\n      1절: 1,615자 (최소 1,800자, 185자 모자람)\n      3절: 1,733자 (최소 2,000자, 267자 모자람)\n      4절: 1,913자 (최소 2,100자, 187자 모자람)\n      9절: 2,060자 (최소 2,400자, 340자 모자람)\n\n  빈 말로 늘리지 말고 데이터에 있는데 아직 안 쓴 것을 찾아 쓴다.\n  모델끼리 갈린 자리, 실패한 회차, 조건을 바꿨을 때 결과가 움직인 폭,\n  수치가 무슨 뜻인지 덧붙이는 한 줄이다. 지침의 '분량이 모자랄 때' 를 본다."
     },
     {
       "step": "s11_pages",
       "status": "ok",
-      "at": "2026-12-18T04:02:14+09:00",
+      "at": "2026-12-18T13:49:29+09:00",
       "pages": 13,
       "limit": 20,
       "outputs": [
@@ -60,5 +44,5 @@
       ]
     }
   ],
-  "updated": "2026-12-18T04:02:14+09:00"
+  "updated": "2026-12-18T13:49:29+09:00"
 }
