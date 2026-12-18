@@ -21,6 +21,10 @@ cd organic
 opencode run -m upstage/solar-pro4 "synthesis-report 스킬을 읽고, 그 지침대로 보고서를 써라"
 ```
 
+스킬 파일만 있고 저장소가 없는 자리에서 불러도 된다. **스킬이 맨 먼저 저장소가 있는지
+보고, 없으면 스스로 `git clone` 한 뒤 그 안에서 일한다.** `git` 이 깔려 있고 망이 열려
+있으면 된다. 받지 못하면 보고서를 쓰지 않고 그 사실을 알린다.
+
 `experiment/` 아래에 여섯 모델의 실행 결과가 이미 들어 있어, 모델을 다시 돌리지
 않아도 보고서가 만들어진다. 결과는 `report/report.pdf` 다. 워드 파일은 PDF 를 만들기 위한 중간 산출물이라
 `experiment/report_build/` 에 들어간다.
