@@ -136,8 +136,15 @@ description: |
 
 보고서를 쓰기 전에 Solar 설정이 맞는지 본다. **이 설정이 틀리면 보고서가 비거나 중간에 끊긴다.**
 
-`skill/synthesis-report/references/models.json` 을 `~/.pi/agent/models.json` 과
-`~/.feynman/agent/models.json` 에 복사한다. opencode 는 `upstage` 공급자를 그대로 쓴다.
+> **opencode 로 돌고 있으면 이 절은 건너뛰고 바로 0.5절로 간다.** 저장소의 `opencode.json`
+> 이 아래 값을 이미 담고 있어 손댈 것이 없다. 아래의 복사는 **pi 나 feynman 으로 돌 때만**
+> 하는 일이다. opencode 에서 그 복사를 하면 아무 쓸모 없이 회차만 쓴다. 실제로 그 복사부터
+> 하다가 보고서를 한 줄도 쓰지 못하고 끝난 회차가 있었다. 지금 무엇으로 돌고 있는지
+> 모르겠으면 복사하지 말고 넘어간다.
+
+pi 나 feynman 으로 돌 때는 `skill/synthesis-report/references/models.json` 을
+`~/.pi/agent/models.json` 과 `~/.feynman/agent/models.json` 에 복사한다.
+opencode 는 `upstage` 공급자를 그대로 쓴다.
 
 | 값 | 설정 | 근거 |
 |---|---|---|
