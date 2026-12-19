@@ -118,6 +118,8 @@ INTERNAL_TERMS = [
 ]
 
 
+TOTAL_MAX = 42000   # 본문 합계 상한. 넘으면 멈춘다. 워드로 내보내 쪽수를 세기 전에 잡는
+                    # 편이 싸다. 실측으로 60,512자가 24쪽, 43,082자도 24쪽이었다.
 TOTAL_MIN = 30000   # 본문 합계. 절별 최소의 합(32,500)보다 조금 낮게 두어, 절 사이에
                     # 분량이 달리 나뉘어도 통과하게 한다. 실측으로 35,033자가 18쪽이었다.
 
@@ -167,6 +169,13 @@ def check_substance(text, source):
     if total < TOTAL_MIN:
         problems.append(
             f"  본문 합계가 {total:,}자다. {TOTAL_MIN:,}자는 넘겨야 쪽수가 찬다."
+        )
+    if total > TOTAL_MAX:
+        problems.append(
+            f"  본문 합계가 {total:,}자다. {TOTAL_MAX:,}자를 넘으면 20쪽에 들어가지 않는다.\n"
+            "    손으로 문단을 고쳐 줄이지 말고 아래를 먼저 돌린다.\n"
+            "      python skill/synthesis-report/scripts/s12_trim.py\n"
+            "    그 스크립트가 절 하나씩 줄여 준다. 그다음 이 스크립트를 다시 돌린다."
         )
     if figures < FIGURE_MIN:
         problems.append(f"  그림이 {figures}장이다. {FIGURE_MIN}장을 모두 넣어야 한다.")
