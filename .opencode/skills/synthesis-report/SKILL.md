@@ -39,12 +39,32 @@ description: |
 >
 > '저장소 안이다' 가 나오면 그대로 0절로 간다.
 >
-> **2) 저장소 밖이면 받아 온다.** 사용자에게 묻지 말고 받는다. 이미 `organic/` 폴더가
-> 있으면 다시 받지 말고 그리로 들어간다.
+> **2) 저장소 밖이면, 받아 오는 일과 보고서 쓰는 일을 한 줄로 맡긴다.**
+> 사용자에게 묻지 말고 아래를 돌린다. 이미 `organic/` 폴더가 있으면 다시 받지 않는다.
+>
+> ```
+> curl -sO https://raw.githubusercontent.com/iuniion3287-web/organic/main/skill/synthesis-report/scripts/s00_bootstrap.py && python s00_bootstrap.py
+> ```
+>
+> 이 스크립트가 저장소를 받은 뒤, **보고서 쓰는 일은 저장소 안에서 도는 새 회차에 넘긴다.**
+> 그렇게 하는 까닭은 이렇다. 빈 자리에서 시작하면 한 회차 안에 클론하고 설정을 보고 아홉
+> 절을 쓰고 워드로 내보내고 쪽수를 세고 넘치면 줄이는 일을 다 해야 하는데, 그 분량이 한
+> 회차에 쓸 수 있는 양을 넘긴다. 빈 폴더에서 주소만 주고 돌린 회차를 여섯 번 재어 보니
+> 매번 다른 자리에서 중간에 끝났다. 저장소 안에서 시작한 회차는 한 번에 끝났다.
+> 그래서 바깥 회차는 받는 일만 하고, 글 쓰는 분량은 새 회차에 온전히 넘긴다.
+>
+> 스크립트가 끝나면 `report/report.pdf` 가 몇 쪽인지 알려 준다. **그러면 네 일은 끝이다.**
+> 그 쪽수와 자리를 사용자에게 알린다. 보고서를 또 쓰지 마라. 이미 나와 있다.
+>
+> 스크립트가 `report/report.pdf` 를 만들지 못했다고 하면, 그때 `cd organic` 한 뒤
+> 아래 3)으로 간다. 저장소는 받아져 있으므로 `report/report.md` 부터 이어서 쓰면 된다.
+>
+> `curl` 이 없거나 막히면 손으로 받는다. 이 경우에도 `organic/` 안으로 들어간 뒤에 쓴다.
 >
 > ```
 > git clone --quiet https://github.com/iuniion3287-web/organic
 > cd organic
+> python skill/synthesis-report/scripts/s00_bootstrap.py
 > ```
 >
 > **`git clone` 이 내놓는 말을 보고 성공·실패를 판단하지 마라.** `git` 은 `Cloning into
