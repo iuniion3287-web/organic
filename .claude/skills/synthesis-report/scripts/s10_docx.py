@@ -118,6 +118,10 @@ INTERNAL_TERMS = [
 ]
 
 
+TOTAL_MIN = 30000   # 본문 합계. 절별 최소의 합(32,500)보다 조금 낮게 두어, 절 사이에
+                    # 분량이 달리 나뉘어도 통과하게 한다. 실측으로 35,033자가 18쪽이었다.
+
+
 def check_internal_terms(text):
     """지침 내부 용어가 보고서에 남았으면 어느 줄인지 모아 돌려준다."""
     import re as _re
@@ -139,16 +143,31 @@ def check_substance(text, source):
     for i in range(1, len(parts), 3):
         sizes[parts[i + 1]] = len(parts[i + 2].strip())
 
-    short = [(n, sizes.get(n, 0), lo) for n, lo in sorted(SECTION_MIN.items())
-             if sizes.get(n, 0) < lo]
     figures = text.count("![")
     total = sum(sizes.values())
 
+    # 최소에 조금 못 미치는 것으로는 멈추지 않는다. 86자 모자란 절 하나를 채우려고
+    # 다시 쓰다가 회차가 끝난 일이 있었다. 한 절이 눈에 띄게 비었거나 합계가 모자랄 때만
+    # 멈춘다. 쪽수가 모자라는지는 합계가 말해 준다.
+    TOLERANCE = 0.85
+    short = [(n, sizes.get(n, 0), lo) for n, lo in sorted(SECTION_MIN.items())
+             if sizes.get(n, 0) < lo * TOLERANCE]
+    near = [(n, sizes.get(n, 0), lo) for n, lo in sorted(SECTION_MIN.items())
+            if lo * TOLERANCE <= sizes.get(n, 0) < lo]
+    if near:
+        print("최소에 조금 못 미치는 절 (멈추지 않는다. 이대로 둬도 된다):", file=sys.stderr)
+        for n, got, lo in near:
+            print(f"    {n}절: {got:,}자 (최소 {lo:,}자)", file=sys.stderr)
+
     problems = []
     if short:
-        problems.append("분량이 모자란 절:")
+        problems.append("분량이 눈에 띄게 모자란 절:")
         for n, got, lo in short:
             problems.append(f"    {n}절: {got:,}자 (최소 {lo:,}자, {lo - got:,}자 모자람)")
+    if total < TOTAL_MIN:
+        problems.append(
+            f"  본문 합계가 {total:,}자다. {TOTAL_MIN:,}자는 넘겨야 쪽수가 찬다."
+        )
     if figures < FIGURE_MIN:
         problems.append(f"  그림이 {figures}장이다. {FIGURE_MIN}장을 모두 넣어야 한다.")
 
