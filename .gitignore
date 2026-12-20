@@ -36,3 +36,9 @@ report/trim_round_*.log
 
 # s10_docx.py 가 치워 둔 지난 회차 제출본. 기록이 아니라 치워 둔 것이므로 올리지 않는다.
 experiment/report_build/report_previous.pdf
+
+# s12_trim.py 와 s13_section.py 가 남기는 회차 기록과 되돌림용 사본.
+# report/ 에는 제출물 하나만 둔다. 기록은 experiment/ 아래 manifest 에도 남는다.
+report/report.md.bak
+report/trim_result.json
+report/section_rewrite.json
