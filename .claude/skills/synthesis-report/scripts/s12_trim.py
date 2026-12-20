@@ -38,7 +38,7 @@ from common import (  # noqa: E402
     write_json,
 )
 from s8_harness import resolve_harness_exe, windows_cmd_wrapper  # noqa: E402
-from s10_docx import SECTION_MAX, TOTAL_MAX  # noqa: E402
+from s10_docx import BLOCKING_SECTIONS, SECTION_MAX, TOTAL_MAX  # noqa: E402
 
 # SKILL.md 의 절별 예산과 같은 값이다. 한쪽을 고치면 다른 쪽도 고친다.
 # 줄일 목표는 검사기가 정한 상한 그대로다. 제 표를 따로 두지 않는다.
@@ -212,7 +212,13 @@ def main() -> int:
         for title, body in split_sections(text):
             n = section_number(title)
             budget = SECTION_BUDGETS.get(n)
-            if budget and len(body) > budget * 1.1:
+            if not budget:
+                continue
+            # 10%의 여유는 조금 넘친 절까지 다시 쓰게 해 애꿎게 흔들지 않으려는 것이다.
+            # 그러나 멈추게 하는 절에는 여유가 없다. 한 자만 넘어도 검사가 멈추므로,
+            # 봐주면 줄이기는 할 일이 없다고 끝나고 검사는 여전히 멈춰 있다.
+            slack = 1.0 if n in BLOCKING_SECTIONS else 1.1
+            if len(body) > budget * slack:
                 over_sections.append((title, len(body), budget))
         over_sections.sort(key=lambda x: x[1] - x[2], reverse=True)
 
