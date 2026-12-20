@@ -103,7 +103,7 @@ SECTION_MIN = {
 # s11_pages.py 가 내보낸 PDF 를 세어 한다. 여기서는 어느 절이 부푼 것인지 알려만 준다.
 SECTION_MAX = {
     "1": 2600, "2": 5400, "3": 4800, "4": 5000, "5": 2800,
-    "6": 9800, "7": 1300, "8": 3400, "9": 2600,
+    "6": 9800, "7": 1800, "8": 3400, "9": 2600,
 }
 FIGURE_MIN = 7
 
@@ -196,6 +196,63 @@ def check_section6_items(section_text):
     return missing
 
 
+def check_personal_paths(text):
+    """보고서에 개인 절대경로가 남았으면 어느 줄인지 모아 돌려준다.
+
+    받는 사람의 기계에는 없는 자리다. 경로를 보고서에 적어야 할 때는 저장소 기준
+    상대경로로 적는다. 프로그램 자리는 `config.json` 의 `paths` 항목이 담당한다고만
+    적고 실제 자리는 적지 않는다.
+
+    슬래시 방향을 둘 다 본다. `C:\\Users` 만 찾던 검사를 `C:/Users/...` 로 적은 회차가
+    그대로 지나간 일이 있었다.
+    """
+    import re as _re
+
+    pattern = _re.compile(r"[A-Za-z]:[\\/]+(Users|사용자)[\\/]+[^\s`'\")\]]+")
+    found = []
+    for n, line in enumerate(text.splitlines(), 1):
+        for m in pattern.finditer(line):
+            found.append((n, m.group(0)))
+    return found
+
+
+def check_route_names(text, repo_root):
+    """경로에 나오는 물질의 이름이 보고서에 실제로 쓰였는지 본다.
+
+    이름은 `episuite_lookup.csv` 의 `name_ko` 칸에서만 가져온다. 그 이름이 보고서에
+    한 번도 없으면, 보고서가 그 물질을 다른 이름으로 부르고 있다는 뜻이다. SMILES 를
+    눈대중으로 읽어 `Sc1ccccc1Br` 을 '2-브로모싸이오펜' 이라고 적은 회차가 있었다.
+    SMILES 는 맞는데 이름만 틀려서, 보고서를 읽어서는 어느 물질인지 알 수 없었다.
+
+    돌려주는 것은 (표적, 단계, 자리, 있어야 할 이름) 의 목록이다.
+    """
+    import csv as _csv
+
+    missing = []
+    for sheet in sorted((repo_root / "experiment").glob("*/episuite_lookup.csv")):
+        key = sheet.parent.name
+        try:
+            with sheet.open(encoding="utf-8-sig", newline="") as f:
+                rows = list(_csv.DictReader(f))
+        except OSError:
+            continue
+        for r in rows:
+            name = (r.get("name_ko") or "").strip()
+            step = (r.get("step") or "?").strip()
+            role = (r.get("role") or "?").strip()
+            if not name:
+                missing.append((key, step, role, "(name_ko 칸이 비어 있다)"))
+                continue
+            if name in text:
+                continue
+            # 중간체를 'N단계 생성물' 이라고만 부르는 것은 틀린 이름이 아니다. 반응물은
+            # 다르다. 플라스크에 무엇을 넣는지가 이름으로만 전해지므로 이름을 적어야 한다.
+            if "product" in role.lower() and f"{step}단계 생성물" in text:
+                continue
+            missing.append((key, step, role, name))
+    return missing
+
+
 def check_writer_directions(text):
     """지침이 글 쓰는 쪽에 한 말이 보고서에 남았으면 어느 줄인지 모아 돌려준다.
 
@@ -218,8 +275,11 @@ def check_writer_directions(text):
     return sorted(found)
 
 
-TOTAL_MAX = 42000   # 본문 합계 상한. 넘으면 멈춘다. 워드로 내보내 쪽수를 세기 전에 잡는
+TOTAL_MAX = 40000   # 본문 합계 상한. 넘으면 멈춘다. 워드로 내보내 쪽수를 세기 전에 잡는
                     # 편이 싸다. 실측으로 60,512자가 24쪽, 43,082자도 24쪽이었다.
+                    # 41,611자는 꼭 20쪽이었다. 제한과 같아 한 줄만 늘어도 넘친다.
+                    # 35,989자가 18쪽이었으니 한 쪽에 2,800자쯤이다. 40,000자면 19쪽대에
+                    # 머문다. 절별 상한의 합(38,200자)보다 조금 높게 두었다.
 TOTAL_MIN = 30000   # 본문 합계. 절별 최소의 합(32,500)보다 조금 낮게 두어, 절 사이에
                     # 분량이 달리 나뉘어도 통과하게 한다. 실측으로 35,033자가 18쪽이었다.
 
@@ -309,6 +369,28 @@ def check_substance(text, source):
             for name, item_source in missing:
                 problems.append(f"    {name} — {item_source} 의 수치를 본문에 옮긴다")
 
+    paths = check_personal_paths(text)
+    if paths:
+        problems.append("개인 절대경로가 보고서에 남았다. 받는 사람의 기계에는 없는 자리다:")
+        for n, hit in paths:
+            problems.append(f"    {n}째 줄 '{hit}'")
+        problems.append(
+            "    저장소 기준 상대경로로 적거나, 프로그램 자리는 config.json 의 paths 가"
+            " 담당한다고만 적는다."
+        )
+
+    wrong_names = check_route_names(text, REPO_ROOT)
+    if wrong_names:
+        problems.append(
+            "경로 물질의 이름이 보고서에 없다. 다른 이름으로 부르고 있는 것이다:"
+        )
+        for key, step, role, name in wrong_names:
+            problems.append(f"    {key} {step}단계 {role} → '{name}' 이라고 적는다")
+        problems.append(
+            "    물질 이름은 experiment/<표적>/episuite_lookup.csv 의 name_ko 칸에서"
+            " 가져온다. SMILES 를 보고 이름을 짓지 않는다."
+        )
+
     directed = check_writer_directions(text)
     if directed:
         problems.append(
@@ -334,6 +416,20 @@ def check_substance(text, source):
               file=sys.stderr)
         for n, got, hi in over:
             print(f"    {n}절: {got:,}자 (최대 {hi:,}자, {got - hi:,}자 넘음)", file=sys.stderr)
+
+    # 7절(재현 방법)과 9절(참고문헌)은 걸린 점수가 없다. 그런데도 부풀면 쪽수만 먹고,
+    # 점수가 걸린 절을 줄여야 20쪽에 맞게 된다. 그래서 이 두 절만 상한을 넘으면 멈춘다.
+    # 7절에 4,360자를 쓴 회차와 3,064자를 쓴 회차가 있었고, 뒤엣것이 20쪽을 꽉 채웠다.
+    bloated = [(n, sizes.get(n, 0), SECTION_MAX[n]) for n in ("7", "9")
+               if sizes.get(n, 0) > SECTION_MAX[n]]
+    if bloated:
+        problems.append("점수가 걸리지 않은 절이 예산을 넘었다. 쪽수만 먹는다:")
+        for n, got, hi in bloated:
+            problems.append(f"    {n}절: {got:,}자 (최대 {hi:,}자, {got - hi:,}자 넘음)")
+        problems.append(
+            "    7절은 환경과 실행 순서만, 9절은 실제로 쓴 출처만 적는다. 설명을 덧붙이지"
+            " 않는다. 줄인 만큼을 점수가 걸린 2·3·4·6절에 쓴다."
+        )
 
     if problems:
         raise MissingResource(

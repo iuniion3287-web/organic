@@ -222,7 +222,14 @@ python skill/synthesis-report/scripts/s6_episuite.py vortioxetine --template
 
 나온 `experiment/<표적키>/episuite_lookup.csv` 를 https://episuite.dev 에서
 CAS 번호나 이름으로 찾아 녹는점·끓는점 칸을 채운다. 실측값이 있으면 실측을 쓰고,
-어느 모델이 낸 값인지 `mp_source`, `bp_source` 에 적는다. 그다음:
+어느 모델이 낸 값인지 `mp_source`, `bp_source` 에 적는다.
+
+**`name_ko` 칸도 함께 채운다.** 보고서가 쓰는 물질 이름이 이 칸에서만 나온다. 비워 두면
+보고서를 쓰는 모델이 SMILES 를 눈대중으로 읽어 이름을 지어낸다. `Sc1ccccc1Br` 을
+'2-브로모싸이오펜' 이라고 적은 회차가 있었다. 황이 고리 안에 든 싸이오펜과 고리에 붙은
+벤젠싸이올은 다른 물질이다. 같은 칸의 `name_en` 을 한글로 옮겨 적으면 된다.
+
+그다음:
 
 ```
 python skill/synthesis-report/scripts/s6_episuite.py vortioxetine

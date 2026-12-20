@@ -88,17 +88,6 @@
       ]
     },
     {
-      "step": "s6_episuite",
-      "status": "ok",
-      "at": "2026-12-17T16:47:58+09:00",
-      "n_molecules": 3,
-      "n_filled": 3,
-      "error": null,
-      "outputs": [
-        "experiment/celecoxib/episuite.json"
-      ]
-    },
-    {
       "step": "s14_geom3d",
       "status": "ok",
       "at": "2026-12-20T19:47:40+09:00",
@@ -106,7 +95,18 @@
       "measured": 4,
       "skipped": 0,
       "sites": 6
+    },
+    {
+      "step": "s6_episuite",
+      "status": "ok",
+      "at": "2026-12-20T20:20:57+09:00",
+      "n_molecules": 3,
+      "n_filled": 3,
+      "error": null,
+      "outputs": [
+        "experiment/celecoxib/episuite.json"
+      ]
     }
   ],
-  "updated": "2026-12-20T19:47:40+09:00"
+  "updated": "2026-12-20T20:20:57+09:00"
 }

@@ -73,17 +73,6 @@
       ]
     },
     {
-      "step": "s6_episuite",
-      "status": "ok",
-      "at": "2026-12-17T16:47:58+09:00",
-      "n_molecules": 5,
-      "n_filled": 5,
-      "error": null,
-      "outputs": [
-        "experiment/vortioxetine/episuite.json"
-      ]
-    },
-    {
       "step": "s1_route",
       "status": "failed",
       "at": "2026-12-18T00:17:24+09:00",
@@ -97,7 +86,18 @@
       "measured": 7,
       "skipped": 0,
       "sites": 9
+    },
+    {
+      "step": "s6_episuite",
+      "status": "ok",
+      "at": "2026-12-20T20:20:57+09:00",
+      "n_molecules": 5,
+      "n_filled": 5,
+      "error": null,
+      "outputs": [
+        "experiment/vortioxetine/episuite.json"
+      ]
     }
   ],
-  "updated": "2026-12-20T19:47:38+09:00"
+  "updated": "2026-12-20T20:20:57+09:00"
 }

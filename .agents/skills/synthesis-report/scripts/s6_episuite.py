@@ -45,9 +45,13 @@ from common import (  # noqa: E402
 )
 
 COLUMNS = [
-    "step", "role", "name_en", "smiles", "inchikey",
+    "step", "role", "name_en", "name_ko", "smiles", "inchikey",
     "cas", "mp_C", "bp_C", "mp_source", "bp_source", "note",
 ]
+# name_ko 는 사람이 채운다. 보고서가 쓰는 물질 이름이 여기서만 나오게 하려는 것이다.
+# 비워 두면 보고서를 쓰는 모델이 SMILES 를 눈대중으로 읽어 이름을 지어낸다. 실제로
+# `Sc1ccccc1Br` 을 '2-브로모싸이오펜' 이라고 적은 회차가 있었다. 황이 고리 안에 든
+# 싸이오펜과 고리에 붙은 벤젠싸이올은 다른 물질이고, 그 이름이 보고서 여섯 절에 퍼졌다.
 
 
 def inchikey(smiles: str) -> str:
