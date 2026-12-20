@@ -104,6 +104,16 @@ SECTION_MAX = {
 }
 FIGURE_MIN = 7
 
+# 문서 맨 위의 제목. 지침 '절 제목은 이 모양 그대로 쓴다' 에 적힌 것과 같은 줄이다.
+# 회차마다 제목을 새로 지으면 같은 스킬로 만든 보고서인지 가릴 수 없다. 실제로
+# '합성 경로·반응조건·산출율 예측 보고서' 로 줄여 쓴 회차가 있었다.
+DOC_TITLE = "합성경로·반응조건·산출율 예측 모델 평가 보고서"
+
+# 이 스킬이 갖추어 둔 것 말고 보고서를 만들거나 검사하려고 새로 만든 파일이다.
+# 받는 사람에게는 없는 파일이고, 루트에 돌릴 수 있어 보이는 파일이 여럿이면
+# 어느 것이 진짜인지 흐려진다. 검사는 이 스크립트가 한다.
+KNOWN_ROOT_SCRIPTS = {"s00_bootstrap.py"}
+
 # 지침에서만 쓰는 말이다. 보고서에 그대로 실리면 읽는 사람이 모르는 말이 된다.
 # 사람이 보고서 글을 고쳐 지웠더니 다시 생성할 때 그대로 되살아나서, 여기서 검사한다.
 # (낱말, 대신 쓸 말) — 지침 '지침 문장을 보고서에 옮기지 않는다' 의 표와 같은 값이다.
@@ -180,11 +190,33 @@ def check_substance(text, source):
     if figures < FIGURE_MIN:
         problems.append(f"  그림이 {figures}장이다. {FIGURE_MIN}장을 모두 넣어야 한다.")
 
+    title = ""
+    for line in text.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            break
+    if title != DOC_TITLE:
+        problems.append(
+            "맨 위의 제목이 정해진 줄과 다르다."
+            + (f" 지금: '{title}'" if title else " 제목 줄이 없다.")
+            + f"\n    이 한 줄로 고친다 → # {DOC_TITLE}"
+        )
+
     leaked = check_internal_terms(text)
     if leaked:
         problems.append("보고서에 남은 지침 용어:")
         for n, word, instead in leaked:
             problems.append(f"    {n}째 줄 '{word}' → {instead}")
+
+    stray = sorted(p.name for p in REPO_ROOT.glob("*.py")
+                   if p.name not in KNOWN_ROOT_SCRIPTS)
+    if stray:
+        print("네가 만든 것으로 보이는 파일이 저장소 루트에 있다 (멈추지는 않는다):",
+              file=sys.stderr)
+        for name in stray:
+            print(f"    {name}", file=sys.stderr)
+        print("    보고서를 만들거나 검사하는 일은 이 스크립트가 한다. 지우고 넘어간다.",
+              file=sys.stderr)
 
     over = [(n, sizes.get(n, 0), hi) for n, hi in sorted(SECTION_MAX.items())
             if sizes.get(n, 0) > hi]
