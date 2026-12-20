@@ -97,7 +97,16 @@
       "outputs": [
         "experiment/celecoxib/episuite.json"
       ]
+    },
+    {
+      "step": "s14_geom3d",
+      "status": "ok",
+      "at": "2026-12-20T19:47:40+09:00",
+      "output": "experiment/celecoxib/geom3d.json",
+      "measured": 4,
+      "skipped": 0,
+      "sites": 6
     }
   ],
-  "updated": "2026-12-17T16:47:58+09:00"
+  "updated": "2026-12-20T19:47:40+09:00"
 }

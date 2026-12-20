@@ -1,0 +1,29 @@
+TITLE     step1_reactant2  Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1
+REMARK    MOPAC PM6 COSMO(water) 로 최적화한 구조. 좌표 단위 Å.
+REMARK    이 파일은 보기 위한 것이다. 접근성 수치는 geom3d.json 에 있다.
+HETATM    1 C   LIG A   1      -4.450  -0.234   0.023  1.00  0.00           C
+HETATM    2 C   LIG A   1      -2.974  -0.073   0.103  1.00  0.00           C
+HETATM    3 C   LIG A   1      -2.401   1.211   0.153  1.00  0.00           C
+HETATM    4 C   LIG A   1      -1.020   1.360   0.218  1.00  0.00           C
+HETATM    5 C   LIG A   1      -0.176   0.230   0.233  1.00  0.00           C
+HETATM    6 C   LIG A   1       1.276   0.460   0.312  1.00  0.00           C
+HETATM    7 O   LIG A   1       1.761   1.579   0.405  1.00  0.00           O
+HETATM    8 C   LIG A   1       2.199  -0.740   0.288  1.00  0.00           C
+HETATM    9 C   LIG A   1       3.646  -0.399   0.329  1.00  0.00           C
+HETATM   10 O   LIG A   1       4.439  -0.753   1.159  1.00  0.00           O
+HETATM   11 C   LIG A   1       4.189   0.485  -0.853  1.00  0.00           C
+HETATM   12 F   LIG A   1       5.308  -0.018  -1.394  1.00  0.00           F
+HETATM   13 F   LIG A   1       3.372   0.662  -1.897  1.00  0.00           F
+HETATM   14 F   LIG A   1       4.529   1.725  -0.476  1.00  0.00           F
+HETATM   15 C   LIG A   1      -0.751  -1.053   0.180  1.00  0.00           C
+HETATM   16 C   LIG A   1      -2.133  -1.201   0.116  1.00  0.00           C
+HETATM   17 H   LIG A   1      -4.998   0.587   0.508  1.00  0.00           H
+HETATM   18 H   LIG A   1      -4.787  -0.255  -1.028  1.00  0.00           H
+HETATM   19 H   LIG A   1      -4.804  -1.170   0.482  1.00  0.00           H
+HETATM   20 H   LIG A   1      -3.043   2.094   0.140  1.00  0.00           H
+HETATM   21 H   LIG A   1      -0.576   2.361   0.258  1.00  0.00           H
+HETATM   22 H   LIG A   1       1.946  -1.422   1.148  1.00  0.00           H
+HETATM   23 H   LIG A   1       1.986  -1.395  -0.603  1.00  0.00           H
+HETATM   24 H   LIG A   1      -0.121  -1.947   0.189  1.00  0.00           H
+HETATM   25 H   LIG A   1      -2.568  -2.202   0.076  1.00  0.00           H
+END

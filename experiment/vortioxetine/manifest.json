@@ -88,7 +88,16 @@
       "status": "failed",
       "at": "2026-12-18T00:17:24+09:00",
       "error": "aizynthfinder 를 불러올 수 없다. README.md 의 환경 설치를 먼저 끝낸다. 원본 오류: No module named 'onnxruntime'"
+    },
+    {
+      "step": "s14_geom3d",
+      "status": "ok",
+      "at": "2026-12-20T19:47:38+09:00",
+      "output": "experiment/vortioxetine/geom3d.json",
+      "measured": 7,
+      "skipped": 0,
+      "sites": 9
     }
   ],
-  "updated": "2026-12-18T00:17:24+09:00"
+  "updated": "2026-12-20T19:47:38+09:00"
 }

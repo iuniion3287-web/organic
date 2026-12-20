@@ -1,0 +1,17 @@
+TITLE     step1_reactant1  Sc1ccccc1Br
+REMARK    MOPAC PM6 COSMO(water) 로 최적화한 구조. 좌표 단위 Å.
+REMARK    이 파일은 보기 위한 것이다. 접근성 수치는 geom3d.json 에 있다.
+HETATM    1 S   LIG A   1       2.675  -0.729  -0.604  1.00  0.00           S
+HETATM    2 C   LIG A   1       1.010  -0.264  -0.264  1.00  0.00           C
+HETATM    3 C   LIG A   1       0.070  -1.245  -0.619  1.00  0.00           C
+HETATM    4 C   LIG A   1      -1.282  -1.050  -0.339  1.00  0.00           C
+HETATM    5 C   LIG A   1      -1.706   0.127   0.289  1.00  0.00           C
+HETATM    6 C   LIG A   1      -0.777   1.111   0.630  1.00  0.00           C
+HETATM    7 C   LIG A   1       0.582   0.911   0.353  1.00  0.00           C
+HETATM    8 Br  LIG A   1       1.774   2.321   0.868  1.00  0.00          Br
+HETATM    9 H   LIG A   1       3.293   0.481  -0.663  1.00  0.00           H
+HETATM   10 H   LIG A   1       0.387  -2.166  -1.118  1.00  0.00           H
+HETATM   11 H   LIG A   1      -2.012  -1.818  -0.610  1.00  0.00           H
+HETATM   12 H   LIG A   1      -2.765   0.276   0.513  1.00  0.00           H
+HETATM   13 H   LIG A   1      -1.120   2.030   1.116  1.00  0.00           H
+END

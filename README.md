@@ -203,9 +203,12 @@ python skill/synthesis-report/scripts/s3_yield.py  vortioxetine
 python skill/synthesis-report/scripts/s4_depict.py vortioxetine
 python skill/synthesis-report/scripts/s5_mopac.py  vortioxetine
 python skill/synthesis-report/scripts/s7_synthex.py vortioxetine --no-completion
+python skill/synthesis-report/scripts/s14_geom3d.py vortioxetine
 ```
 
 `celecoxib` 도 같은 순서로 돌린다.
+`s14_geom3d.py` 는 `s5_mopac.py` 가 최적화한 구조를 읽어 반응 자리의 3차원 접근성을
+잰다. 모델을 새로 돌리지 않으므로 몇 초면 끝나고, 반드시 `s5_mopac.py` 뒤에 돌린다.
 각 단계는 `experiment/<표적키>/manifest.json` 에 성공·실패를 남긴다.
 
 ### 사람 손이 필요한 단계

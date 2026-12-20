@@ -1,0 +1,146 @@
+{
+  "target": "celecoxib",
+  "measures": {
+    "buried_volume_percent": "반응 자리를 가운데로 한 반지름 3.5 Å 공 안에서 다른 원자의 반데르발스 부피가 차지하는 비율. 격자 0.1 Å. 가운데 원자 제 부피는 세지 않는다. 높을수록 자리가 막혀 있다.",
+    "accessible_surface_A2": "반지름 1.4 Å 공을 반응 자리 둘레에 굴렸을 때 그 공이 닿는 넓이 (Å²). Shrake–Rupley, 점 4096 개. 반응물이 닿을 수 있는 넓이이므로 클수록 자리가 열려 있다. 0 이면 완전히 덮여 있다.",
+    "exposed_fraction_percent": "그 넓이가 이 원자의 온 표면 중 몇 %인지. 원소마다 반지름이 달라 넓이만 견주면 큰 원자가 유리해 보이므로 몫도 함께 적는다.",
+    "nearest_nonbonded_heavy_atom": "반응 자리에 가장 가까운, 붙어 있지 않은 무거운 원자까지의 거리."
+  },
+  "geometry_source": "MOPAC PM6 COSMO(water) 가 최적화한 구조. *_pm6.out 의 마지막 CARTESIAN COORDINATES 토막.",
+  "not_dsv": "Discovery Studio Visualizer 로 잰 값이 아니다. DSV 는 구조를 눈으로 보는 프로그램이고 이 수치를 내놓지 않는다. 같은 구조를 geom3d/*.pdb 로 내보냈으므로 DSV 로 열어 볼 수 있다. 보고서에는 MOPAC 최적화 구조에서 쟀다고 적는다.",
+  "caveats": [
+    "PM6 는 반경험적 방법이다. 좌표는 추정이며 결정 구조가 아니다.",
+    "홑분자를 따로 최적화한 구조다. 반응물이 만나 생기는 변형은 들어 있지 않다.",
+    "접근성은 반응 속도가 아니다. 자리가 열려 있어도 전자적 이유로 느릴 수 있다."
+  ],
+  "molecule_count": 4,
+  "measured_count": 4,
+  "skipped_count": 0,
+  "site_count": 6,
+  "molecules": [
+    {
+      "label": "celecoxib",
+      "smiles": "CC1=CC=C(C=C1)C2=CC(=NN2C3=CC=C(C=C3)S(=O)(=O)N)C(F)(F)F",
+      "pm6_out": "experiment/celecoxib/mopac/celecoxib_pm6.out",
+      "atom_count": 40,
+      "sites": [
+        {
+          "site": "sulfonamide_nitrogen",
+          "role": "설폰아마이드 질소",
+          "atom_index_1based": 22,
+          "element": "N",
+          "buried_volume_percent": 35.0,
+          "accessible_surface_A2": 8.44,
+          "exposed_fraction_percent": 7.71,
+          "nearest_nonbonded_heavy_atom": {
+            "distance_A": 2.54,
+            "atom_index_1based": 20,
+            "element": "O"
+          }
+        }
+      ],
+      "status": "ok",
+      "pdb": "experiment/celecoxib/geom3d/celecoxib.pdb"
+    },
+    {
+      "label": "step1_reactant1",
+      "smiles": "NNc1ccc(S(N)(=O)=O)cc1",
+      "pm6_out": "experiment/celecoxib/mopac/step1_reactant1_pm6.out",
+      "atom_count": 21,
+      "sites": [
+        {
+          "site": "primary_amine_nitrogen",
+          "role": "일차 아민 질소. C–N 결합을 새로 만드는 자리다",
+          "atom_index_1based": 1,
+          "element": "N",
+          "buried_volume_percent": 27.46,
+          "accessible_surface_A2": 18.18,
+          "exposed_fraction_percent": 16.63,
+          "nearest_nonbonded_heavy_atom": {
+            "distance_A": 2.426,
+            "atom_index_1based": 3,
+            "element": "C"
+          }
+        },
+        {
+          "site": "sulfonamide_nitrogen",
+          "role": "설폰아마이드 질소",
+          "atom_index_1based": 8,
+          "element": "N",
+          "buried_volume_percent": 34.44,
+          "accessible_surface_A2": 11.08,
+          "exposed_fraction_percent": 10.13,
+          "nearest_nonbonded_heavy_atom": {
+            "distance_A": 2.555,
+            "atom_index_1based": 10,
+            "element": "O"
+          }
+        }
+      ],
+      "status": "ok",
+      "pdb": "experiment/celecoxib/geom3d/step1_reactant1.pdb"
+    },
+    {
+      "label": "step1_reactant2",
+      "smiles": "Cc1ccc(C(=O)CC(=O)C(F)(F)F)cc1",
+      "pm6_out": "experiment/celecoxib/mopac/step1_reactant2_pm6.out",
+      "atom_count": 25,
+      "sites": [
+        {
+          "site": "carbonyl_carbon",
+          "role": "카보닐 탄소. 축합 반응에서 친핵체가 달려드는 자리다",
+          "atom_index_1based": 6,
+          "element": "C",
+          "buried_volume_percent": 53.28,
+          "accessible_surface_A2": 3.42,
+          "exposed_fraction_percent": 2.83,
+          "nearest_nonbonded_heavy_atom": {
+            "distance_A": 2.468,
+            "atom_index_1based": 4,
+            "element": "C"
+          }
+        },
+        {
+          "site": "carbonyl_carbon",
+          "role": "카보닐 탄소. 축합 반응에서 친핵체가 달려드는 자리다",
+          "atom_index_1based": 9,
+          "element": "C",
+          "buried_volume_percent": 48.34,
+          "accessible_surface_A2": 2.18,
+          "exposed_fraction_percent": 1.81,
+          "nearest_nonbonded_heavy_atom": {
+            "distance_A": 2.424,
+            "atom_index_1based": 12,
+            "element": "F"
+          }
+        }
+      ],
+      "status": "ok",
+      "pdb": "experiment/celecoxib/geom3d/step1_reactant2.pdb"
+    },
+    {
+      "label": "step1_product",
+      "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "pm6_out": "experiment/celecoxib/mopac/step1_product_pm6.out",
+      "atom_count": 40,
+      "sites": [
+        {
+          "site": "sulfonamide_nitrogen",
+          "role": "설폰아마이드 질소",
+          "atom_index_1based": 20,
+          "element": "N",
+          "buried_volume_percent": 34.93,
+          "accessible_surface_A2": 7.58,
+          "exposed_fraction_percent": 6.93,
+          "nearest_nonbonded_heavy_atom": {
+            "distance_A": 2.534,
+            "atom_index_1based": 22,
+            "element": "O"
+          }
+        }
+      ],
+      "status": "ok",
+      "pdb": "experiment/celecoxib/geom3d/step1_product.pdb"
+    }
+  ]
+}
