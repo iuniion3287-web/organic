@@ -38,11 +38,16 @@ from common import (  # noqa: E402
     write_json,
 )
 from s8_harness import resolve_harness_exe, windows_cmd_wrapper  # noqa: E402
+from s10_docx import SECTION_MAX, TOTAL_MAX  # noqa: E402
 
 # SKILL.md 의 절별 예산과 같은 값이다. 한쪽을 고치면 다른 쪽도 고친다.
-SECTION_BUDGETS = {
-    "1": 2000, "2": 4500, "3": 3200, "4": 3200, "5": 4200, "6": 5400, "7": 1500, "8": 3000,
-}
+# 줄일 목표는 검사기가 정한 상한 그대로다. 제 표를 따로 두지 않는다.
+#
+# 따로 두었더니 두 표가 어긋났다. 이 표는 5절을 4,200자까지 봐주는데 s10_docx.py 는
+# 2,800자에서 멈추었고, 9절은 이 표에 아예 없어서 3,083자가 되어도 줄일 대상이 되지
+# 않았다. 그래서 줄이기를 돌려도 검사를 통과할 수 없는 자리가 생겼다. 한 회차가
+# 거기서 맴돌았다.
+SECTION_BUDGETS = dict(SECTION_MAX)
 
 TRIM_ONE_SECTION = (
     "report/_trim_in.md 를 읽어라. 보고서의 한 절만 떼어 둔 파일이다.\n"
@@ -183,12 +188,23 @@ def main() -> int:
     env["UPSTAGE_API_KEY"] = key
     env["PYTHONUTF8"] = "1"
 
+    def over_budget() -> bool:
+        """아직 줄일 일이 남았는가. 쪽수와 본문 합계를 둘 다 본다.
+
+        쪽수만 보면 안 된다. s10_docx.py 는 본문 합계가 TOTAL_MAX 를 넘으면 쪽수를 세기도
+        전에 멈춘다. 그때 쪽수는 제한 안이라서, 쪽수만 보는 줄이기는 할 일이 없다고 여기고
+        그냥 끝난다. 검사는 여전히 멈춰 있다.
+        """
+        return (state["pages"] > args.limit
+                or len(source.read_text(encoding="utf-8")) > TOTAL_MAX)
+
     state = measure(args.limit)
-    print(f"처음: {state['pages']}쪽 (제한 {args.limit}쪽), 본문 {len(source.read_text(encoding='utf-8'))}자")
+    print(f"처음: {state['pages']}쪽 (제한 {args.limit}쪽), "
+          f"본문 {len(source.read_text(encoding='utf-8'))}자 (상한 {TOTAL_MAX}자)")
 
     attempts: list[dict] = []
     for round_no in range(1, args.max_rounds + 1):
-        if state["pages"] <= args.limit:
+        if not over_budget():
             break
 
         text = source.read_text(encoding="utf-8")
@@ -252,10 +268,13 @@ def main() -> int:
         state = measure(args.limit)
         print(f"    → {state['pages']}쪽")
 
-    within = state["pages"] <= args.limit
+    chars_now = len(source.read_text(encoding="utf-8"))
+    within = not over_budget()
     result = {
         "limit": args.limit,
         "final_pages": state["pages"],
+        "total_max": TOTAL_MAX,
+        "final_chars": chars_now,
         "within_limit": within,
         "section_budgets": SECTION_BUDGETS,
         "attempts": attempts,
@@ -272,7 +291,8 @@ def main() -> int:
         n_section_edits=len(attempts), outputs=[rel(path)],
     ))
 
-    print(f"\n최종 {state['pages']}쪽 / 제한 {args.limit}쪽 — {'제한 안' if within else '제한 초과'}")
+    print(f"\n최종 {state['pages']}쪽 / 제한 {args.limit}쪽, "
+          f"본문 {chars_now}자 / 상한 {TOTAL_MAX}자 — {'제한 안' if within else '제한 초과'}")
     return 0 if within else 1
 
 
