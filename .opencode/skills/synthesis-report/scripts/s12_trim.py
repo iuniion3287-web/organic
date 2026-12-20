@@ -143,15 +143,27 @@ def check_and_splice(source: Path, sections: list, idx: int, title: str,
 
 
 def measure(limit: int) -> dict:
-    """현재 보고서를 워드로 변환해 쪽수를 잰다."""
+    """현재 보고서를 워드로 변환해 쪽수를 잰다. 못 재면 못 쟀다고 돌려준다.
+
+    쪽수를 못 재는 것이 여기서는 흔한 일이고, 멈출 까닭이 아니다. s10_docx.py 는 검사에
+    걸리면 워드를 내놓지 않고, 워드가 없으면 s11_pages.py 는 쪽수를 셀 수 없다. 그런데
+    s10_docx.py 가 걸렸을 때 내놓는 말이 바로 '이 스크립트를 돌려라' 다. 쪽수를 요구하고
+    멈추면, 줄이라고 보낸 스크립트가 줄이지 않고 되돌아가는 셈이다. 실제로 그랬다.
+
+    쪽수가 없어도 줄일 거리는 안다. 절마다 글자 수와 상한이 있고 본문 합계 상한도 있다.
+    쪽수는 다 줄인 뒤 s11_pages.py 가 재면 된다. 쪽수를 짐작해 적지는 않는다.
+    """
     py = sys.executable
     here = Path(__file__).parent
+    count_file = REPO_ROOT / "report" / "page_count.json"
+    if count_file.exists():
+        count_file.unlink()
     for script, extra in (("s10_docx.py", []), ("s11_pages.py", ["--limit", str(limit)])):
         subprocess.run([py, str(here / script), *extra], cwd=str(REPO_ROOT),
                        capture_output=True, text=True, timeout=1800)
-    count_file = REPO_ROOT / "report" / "page_count.json"
     if not count_file.exists():
-        raise MissingResource("쪽수를 재지 못했다. s11_pages.py 가 워드를 못 띄웠을 수 있다.")
+        return {"pages": None,
+                "note": "쪽수를 재지 못했다. s10_docx.py 가 검사에 걸려 워드가 없다."}
     return read_json(count_file)
 
 
@@ -195,11 +207,17 @@ def main() -> int:
         전에 멈춘다. 그때 쪽수는 제한 안이라서, 쪽수만 보는 줄이기는 할 일이 없다고 여기고
         그냥 끝난다. 검사는 여전히 멈춰 있다.
         """
-        return (state["pages"] > args.limit
-                or len(source.read_text(encoding="utf-8")) > TOTAL_MAX)
+        pages = state.get("pages")
+        if pages is not None and pages > args.limit:
+            return True
+        return len(source.read_text(encoding="utf-8")) > TOTAL_MAX
 
     state = measure(args.limit)
-    print(f"처음: {state['pages']}쪽 (제한 {args.limit}쪽), "
+    def pages_str(st: dict) -> str:
+        p = st.get("pages")
+        return f"{p}쪽" if p is not None else "쪽수 아직 못 잼"
+
+    print(f"처음: {pages_str(state)} (제한 {args.limit}쪽), "
           f"본문 {len(source.read_text(encoding='utf-8'))}자 (상한 {TOTAL_MAX}자)")
 
     attempts: list[dict] = []
@@ -272,7 +290,8 @@ def main() -> int:
                 f.unlink()
 
         state = measure(args.limit)
-        print(f"    → {state['pages']}쪽")
+        print(f"    → {pages_str(state)}, "
+              f"본문 {len(source.read_text(encoding='utf-8'))}자")
 
     chars_now = len(source.read_text(encoding="utf-8"))
     within = not over_budget()
@@ -297,8 +316,11 @@ def main() -> int:
         n_section_edits=len(attempts), outputs=[rel(path)],
     ))
 
-    print(f"\n최종 {state['pages']}쪽 / 제한 {args.limit}쪽, "
+    print(f"\n최종 {pages_str(state)} / 제한 {args.limit}쪽, "
           f"본문 {chars_now}자 / 상한 {TOTAL_MAX}자 — {'제한 안' if within else '제한 초과'}")
+    if within and state.get("pages") is None:
+        print("    분량은 상한 안에 들었다. 쪽수는 s10_docx.py 를 통과시킨 뒤"
+              " s11_pages.py 가 잰다.")
     return 0 if within else 1
 
 
