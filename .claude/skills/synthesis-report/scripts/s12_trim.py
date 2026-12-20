@@ -173,7 +173,9 @@ def main() -> int:
     ap.add_argument("--max-rounds", type=int, default=2)
     ap.add_argument("--harness", default="opencode")
     ap.add_argument("--model", default="solar-pro4")
-    ap.add_argument("--timeout", type=int, default=900)
+    # 900초는 빠듯했다. 한 절을 줄이는 데 그 시간을 다 쓰고도 결과를 늦게 내놓은
+    # 자리가 있었다. 기다리는 쪽이 다시 부르는 것보다 싸다.
+    ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--clean-sessions", action="store_true", default=True,
                     help="부를 때마다 이 저장소의 opencode 세션을 지운다. 세션이 쌓이면 opencode 가 멈춘다")
     ap.add_argument("--keep-sessions", dest="clean_sessions", action="store_false")
@@ -271,17 +273,30 @@ def main() -> int:
             cmd = ([exe, "run", "-m", f"upstage/{args.model}", prompt]
                    if args.harness == "opencode"
                    else [exe, "--print", "--approve", "--model", f"upstage/{args.model}", "--", prompt])
-            proc = subprocess.run(
-                windows_cmd_wrapper(cmd), cwd=str(REPO_ROOT), env=env,
-                capture_output=True, text=True, timeout=args.timeout,
-                encoding="utf-8", errors="replace",
-            )
+            # 시간이 다 되어도 스크립트를 죽이지 않는다. 한 절이 늦은 것이 나머지 절을
+            # 포기할 까닭은 아니고, 무엇보다 늦게라도 써 둔 결과가 있다. 실제로 5절에서
+            # 시간이 끝났을 때 report/_trim_out.md 는 이미 쓰여 있었고, 예외가 그대로
+            # 올라가 그 결과까지 함께 버려졌다.
+            # 써 둔 것이 쓸 만한지는 아래 check_and_splice 가 가린다. 여기서 가리지 않는다.
+            timed_out = False
+            try:
+                proc_code = subprocess.run(
+                    windows_cmd_wrapper(cmd), cwd=str(REPO_ROOT), env=env,
+                    capture_output=True, text=True, timeout=args.timeout,
+                    encoding="utf-8", errors="replace",
+                ).returncode
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                proc_code = None
+                print(f"      {title[:30]:<32} {args.timeout}초가 다 됐다. "
+                      f"써 둔 결과가 있는지 본다.")
 
             verdict = check_and_splice(source, sections, idx, title, out_file, original)
             attempts.append({
                 "round": round_no, "section": title, "budget": budget,
                 "chars_before": chars, "result": verdict["reason"],
-                "chars_after": verdict["chars_after"], "exit_code": proc.returncode,
+                "chars_after": verdict["chars_after"], "exit_code": proc_code,
+                "timed_out": timed_out,
             })
             print(f"      {title[:30]:<32} {chars} → {verdict['chars_after']}자 · {verdict['reason']}")
 
