@@ -13,6 +13,31 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+def _utf8_stdio() -> None:
+    """이 스킬의 출력은 코드페이지와 상관없이 UTF-8 로 내보낸다.
+
+    검사기가 무엇이 틀렸는지 한글로 일러 주어도, 윈도 콘솔 기본 코드페이지(CP949)로
+    나가면 그 바이트를 UTF-8 로 읽는 하네스 눈에는 깨진 글자만 닿는다. 그러면 하네스는
+    멈춘 까닭을 읽지 못하고 지어낸다. 실제로 한 회차가 원고에 한 번도 없는 낱말을
+    '504회 쓰였다' 고 믿고 한 시간 넘게 그것을 지우려 들었다. 504 는 낱말이 들어 있던
+    줄 번호였다.
+
+    고칠 곳은 콘솔이 아니라 여기다. 보이는 글자가 깨지는 것은 화면의 일이고 파일과
+    파이프는 멀쩡해야 한다. 원고를 다른 인코딩으로 다시 저장하는 것은 여전히 금지다.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+        except (ValueError, OSError):
+            pass
+
+
+_utf8_stdio()
+
+
 def _find_repo_root() -> Path:
     """제 파일 위치에서 위로 올라가며 `config.json` 이 있는 자리를 저장소 루트로 삼는다.
 
