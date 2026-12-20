@@ -41,6 +41,7 @@ from common import (  # noqa: E402
     read_json,
     rel,
     resolve,
+    upstage_api_key,
     run_record,
     target_dir,
     write_json,
@@ -135,16 +136,6 @@ def build_solar_config(aizynth_config: Path, dest: Path, *, strategies: int, com
     return dest
 
 
-def read_upstage_key(env_file: Path) -> str:
-    """키 파일에서 UPSTAGE_API_KEY 만 꺼낸다. 값은 화면이나 기록에 남기지 않는다."""
-    for line in env_file.read_text(encoding="utf-8", errors="replace").splitlines():
-        line = line.strip()
-        if line.startswith("UPSTAGE_API_KEY"):
-            _, _, value = line.partition("=")
-            return value.strip().strip('"').strip("'")
-    raise MissingResource(f"{env_file} 에 UPSTAGE_API_KEY 가 없다.")
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("target_key")
@@ -170,7 +161,7 @@ def main() -> int:
         synthex_root = resolve(cfg, "synthex_repo")
         uv_exe = resolve(cfg, "uv_exe")
         aizynth_config = resolve(cfg, "aizynth_config")
-        key_file = resolve(cfg, "upstage_env_file")
+        upstage_key = upstage_api_key(cfg)
     except MissingResource as e:
         append_manifest(args.target_key, run_record("s7_synthex", status="failed", error=str(e)))
         print(f"중단: {e}", file=sys.stderr)
@@ -203,7 +194,7 @@ def main() -> int:
 
     # 키는 SynthEx 저장소 안의 .env 로만 전달한다. 우리 저장소에는 남기지 않는다.
     env_path = synthex_root / ".env"
-    env_path.write_text(f"UPSTAGE_API_KEY={read_upstage_key(key_file)}\n", encoding="utf-8")
+    env_path.write_text(f"UPSTAGE_API_KEY={upstage_key}\n", encoding="utf-8")
 
     attempt = args.attempt
     run_dir = work / (f"run_{attempt}" if attempt else "run")

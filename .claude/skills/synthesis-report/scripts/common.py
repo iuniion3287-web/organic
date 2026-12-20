@@ -114,6 +114,55 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
+OPENCODE_AUTH = Path.home() / ".local" / "share" / "opencode" / "auth.json"
+
+
+def upstage_api_key(cfg: dict) -> str:
+    """Solar 를 부르는 데 쓸 열쇠. 두 자리를 차례로 본다.
+
+    열쇠를 가진 자리는 둘이다. `config.json` 의 `upstage_env_file` 이 가리키는 `.env` 와,
+    opencode 가 로그인할 때 적어 둔 `~/.local/share/opencode/auth.json` 이다. 둘 다 사용자가
+    제 손으로 만든 것이고, 어느 쪽을 읽든 같은 열쇠다.
+
+    한 자리만 보면 안 된다. `.env` 가 있던 폴더는 지워질 수 있고 실제로 지워졌다. 그때
+    s12_trim.py 가 분량을 줄이지 못하고 멈췄는데, opencode 는 바로 그 순간에도 같은 열쇠로
+    로그인해 돌고 있었다. 있는 열쇠를 못 찾아 멈추는 것은 '없으면 알린다' 가 아니라 버그다.
+
+    어느 자리에도 없으면 열쇠를 지어내지 말고 MissingResource 로 멈춘다.
+    """
+    looked: list[str] = []
+
+    env_file = resolve(cfg, "upstage_env_file", required=False)
+    if env_file and env_file.is_file():
+        for line in env_file.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.strip().startswith("UPSTAGE_API_KEY"):
+                key = line.partition("=")[2].strip().strip('"').strip("'")
+                if key:
+                    return key
+        looked.append(f"{env_file} (UPSTAGE_API_KEY 줄이 없다)")
+    else:
+        looked.append(f"{env_file or cfg.get('paths', {}).get('upstage_env_file')} (파일이 없다)")
+
+    if OPENCODE_AUTH.is_file():
+        try:
+            auth = json.loads(OPENCODE_AUTH.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            looked.append(f"{OPENCODE_AUTH} (JSON 이 깨졌다)")
+        else:
+            key = (auth.get("upstage") or {}).get("key")
+            if key:
+                return key
+            looked.append(f"{OPENCODE_AUTH} (upstage 항목이 없다)")
+    else:
+        looked.append(f"{OPENCODE_AUTH} (파일이 없다)")
+
+    raise MissingResource(
+        "Solar 를 부를 열쇠를 찾지 못했다. 본 자리:\n  "
+        + "\n  ".join(looked)
+        + "\n둘 중 하나를 갖춘다. opencode 라면 `opencode auth login` 으로 upstage 에 로그인하면 된다."
+    )
+
+
 def rel(path: Path) -> str:
     """보고서가 가리킬 저장소 기준 상대경로."""
     try:

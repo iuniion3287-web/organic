@@ -26,6 +26,7 @@ from common import (  # noqa: E402
     load_config,
     rel,
     resolve,
+    upstage_api_key,
     run_record,
     write_json,
 )
@@ -79,17 +80,9 @@ def main() -> int:
 
     try:
         cfg = load_config()
-        key_file = resolve(cfg, "upstage_env_file")
+        key = upstage_api_key(cfg)
     except MissingResource as e:
         print(f"중단: {e}", file=sys.stderr)
-        return 1
-
-    key = None
-    for line in key_file.read_text(encoding="utf-8", errors="replace").splitlines():
-        if line.strip().startswith("UPSTAGE_API_KEY"):
-            key = line.partition("=")[2].strip().strip('"').strip("'")
-    if not key:
-        print(f"중단: {key_file} 에 UPSTAGE_API_KEY 가 없다.", file=sys.stderr)
         return 1
 
     exe = resolve_harness_exe(args.harness)
