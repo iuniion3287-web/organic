@@ -160,6 +160,42 @@ WRITER_DIRECTIONS = [
 ]
 
 
+# 6절이 담아야 하는 추가 점수 항목 넷. 분량만 세면 항목 하나를 통째로 빠뜨려도 통과한다.
+# 실제로 제출한 회차의 6절은 항목 셋만 담고도 7,770자여서 분량 문턱을 120자 차이로
+# 넘었다. 그래서 항목마다 그 항목이 실제로 쓰였는지를 따로 본다.
+#
+# (이름, 그 항목이 쓰였다면 반드시 있을 말들, 어느 파일에서 가져오는가)
+# 안쪽 묶음은 '이 가운데 하나라도' 다. 바깥 묶음은 '모두' 다.
+SECTION6_ITEMS = [
+    ("MOPAC 양자계산",
+     [(r"MOPAC",), (r"HOMO",), (r"생성열|heat of formation",)],
+     "experiment/<표적>/mopac_results.json"),
+    ("EPI Suite 물성과 상태",
+     [(r"EPI ?Suite",), (r"녹는점",), (r"끓는점",)],
+     "experiment/<표적>/episuite.json"),
+    ("하네스 비교",
+     [(r"하네스|harness",), (r"opencode",), (r"\bpi\b|feynman",)],
+     "experiment/harness_compare/harness_comparison.json"),
+    ("반응 자리의 3차원 접근성",
+     [(r"%Vbur|묻힌 부피",), (r"접근 표면적|SASA|드러난 표면적",),
+      (r"\d+\.\d+\s*(Å²|A2|제곱옹스트롬)",)],
+     "experiment/<표적>/geom3d.json"),
+]
+
+
+def check_section6_items(section_text):
+    """6절에 추가 점수 항목 넷이 다 쓰였는지 본다. 빠진 항목의 이름을 돌려준다."""
+    import re as _re
+
+    missing = []
+    for name, groups, source in SECTION6_ITEMS:
+        absent = [g for g in groups
+                  if not any(_re.search(p, section_text) for p in g)]
+        if absent:
+            missing.append((name, source))
+    return missing
+
+
 def check_writer_directions(text):
     """지침이 글 쓰는 쪽에 한 말이 보고서에 남았으면 어느 줄인지 모아 돌려준다.
 
@@ -206,8 +242,10 @@ def check_substance(text, source):
     import re as _re
     parts = _re.split(r"^(##\s*(\d)\.[^\n]*)$", text, flags=_re.M)
     sizes = {}
+    bodies = {}
     for i in range(1, len(parts), 3):
         sizes[parts[i + 1]] = len(parts[i + 2].strip())
+        bodies[parts[i + 1]] = parts[i + 2]
 
     figures = text.count("![")
     total = sum(sizes.values())
@@ -261,6 +299,15 @@ def check_substance(text, source):
         problems.append("보고서에 남은 지침 용어:")
         for n, word, instead in leaked:
             problems.append(f"    {n}째 줄 '{word}' → {instead}")
+
+    if "6" in bodies:
+        missing = check_section6_items(bodies["6"])
+        if missing:
+            problems.append(
+                "6절에 빠진 추가 점수 항목 (분량은 찼어도 항목이 없으면 그 점수는 없다):"
+            )
+            for name, item_source in missing:
+                problems.append(f"    {name} — {item_source} 의 수치를 본문에 옮긴다")
 
     directed = check_writer_directions(text)
     if directed:
