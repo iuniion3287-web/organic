@@ -203,16 +203,26 @@ def main() -> int:
     env["PYTHONUTF8"] = "1"
 
     def over_budget() -> bool:
-        """아직 줄일 일이 남았는가. 쪽수와 본문 합계를 둘 다 본다.
+        """아직 줄일 일이 남았는가. s10_docx.py 가 멈추는 까닭을 셋 다 본다.
 
-        쪽수만 보면 안 된다. s10_docx.py 는 본문 합계가 TOTAL_MAX 를 넘으면 쪽수를 세기도
-        전에 멈춘다. 그때 쪽수는 제한 안이라서, 쪽수만 보는 줄이기는 할 일이 없다고 여기고
-        그냥 끝난다. 검사는 여전히 멈춰 있다.
+        셋이다. 쪽수가 제한을 넘거나, 본문 합계가 TOTAL_MAX 를 넘거나, 멈추게 하는 절이
+        제 상한을 넘거나.
+
+        하나라도 빠뜨리면 줄이기가 할 일이 없다고 여기고 끝나는데 검사는 여전히 멈춰 있다.
+        처음에는 쪽수만 보다가 합계에 걸린 원고를 그냥 보냈고, 합계를 더한 뒤에는 합계가
+        36,615자로 내려간 원고를 7절 55자와 9절 486자가 남은 채로 보냈다.
         """
         pages = state.get("pages")
         if pages is not None and pages > args.limit:
             return True
-        return len(source.read_text(encoding="utf-8")) > TOTAL_MAX
+        text = source.read_text(encoding="utf-8")
+        if len(text) > TOTAL_MAX:
+            return True
+        for title, body in split_sections(text):
+            n = section_number(title)
+            if n in BLOCKING_SECTIONS and len(body) > SECTION_MAX[n]:
+                return True
+        return False
 
     state = measure(args.limit)
     def pages_str(st: dict) -> str:
