@@ -38,7 +38,12 @@ from common import (  # noqa: E402
     write_json,
 )
 from s8_harness import resolve_harness_exe, windows_cmd_wrapper  # noqa: E402
-from s10_docx import BLOCKING_SECTIONS, SECTION_MAX, TOTAL_MAX  # noqa: E402
+from s10_docx import (  # noqa: E402
+    BLOCKING_SECTIONS,
+    SECTION_MAX,
+    SECTION_MIN,
+    TOTAL_MAX,
+)
 
 # SKILL.md 의 절별 예산과 같은 값이다. 한쪽을 고치면 다른 쪽도 고친다.
 # 줄일 목표는 검사기가 정한 상한 그대로다. 제 표를 따로 두지 않는다.
@@ -134,6 +139,15 @@ def check_and_splice(source: Path, sections: list, idx: int, title: str,
         return {"reason": "그림이 사라졌다. 그대로 둔다", "chars_after": len(original) - len(title)}
     if len(trimmed) >= len(original):
         return {"reason": "줄지 않았다. 그대로 둔다", "chars_after": len(original) - len(title)}
+
+    # 너무 줄여 온 것도 쓰지 않는다. 절마다 최소 분량이 있고, 그 아래로 내려가면
+    # s10_docx.py 가 이번에는 '모자란다' 며 멈춘다. 줄이기가 한쪽 벽을 피하려다
+    # 반대쪽 벽에 부딪히는 셈이다. 실제로 2절을 6,113자에서 4,228자로 줄여 놓아
+    # 최소 5,000자에 걸렸고, 그 절을 처음부터 다시 쓰게 됐다.
+    floor = SECTION_MIN.get(section_number(title))
+    if floor and len(trimmed) - len(title) < floor:
+        return {"reason": f"{floor}자 아래로 줄였다. 그대로 둔다",
+                "chars_after": len(original) - len(title)}
 
     body = trimmed[len(title):] if trimmed.startswith(title) else "\n" + trimmed.split("\n", 1)[1]
     sections[idx] = (title, body if body.endswith("\n") else body + "\n")
@@ -276,7 +290,10 @@ def main() -> int:
             # 모델은 시킨 것보다 적게 줄인다. 3,705자를 3,703자로 줄여 놓고 '줄였다' 고 한다.
             # 그래서 목표를 더 깎아 부른다. 덜 줄여도 예산 근처에는 닿게 하려는 것이다.
             # 검사와 조립은 파이썬이 하므로, 너무 많이 줄여 오면 그때 걸러진다.
-            ask = max(int(min(budget, chars * 0.75)), 400)
+            # 겨누는 값은 최소 분량 위여야 한다. 그러지 않으면 모델은 시킨 대로
+            # 줄이고, 그 결과가 바닥을 뚫어 검사가 다시 멈춘다.
+            floor = SECTION_MIN.get(section_number(title), 0)
+            ask = max(int(min(budget, chars * 0.75)), 400, floor)
             prompt = TRIM_ONE_SECTION.format(chars=chars, target=ask, over=chars - ask)
             if args.harness == "opencode" and args.clean_sessions:
                 clean_own_sessions(exe, env)
