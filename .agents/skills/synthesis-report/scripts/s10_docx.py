@@ -168,7 +168,8 @@ WRITER_DIRECTIONS = [
 # 안쪽 묶음은 '이 가운데 하나라도' 다. 바깥 묶음은 '모두' 다.
 SECTION6_ITEMS = [
     ("MOPAC 양자계산",
-     [(r"MOPAC",), (r"HOMO",), (r"생성열|heat of formation",)],
+     [(r"MOPAC",), (r"HOMO",),
+      (r"생성열|열형성|생성 ?엔탈피|heat[ _]of[ _]formation",)],
      "experiment/<표적>/mopac_results.json"),
     ("EPI Suite 물성과 상태",
      [(r"EPI ?Suite",), (r"녹는점",), (r"끓는점",)],
@@ -177,7 +178,8 @@ SECTION6_ITEMS = [
      [(r"하네스|harness",), (r"opencode",), (r"\bpi\b|feynman",)],
      "experiment/harness_compare/harness_comparison.json"),
     ("반응 자리의 3차원 접근성",
-     [(r"%Vbur|묻힌 부피",), (r"접근 표면적|SASA|드러난 표면적",),
+     [(r"%Vbur|묻힌 부피|buried[ _]volume",),
+      (r"접근 표면적|드러난 표면적|SASA|accessible[ _]surface",),
       (r"\d+\.\d+\s*(Å²|A2|제곱옹스트롬)",)],
      "experiment/<표적>/geom3d.json"),
 ]
